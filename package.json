@@ -1,1 +1,0 @@
-{ "type": "module", "name": "novena-aguinaldos-fajitex", "private": true, "scripts": { "build:emails": "node scripts/build-emails.mjs", "serve": "python3 -m http.server 8080" } }

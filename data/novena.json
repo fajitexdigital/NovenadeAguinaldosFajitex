@@ -1,0 +1,220 @@
+{
+  "campaign": {
+    "name": "Novena de Aguinaldos Fajitex 2026",
+    "timezone": "America/Bogota",
+    "start": "2026-12-16",
+    "end": "2026-12-24",
+    "utmCampaign": "novena_aguinaldos_2026",
+    "defaultUtmSource": "landing_novena",
+    "defaultUtmMedium": "referral",
+    "store": "https://www.fajasfajitex.com/",
+    "logo": "https://www.fajasfajitex.com/cdn/shop/files/LOGO_NUEVO_ROJO.png?v=1794608756",
+    "logoAlt": "https://www.fajasfajitex.com/cdn/shop/files/LOGO_NUEVO-02_1.png?v=1793721638",
+    "logoLocal": "assets/brand/logo-fajitex.png",
+    "heroImage": "assets/hero/hero-x-velitas.jpg",
+    "privacyPolicyUrl": "[URL_POR_DEFINIR]",
+    "social": [
+      { "name": "Instagram", "url": "[URL_INSTAGRAM_POR_DEFINIR]" },
+      { "name": "Facebook", "url": "[URL_FACEBOOK_POR_DEFINIR]" },
+      { "name": "TikTok", "url": "[URL_TIKTOK_POR_DEFINIR]" }
+    ],
+    "freeShipping": "Envío gratis desde $200.000",
+    "payments": ["Addi", "Sistecrédito", "PSE", "Nequi"],
+    "terms": [
+      "Válido solo en compras realizadas en fajasfajitex.com el día indicado, hora Colombia.",
+      "No acumulable con otras promociones.",
+      "No aplica sobre productos en oferta u outlet.",
+      "Hasta agotar existencias.",
+      "No canjeable por dinero.",
+      "Personal e intransferible.",
+      "El aguinaldo del 24 de diciembre aplica durante 2027 según condiciones [POR_DEFINIR]."
+    ]
+  },
+  "days": [
+    {
+      "day": 16,
+      "date": "2026-12-16",
+      "ordinal": "PRIMER DÍA",
+      "word": "Amor",
+      "phrase": "Que el amor también empiece por ti.",
+      "text": "Diciembre nos recuerda lo bonito que es regalar, pero entre tantos detalles para los demás, no olvides tener uno contigo.",
+      "giftLabel": "Tu aguinaldo",
+      "gift": "25% OFF en shorts Push Up, levantacola y levanta glúteos.",
+      "code": "AGUINALDO25",
+      "ctaLabel": "Un regalo para mí",
+      "ctaUrl": "https://www.fajasfajitex.com/collections/ver-todas-las-shorts-fajitex",
+      "productName": "Shorts Fajitex",
+      "photos": [
+        { "src": "https://www.fajasfajitex.com/cdn/shop/files/DSC_9476-ecopia.jpg?v=1788463657&width=1200", "alt": "Short Fajitex de la colección de shorts" }
+      ],
+      "ambient": "el pesebre",
+      "ambientImage": "assets/novena/dia-16.jpg",
+      "utmContent": "dia_16_amor"
+    },
+    {
+      "day": 17,
+      "date": "2026-12-17",
+      "ordinal": "SEGUNDO DÍA",
+      "word": "Confianza",
+      "phrase": "Que nunca te falten las ganas de brillar.",
+      "text": "Que esta Navidad tengas la confianza de vestirte como quieres, disfrutar sin preocupaciones y sentirte increíble siendo tú.",
+      "giftLabel": "Tu aguinaldo",
+      "gift": "por la compra de una cinturilla, recibe unos Nipskin de obsequio.",
+      "code": "[CÓDIGO_DIA_17_POR_DEFINIR]",
+      "ctaLabel": "Mi segundo aguinaldo",
+      "ctaUrl": "https://www.fajasfajitex.com/collections/ver-todas-las-cinturillas-fajitex",
+      "productName": "Cinturilla Fajitex + Nipskin de obsequio",
+      "photos": [
+        { "src": "https://www.fajasfajitex.com/cdn/shop/files/DSC_8272-ecopiaWEB.jpg?v=1784147728&width=1200", "alt": "Cinturilla Fajitex" },
+        { "src": "[URL_NIPSKIN_POR_DEFINIR]", "alt": "Nipskin de obsequio" }
+      ],
+      "ambient": "la estrella de Belén",
+      "ambientImage": "assets/novena/dia-17.jpg",
+      "utmContent": "dia_17_confianza"
+    },
+    {
+      "day": 18,
+      "date": "2026-12-18",
+      "ordinal": "TERCER DÍA",
+      "word": "Bienestar",
+      "phrase": "Disfruta lo bonito de sentirte bien.",
+      "text": "Las conversaciones que se alargan, los buñuelos recién hechos y esos pequeños gustos que nos hacen felices. La Navidad también está hecha de ellos.",
+      "giftLabel": "Tu aguinaldo",
+      "gift": "acceso anticipado y exclusivo a nuestros nuevos Bodys Control.",
+      "code": "[CÓDIGO_O_LINK_ACCESO_DIA_18_POR_DEFINIR]",
+      "ctaLabel": "Ser de las primeras",
+      "ctaUrl": "https://www.fajasfajitex.com/collections/body-s",
+      "productName": "Bodys Control",
+      "photos": [
+        { "src": "https://www.fajasfajitex.com/cdn/shop/files/B02012-BG-1.jpg?v=1796390436&width=1200", "alt": "Body Control Fajitex" }
+      ],
+      "ambient": "natilla y buñuelos",
+      "ambientImage": "assets/novena/dia-18.jpg",
+      "utmContent": "dia_18_bienestar"
+    },
+    {
+      "day": 19,
+      "date": "2026-12-19",
+      "ordinal": "CUARTO DÍA",
+      "word": "Fe",
+      "phrase": "Nunca dejes de creer en ti.",
+      "text": "Así como encendemos una velita por aquello que soñamos, que nunca se apague la ilusión por todo lo que podemos llegar a ser.",
+      "giftLabel": "Tu aguinaldo",
+      "gift": "lleva dos fajas Marilyn y disfruta un 50% OFF en la segunda.",
+      "code": "[CÓDIGO_DIA_19_POR_DEFINIR]",
+      "ctaLabel": "Mi aguinaldo Marilyn",
+      "ctaUrl": "https://www.fajasfajitex.com/products/faja-marilyn-media-pierna",
+      "productName": "Faja Marilyn media pierna",
+      "photos": [
+        { "src": "https://www.fajasfajitex.com/cdn/shop/files/DSC_7079-ecopia.jpg?v=1788459809&width=1200", "alt": "Faja Marilyn media pierna" }
+      ],
+      "ambient": "velitas encendidas",
+      "ambientImage": "assets/novena/dia-19.jpg",
+      "utmContent": "dia_19_fe"
+    },
+    {
+      "day": 20,
+      "date": "2026-12-20",
+      "ordinal": "QUINTO DÍA",
+      "word": "Esperanza",
+      "phrase": "Lo más bonito todavía está por venir.",
+      "text": "Nuevos sueños, nuevos comienzos y muchas razones para ilusionarnos. Que el próximo año esté lleno de aquello que hoy deseas.",
+      "giftLabel": "Tu aguinaldo",
+      "gift": "bono de recompra para disfrutar en enero y febrero.",
+      "code": "[CÓDIGO_DIA_20_POR_DEFINIR]",
+      "ctaLabel": "Mi regalo para el 2027",
+      "ctaUrl": "https://www.fajasfajitex.com/collections/ver-todas-las-fajas-fajitex",
+      "productName": "Fajas Fajitex",
+      "photos": [
+        { "src": "https://www.fajasfajitex.com/cdn/shop/files/DSC_8191-ecopia.jpg?v=1779283402&width=1200", "alt": "Faja Fajitex" }
+      ],
+      "ambient": "carta de deseos",
+      "ambientImage": "assets/novena/dia-20.jpg",
+      "utmContent": "dia_20_esperanza"
+    },
+    {
+      "day": 21,
+      "date": "2026-12-21",
+      "ordinal": "SEXTO DÍA",
+      "word": "Fortaleza",
+      "phrase": "Celebra todo el camino que has recorrido.",
+      "text": "Por las veces que volviste a empezar, por lo que superaste y por cada pequeño logro que te trajo hasta aquí. También mereces celebrarte.",
+      "giftLabel": "Tu aguinaldo",
+      "gift": "dúo especial de cinturilla + short levantacola.",
+      "code": "[CÓDIGO_DIA_21_POR_DEFINIR]",
+      "ctaLabel": "Mi dúo perfecto",
+      "ctaUrl": "https://www.fajasfajitex.com/collections/ver-todas-las-cinturillas-fajitex",
+      "ctaUrlPending": "[URL_DUO_POR_DEFINIR]",
+      "productName": "Cinturilla + short levantacola",
+      "photos": [
+        { "src": "https://www.fajasfajitex.com/cdn/shop/files/DSC_8324-ecopiaWEB.jpg?v=1784147392&width=1200", "alt": "Cinturilla Fajitex del dúo especial" },
+        { "src": "https://www.fajasfajitex.com/cdn/shop/files/DSC_8615-ecopia.jpg?v=1788463740&width=1200", "alt": "Short levantacola Fajitex del dúo especial" }
+      ],
+      "ambient": "panderetas y maracas",
+      "ambientImage": "assets/novena/dia-21.jpg",
+      "utmContent": "dia_21_fortaleza"
+    },
+    {
+      "day": 22,
+      "date": "2026-12-22",
+      "ordinal": "SÉPTIMO DÍA",
+      "word": "Gratitud",
+      "phrase": "Qué bonito tener tanto por agradecer.",
+      "text": "Por quienes estuvieron, por las risas compartidas y por esas personas que hicieron nuestros días más bonitos. Gracias por permitirnos ser parte de los tuyos.",
+      "giftLabel": "Tu aguinaldo",
+      "gift": "obsequio especial por la compra de dos o más prendas.",
+      "code": "[CÓDIGO_DIA_22_POR_DEFINIR]",
+      "ctaLabel": "Mi regalo especial",
+      "ctaUrl": "https://www.fajasfajitex.com/collections/ver-todas-las-fajas-fajitex",
+      "productName": "Fajas Fajitex",
+      "photos": [
+        { "src": "https://www.fajasfajitex.com/cdn/shop/files/DSC_8498-ecopia.jpg?v=1788463132&width=1200", "alt": "Prenda Fajitex" }
+      ],
+      "ambient": "la familia reunida",
+      "ambientImage": "assets/novena/dia-22.jpg",
+      "utmContent": "dia_22_gratitud"
+    },
+    {
+      "day": 23,
+      "date": "2026-12-23",
+      "ordinal": "OCTAVO DÍA",
+      "word": "Generosidad",
+      "phrase": "La felicidad también se regala.",
+      "text": "Hay algo especial en elegir un regalo pensando en alguien más. Imaginar su sonrisa hace que regalar sea tan bonito como recibir.",
+      "giftLabel": "Tu aguinaldo",
+      "gift": "Ticket For You de $100.000 por compras superiores a $260.000.",
+      "code": "[CÓDIGO_DIA_23_POR_DEFINIR]",
+      "ctaLabel": "Un regalo para compartir",
+      "ctaUrl": "https://www.fajasfajitex.com/collections/productos-luxury",
+      "productName": "Productos Luxury Fajitex",
+      "photos": [
+        { "src": "https://www.fajasfajitex.com/cdn/shop/files/222253-BG-L.jpg?v=1762521629&width=1200", "alt": "Producto Luxury Fajitex" }
+      ],
+      "ambient": "los aguinaldos y regalos",
+      "ambientImage": "assets/novena/dia-23.jpg",
+      "utmContent": "dia_23_generosidad"
+    },
+    {
+      "day": 24,
+      "date": "2026-12-24",
+      "ordinal": "NOVENO DÍA",
+      "word": "Alegría",
+      "phrase": "Que la alegría de hoy te acompañe todo el año.",
+      "text": "Hoy terminan nuestras nueve noches de novena, pero las razones para celebrar apenas comienzan. Queremos seguir siendo parte de tus días durante todo el próximo año.",
+      "giftLabel": "Tu gran aguinaldo",
+      "gift": "20% OFF en todas tus compras en nuestro sitio web durante 2027.",
+      "code": "AmoFajitex20",
+      "ctaLabel": "Un año para celebrar",
+      "ctaUrl": "https://www.fajasfajitex.com/",
+      "productName": "Fajitex",
+      "photos": [
+        { "src": "https://www.fajasfajitex.com/cdn/shop/files/DSC_2224-2---e-copia_1.jpg?v=1780610333&width=1200", "alt": "Prenda Fajitex" }
+      ],
+      "ambient": "la celebración de Nochebuena",
+      "ambientImage": "assets/novena/dia-24.jpg",
+      "validAllYear": true,
+      "validityText": "Válido durante 2027 en fajasfajitex.com. Aplican términos y condiciones.",
+      "utmContent": "dia_24_alegria"
+    }
+  ]
+}

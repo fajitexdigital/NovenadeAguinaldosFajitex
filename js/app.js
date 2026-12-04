@@ -1,329 +1,474 @@
-/**
- * Landing — Novena de Aguinaldos Fajitex 2026
- * Componentes: calendario, modales, apertura animada, revelación,
- * aguinaldo comercial, productos elegibles, contador.
- */
-import { CAMPAIGN, AGUINALDOS } from './data/novena-data.js';
-import { BOX_STYLE } from './data/presentation.js';
-import { CONFIG } from './config.js';
-import { bogota, msToNextMidnight, msUntil, formatLong, now, setDemoDate } from './core/date-service.js';
-import { getCalendar, getTodayAguinaldo, markOpened, campaignPhase, STATE } from './core/novena-service.js';
-import { giftBoxSVG } from './core/gift-box.js';
-import { launchFireworks, prefersReducedMotion } from './core/fireworks.js';
-import { track } from './core/analytics.js';
-import { ICON } from './core/icons.js';
-import { renderBenefit, renderProducts, bindCommerce } from './commerce.js';
-import { openModal, toast, initModal } from './ui.js';
+/* ==========================================================================
+   Novena de Aguinaldos Fajitex 2026 — lógica del calendario
+   - Todo el contenido viene de /data/novena.json.
+   - La fecha se calcula en America/Bogota con Intl (no con la zona del dispositivo).
+   - ?preview=2026-12-20 simula esa fecha (QA / aprobación).
+   ========================================================================== */
+(function () {
+  'use strict';
 
-const $ = (s, el = document) => el.querySelector(s);
-const sleep = (ms) => new Promise((r) => setTimeout(r, prefersReducedMotion() ? 0 : ms));
-const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  var TZ = 'America/Bogota';
+  var STORE_KEY = 'novena-fajitex-2026';
+  var DAY_MS = 86400000;
+  var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const LABEL = {
-  [STATE.LOCKED]: 'Muy pronto',
-  [STATE.AVAILABLE]: 'Tu aguinaldo de hoy',
-  [STATE.OPENED]: 'Descubierto',
-  [STATE.FINISHED]: 'Finalizado',
-};
+  var DATA = null;
+  var lastToday = null;
+  var lastTrigger = null;
+  var $ = function (s, el) { return (el || document).querySelector(s); };
 
-let countdownTimer = null;
-
-/* ───────────────────────── Hero ───────────────────────── */
-function renderHero() {
-  const phase = campaignPhase();
-  const status = $('#hero-status');
-  if (phase === 'pre') status.textContent = 'Comienza el 16 de diciembre';
-  else if (phase === 'post') status.textContent = 'Gracias por vivir la novena con nosotros';
-  else {
-    const t = getTodayAguinaldo();
-    status.textContent = t ? `Hoy · Día ${t.day} de 9` : '';
+  /* ------------------------------------------------------------------ */
+  /* Fecha                                                               */
+  /* ------------------------------------------------------------------ */
+  var params = new URLSearchParams(location.search);
+  var preview = params.get('preview');
+  var loadedAt = Date.now();
+  var previewBase = null;
+  if (preview && /^\d{4}-\d{2}-\d{2}$/.test(preview)) {
+    // Simula la fecha indicada a las 10:00 hora Colombia; el reloj sigue corriendo.
+    previewBase = new Date(preview + 'T10:00:00-05:00').getTime();
+    if (isNaN(previewBase)) previewBase = null;
   }
-  $('#hero-cta').textContent = phase === 'live' ? 'Mi aguinaldo de hoy' : 'Ver el calendario';
-  const art = $('#hero-boxes');
-  if (!art.dataset.ready) {
-    art.innerHTML = `
-      <div class="hero-box hero-box--a">${giftBoxSVG({ color: 'morado', ribbon: 'marfil', shape: 'tall' })}</div>
-      <div class="hero-box hero-box--b">${giftBoxSVG({ color: 'rojo', ribbon: 'marfil', shape: 'grand' })}</div>
-      <div class="hero-box hero-box--c">${giftBoxSVG({ color: 'rojo', ribbon: 'morado', shape: 'wide' })}</div>`;
-    art.dataset.ready = '1';
+  function now() {
+    return previewBase !== null ? new Date(previewBase + (Date.now() - loadedAt)) : new Date();
   }
-}
+  var isoFmt = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' });
+  function todayISO() { return isoFmt.format(now()); }
+  function startOf(iso) { return new Date(iso + 'T00:00:00-05:00').getTime(); } // Colombia: UTC-5 todo el año
+  function longDate(iso) { var p = iso.split('-'); return Number(p[2]) + ' de ' + MESES[Number(p[1]) - 1]; }
+  function countdown(ms) {
+    if (ms <= 0) return '';
+    var d = Math.floor(ms / DAY_MS), h = Math.floor((ms % DAY_MS) / 3600000), m = Math.floor((ms % 3600000) / 60000);
+    if (d > 0) return d + ' d ' + h + ' h';
+    if (h > 0) return h + ' h ' + m + ' min';
+    return Math.max(1, m) + ' min';
+  }
 
-/* ───────────────────────── Calendario ───────────────────────── */
-function renderCalendar() {
-  const todayIso = bogota().iso;
-  const cal = getCalendar(todayIso);
-  const grid = $('#calendar-grid');
-  grid.innerHTML = cal.map((g) => {
-    const st = BOX_STYLE[g.dayOfMonth];
-    const extra = g.state === STATE.OPENED
-      ? `<span class="gift-intention">${esc(g.intention)}</span>` : '';
-    const icon = g.state === STATE.LOCKED ? ICON.lock
-      : g.state === STATE.OPENED ? ICON.check : '';
-    const aria = {
-      locked: `${g.dayOfMonth} de diciembre. Bloqueado, muy pronto.`,
-      available: `${g.dayOfMonth} de diciembre. Tu aguinaldo de hoy. Abrir regalo.`,
-      opened: `${g.dayOfMonth} de diciembre. Descubierto: ${g.intention || ''}. Ver de nuevo tu aguinaldo.`,
-      finished: `${g.dayOfMonth} de diciembre. Finalizado.`,
-    }[g.state];
-    return `
-      <li class="gift-cell" style="--scale:${st.scale};--lift:${st.lift}px">
-        <button type="button" class="gift gift--${st.color}" data-state="${g.state}" data-date="${g.date}"
-          id="dia-${g.dayOfMonth}" aria-label="${aria}">
-          <span class="gift-stage">
-            ${giftBoxSVG({ color: st.color, ribbon: st.ribbon, shape: st.shape, label: g.dayOfMonth })}
-          </span>
-          <span class="gift-meta">
-            <span class="gift-day">${g.dayOfMonth} dic</span>
-            <span class="gift-label">${icon}${LABEL[g.state]}</span>
-            ${extra}
-          </span>
-        </button>
-      </li>`;
-  }).join('');
+  /* ------------------------------------------------------------------ */
+  /* Almacenamiento local (solo progreso visual)                          */
+  /* ------------------------------------------------------------------ */
+  function readStore() {
+    try { var v = JSON.parse(localStorage.getItem(STORE_KEY)); return v && Array.isArray(v.opened) ? v : { opened: [] }; }
+    catch (e) { return { opened: [] }; }
+  }
+  function markOpened(day) {
+    var s = readStore();
+    if (s.opened.indexOf(day) === -1) s.opened.push(day);
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) { /* modo privado: se ignora */ }
+  }
+  function isOpened(day) { return readStore().opened.indexOf(day) !== -1; }
 
-  grid.querySelectorAll('.gift').forEach((btn) =>
-    btn.addEventListener('click', () => onGiftClick(btn)));
-
-  const phase = campaignPhase(todayIso);
-  $('#calendar-note').textContent = phase === 'pre'
-    ? 'Nuestra novena comienza el 16 de diciembre. Revisa tu correo esa mañana.'
-    : phase === 'post'
-      ? 'La Novena de Aguinaldos 2026 terminó. Gracias por celebrar con nosotros.'
-      : 'Revisa tu correo cada mañana. Una nueva sorpresa estará esperando por ti.';
-}
-
-function scrollToToday() {
-  const t = getTodayAguinaldo();
-  if (!t) { $('#calendario').scrollIntoView({ behavior: 'smooth' }); return; }
-  const el = $(`#dia-${t.date.slice(-2)}`);
-  el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
-  setTimeout(() => el.focus({ preventScroll: true }), 500);
-}
-
-function onGiftClick(btn) {
-  const { state, date } = btn.dataset;
-  const meta = AGUINALDOS.find((a) => a.date === date); // solo para `day`
-  const dayLite = { day: meta.day, date, intention: undefined, giftType: undefined, emailCampaignId: undefined };
-
-  if (state === STATE.LOCKED) {
-    track('novena_gift_locked_click', dayLite);
-    openModal({
-      eyebrow: `Día ${meta.day} de 9`,
-      title: '¡Todavía no es el momento!',
-      body: `<p>Este aguinaldo estará disponible el <strong>${formatLong(date)}</strong>.</p>
-             <p>Las mejores sorpresas también se hacen esperar.</p>
-             <p>Ese día te esperamos con un nuevo correo de nuestra Novena de Aguinaldos.</p>`,
-      cta: 'Seguir descubriendo',
+  /* ------------------------------------------------------------------ */
+  /* Utilidades                                                          */
+  /* ------------------------------------------------------------------ */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
-    return;
   }
-  if (state === STATE.FINISHED) {
-    const hasToday = !!getTodayAguinaldo();
-    openModal({
-      eyebrow: `${formatLong(date)}`,
-      title: 'Este aguinaldo ya terminó',
-      body: '<p>Este aguinaldo ya terminó, pero todavía tenemos nuevas sorpresas para ti.</p>',
-      cta: hasToday ? 'Mi aguinaldo de hoy' : 'Volver al calendario',
-      onCta: scrollToToday,
+  var MARKER_RE = /\[[^\[\]]*POR_DEFINIR[^\[\]]*\]/g;
+  function isMarker(v) { return typeof v === 'string' && /^\[[^\]]+\]$/.test(v.trim()); }
+  // Escapa el texto y resalta los marcadores [..._POR_DEFINIR] en amarillo.
+  function rich(text) {
+    return esc(text).replace(MARKER_RE, function (m) { return '<span class="marker">' + m + '</span>'; });
+  }
+  function track(event, payload) {
+    window.dataLayer = window.dataLayer || [];
+    var o = { event: event };
+    for (var k in payload) o[k] = payload[k];
+    window.dataLayer.push(o);
+  }
+  function withUtm(url, d) {
+    if (!url || isMarker(url)) return url;
+    var c = DATA.campaign;
+    try {
+      var u = new URL(url);
+      u.searchParams.set('utm_source', params.get('utm_source') || c.defaultUtmSource);
+      u.searchParams.set('utm_medium', params.get('utm_medium') || c.defaultUtmMedium);
+      u.searchParams.set('utm_campaign', c.utmCampaign);
+      u.searchParams.set('utm_content', d.utmContent);
+      return u.toString();
+    } catch (e) { return url; }
+  }
+  var toastTimer;
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('is-on'); }, 3200);
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, reduceMotion ? 0 : ms); }); }
+
+  var ICON = {
+    lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+    gift: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3-5.5-3.5-5.5-1S10 7 12 7zm0 0c1.5-3 5.5-3.5 5.5-1S14 7 12 7z"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+  };
+  var BOW = '<svg viewBox="0 0 120 70" aria-hidden="true">' +
+    '<defs><linearGradient id="bw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D0384B"/><stop offset=".5" stop-color="#960C1D"/><stop offset="1" stop-color="#4A0410"/></linearGradient></defs>' +
+    '<path class="bow-t" d="M57 44 C 50 52, 44 60, 34 68 L 42 66 L 44 70 C 52 62, 56 54, 60 46 Z M63 44 C 70 52, 76 60, 86 68 L 78 66 L 76 70 C 68 62, 64 54, 60 46 Z" fill="url(#bw)"/>' +
+    '<path class="bow-l" d="M60 42 C 46 16, 12 10, 10 30 C 8 48, 40 50, 60 42 Z" fill="url(#bw)" stroke="#C9A96E" stroke-width=".8"/>' +
+    '<path class="bow-r" d="M60 42 C 74 16, 108 10, 110 30 C 112 48, 80 50, 60 42 Z" fill="url(#bw)" stroke="#C9A96E" stroke-width=".8"/>' +
+    '<ellipse cx="60" cy="42" rx="8" ry="7" fill="#B71A2E" stroke="#C9A96E" stroke-width=".8"/></svg>';
+
+  /* ------------------------------------------------------------------ */
+  /* Estado                                                              */
+  /* ------------------------------------------------------------------ */
+  function phase(today) {
+    if (today < DATA.campaign.start) return 'pre';
+    if (today > DATA.campaign.end) return 'post';
+    return 'live';
+  }
+  function stateOf(d, today) {
+    if (d.date > today) return 'locked';
+    if (d.date === today) return 'today';
+    return 'past';
+  }
+  function dayByNum(n) { return DATA.days.filter(function (d) { return d.day === n; })[0]; }
+
+  /* ------------------------------------------------------------------ */
+  /* Render del calendario                                               */
+  /* ------------------------------------------------------------------ */
+  function renderGrid() {
+    var today = todayISO();
+    lastToday = today;
+    var html = DATA.days.map(function (d) {
+      var st = stateOf(d, today);
+      var open = st === 'past' || (st === 'today' && isOpened(d.day));
+      var label, status;
+      if (st === 'locked') {
+        var cd = countdown(startOf(d.date) - now().getTime());
+        label = 'Día ' + d.day + ', bloqueado, se abre en ' + cd;
+        status = ICON.lock + '<span data-cd="' + d.date + '">Se abre en ' + cd + '</span>';
+      } else if (st === 'today') {
+        label = 'Día ' + d.day + ', ' + d.word + ', disponible';
+        status = isOpened(d.day) ? d.word + ' · ver de nuevo' : 'Toca para abrir';
+      } else {
+        label = 'Día ' + d.day + ', ' + d.word + ', ya abierto';
+        status = d.word;
+      }
+      return '<li class="' + (st === 'today' ? 'is-today' : '') + '">' +
+        '<button type="button" class="box' + (open ? ' is-open' : '') + '" data-state="' + st + '" data-day="' + d.day + '" aria-label="' + esc(label) + '">' +
+          (st === 'today' ? '<span class="box__tag">HOY</span>' : '') +
+          '<span class="box__stage">' +
+            '<span class="box__glow"></span>' +
+            '<span class="box__body"><span class="box__ribbon"></span><span class="box__num">' + d.day + '</span></span>' +
+            '<span class="box__lid"><span class="box__bow">' + BOW + '</span></span>' +
+            (st === 'locked' ? '<span class="box__lock">' + ICON.lock + '</span>' : '') +
+          '</span>' +
+          '<span class="box__meta"><span class="box__date">' + longDate(d.date) + '</span>' +
+          '<span class="box__status">' + status + '</span></span>' +
+        '</button></li>';
+    }).join('');
+    $('#grid').innerHTML = html;
+    renderBanner(today);
+    renderProgress();
+    renderHeroCta(today);
+  }
+
+  function renderBanner(today) {
+    var b = $('#phase-banner');
+    var ph = phase(today);
+    if (ph === 'pre') {
+      var days = Math.ceil((startOf(DATA.campaign.start) - now().getTime()) / DAY_MS);
+      b.innerHTML = '<span class="phase-banner__big">' + (days === 1 ? 'Falta 1 día' : 'Faltan ' + days + ' días') +
+        ' para la primera noche de novena</span><p>El 16 de diciembre se abre tu primera caja.</p>';
+      b.hidden = false;
+    } else if (ph === 'post') {
+      var d24 = dayByNum(24);
+      b.innerHTML = '<span class="phase-banner__big">Gracias por rezar la novena con nosotras</span>' +
+        '<p>' + rich(d24.gift.charAt(0).toUpperCase() + d24.gift.slice(1)) + '</p>' + codeRow(d24, false);
+      b.hidden = false;
+      bindCopy(b, d24);
+    } else {
+      b.hidden = true; b.innerHTML = '';
+    }
+  }
+
+  function renderProgress() {
+    var opened = readStore().opened.filter(function (n) { return n >= 16 && n <= 24; });
+    $('#progress-label').textContent = 'Abriste ' + opened.length + ' de 9';
+    $('#candles').innerHTML = DATA.days.map(function (d) {
+      var lit = opened.indexOf(d.day) !== -1;
+      return '<li class="candle' + (lit ? ' is-lit' : '') + '">' +
+        '<svg viewBox="0 0 20 60"><path class="flame" d="M10 2 C 15 10, 14 15, 10 17 C 6 15, 5 10, 10 2 Z" fill="#E8B54A"/>' +
+        '<path class="flame" d="M10 8 C 12 12, 12 14, 10 15 C 8 14, 8 12, 10 8 Z" fill="#FFF4D6"/>' +
+        '<line x1="10" y1="17" x2="10" y2="21" stroke="#3B2218" stroke-width="1.2"/>' +
+        '<rect class="wax" x="5" y="21" width="10" height="38" rx="1.5" fill="rgba(248,242,236,.25)"/></svg>' +
+        '<small>' + d.day + '</small></li>';
+    }).join('');
+  }
+
+  function renderHeroCta(today) {
+    var ph = phase(today);
+    $('#hero-cta').textContent = ph === 'live' ? 'Abrir el regalo de hoy' : 'Ver el calendario';
+  }
+
+  function updateCountdowns() {
+    if (todayISO() !== lastToday) { renderGrid(); return; }
+    document.querySelectorAll('[data-cd]').forEach(function (el) {
+      el.textContent = 'Se abre en ' + countdown(startOf(el.getAttribute('data-cd')) - now().getTime());
     });
-    return;
+    if (phase(lastToday) === 'pre') renderBanner(lastToday);
   }
-  const a = getTodayAguinaldo();
-  if (!a || a.date !== date) return; // validación defensiva
-  if (state === STATE.AVAILABLE) openGift(btn, a);
-  else showReveal(a, { animate: false });
-}
 
-/* ───────────────────────── Apertura ───────────────────────── */
-async function openGift(btn, a) {
-  if (btn.dataset.busy) return;
-  btn.dataset.busy = '1';
-  track('novena_gift_open', a);
-  const grand = a.day === 9;
-
-  btn.classList.add('is-phase1'); // crece + la cinta se desata
-  await sleep(750);
-  btn.classList.add('is-phase2'); // la tapa se abre + luz interior
-  await sleep(650);
-  markOpened(a.date);
-  launchFireworks({ duration: grand ? 4200 : 2600, grand }); // fase 3 (no bloquea)
-  await sleep(500);
-  btn.dataset.state = STATE.OPENED;
-  btn.querySelector('.gift-label').innerHTML = `${ICON.check}${LABEL.opened}`;
-  const meta = btn.querySelector('.gift-meta');
-  if (!meta.querySelector('.gift-intention')) meta.insertAdjacentHTML('beforeend', `<span class="gift-intention">${esc(a.intention)}</span>`);
-  btn.setAttribute('aria-label', `${a.date.slice(-2)} de diciembre. Descubierto: ${a.intention}. Ver de nuevo tu aguinaldo.`);
-  delete btn.dataset.busy;
-  showReveal(a, { animate: true });
-}
-
-/* ───────────────────────── Revelación ───────────────────────── */
-function showReveal(a, { animate }) {
-  const sec = $('#revelacion');
-  const grand = a.day === 9;
-  sec.hidden = false;
-  sec.classList.toggle('is-grand', grand);
-  sec.classList.toggle('is-animated', animate && !prefersReducedMotion());
-  sec.innerHTML = `
-    <div class="reveal-inner">
-      <header class="rv rv-1 reveal-head">
-        <p class="eyebrow">Novena de Aguinaldos · ${formatLong(a.date)}</p>
-        <p class="reveal-daynum"><span>Día</span> ${a.day} <span>de 9</span></p>
-      </header>
-
-      <div class="rv rv-2 reveal-tradition">
-        <span class="reveal-icon">${ICON[a.culturalIcon] || ''}</span>
-        <div>
-          <p class="label">Consideración de hoy</p>
-          <p class="tradition-text">${esc(a.traditionalReference)}</p>
-          <p class="tradition-element">${esc(a.culturalElement)}</p>
-        </div>
-      </div>
-
-      <div class="rv rv-3 reveal-intention">
-        <p class="label">Nuestra intención</p>
-        <h2 class="intention-word">${esc(a.intention)}</h2>
-      </div>
-
-      <div class="rv rv-4 reveal-reflection">
-        <h3 class="reflection-title">${esc(a.headline)}</h3>
-        ${a.reflection.map((p) => `<p>${esc(p)}</p>`).join('')}
-      </div>
-    </div>
-
-    <div class="rv rv-5 aguinaldo" id="aguinaldo">
-      <div class="aguinaldo-divider"><span>${ICON.gift} Tu aguinaldo</span></div>
-      ${renderBenefit(a)}
-    </div>
-
-    ${renderProducts(a)}
-
-    <div class="rv rv-9 reveal-cta">
-      <a class="btn btn--primary btn--lg" href="${CONFIG.shop.url}${a.ctaDestination}" data-cta>${esc(a.ctaLabel)} ${ICON.arrow}</a>
-      <details class="conditions">
-        <summary>Condiciones</summary>
-        <ul>${a.conditions.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
-      </details>
-    </div>
-
-    ${grand ? renderClosing() : renderNext()}
-  `;
-  bindCommerce(sec, a);
-  sec.querySelector('[data-cta]').addEventListener('click', (e) => {
-    if (CONFIG.env === 'demo') { e.preventDefault(); toast('Demo: el CTA llevaría a ' + a.ctaDestination); }
-    if (a.giftType === 'annual-code') track('novena_annual_reward_claim', a, { action: 'cta' });
-    track('novena_product_click', a, { target: 'main_cta' });
-  });
-
-  if (!grand) startCountdown();
-  track('novena_gift_revealed', a, { first_open: animate });
-
-  // Fase 5: desplazamiento suave hacia el contenido revelado
-  setTimeout(() => sec.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' }), animate ? 350 : 0);
-  sec.focus({ preventScroll: true });
-}
-
-function renderNext() {
-  return `
-    <section class="next" aria-labelledby="next-title">
-      <p class="label">Mañana a las 00:00, hora de Colombia</p>
-      <h2 id="next-title" class="next-title">La magia continúa mañana.</h2>
-      <p class="next-lines">Una nueva intención.<br>Una nueva sorpresa.<br>Un nuevo aguinaldo.</p>
-      <div class="countdown" role="timer" aria-live="off">
-        <div><span data-cd="h">00</span><small>horas</small></div>
-        <div><span data-cd="m">00</span><small>minutos</small></div>
-        <div><span data-cd="s">00</span><small>segundos</small></div>
-      </div>
-      <p class="next-mail">Revisa tu correo, tenemos algo más para ti.</p>
-    </section>`;
-}
-
-function renderClosing() {
-  return `
-    <section class="next next--closing">
-      <img class="closing-x" src="${CONFIG.brand.xMarkUrl}" alt="" width="88" height="88">
-      <h2 class="next-title">Gracias por vivir nuestra novena.</h2>
-      <p class="next-lines">Nueve noches, nueve intenciones y nueve aguinaldos compartidos contigo.<br>
-      Que el 2027 te encuentre celebrando, sintiéndote segura y feliz con quien eres.</p>
-      <p class="claim">${esc(CAMPAIGN.claim)}</p>
-    </section>`;
-}
-
-function startCountdown() {
-  clearInterval(countdownTimer);
-  const tick = () => {
-    const ms = Math.max(0, msToNextMidnight());
-    const h = Math.floor(ms / 3.6e6), m = Math.floor((ms % 3.6e6) / 6e4), s = Math.floor((ms % 6e4) / 1000);
-    const set = (k, v) => { const el = document.querySelector(`[data-cd="${k}"]`); if (el) el.textContent = String(v).padStart(2, '0'); };
-    set('h', h); set('m', m); set('s', s);
-    if (ms === 0) { clearInterval(countdownTimer); boot(); }
-  };
-  tick();
-  countdownTimer = setInterval(tick, 1000);
-}
-
-/* Contador previo al inicio (15 de diciembre) */
-function renderPreCountdown() {
-  const box = $('#pre-countdown');
-  if (campaignPhase() !== 'pre') { box.hidden = true; return; }
-  box.hidden = false;
-  const tick = () => {
-    const ms = Math.max(0, msUntil(`${CAMPAIGN.start}T00:00:00-05:00`));
-    const d = Math.floor(ms / 8.64e7), h = Math.floor((ms % 8.64e7) / 3.6e6), m = Math.floor((ms % 3.6e6) / 6e4);
-    box.querySelector('[data-pre]').textContent =
-      `${d > 0 ? d + ' d · ' : ''}${String(h).padStart(2, '0')} h · ${String(m).padStart(2, '0')} min`;
-    if (ms === 0) boot();
-  };
-  tick();
-  clearInterval(renderPreCountdown._t);
-  renderPreCountdown._t = setInterval(tick, 15000);
-}
-
-/* ───────────────────────── Arranque ───────────────────────── */
-export function boot({ fromDemo = false } = {}) {
-  clearInterval(countdownTimer);
-  const rv = $('#revelacion');
-  rv.hidden = true; rv.innerHTML = '';
-  renderHero();
-  renderCalendar();
-  renderPreCountdown();
-  // Si hoy ya fue abierto, mostrar el contenido sin repetir la animación.
-  const t = getTodayAguinaldo();
-  if (t && localStorage.getItem(`novena-opened-${t.date}`) === '1' && !fromDemo) {
-    showRevealSilently(t);
+  /* ------------------------------------------------------------------ */
+  /* Interacción con las cajas                                           */
+  /* ------------------------------------------------------------------ */
+  function onBoxClick(btn) {
+    var d = dayByNum(Number(btn.getAttribute('data-day')));
+    var st = btn.getAttribute('data-state');
+    lastTrigger = btn;
+    if (st === 'locked') {
+      track('novena_locked_click', { day: d.day });
+      btn.classList.remove('is-shaking'); void btn.offsetWidth; btn.classList.add('is-shaking');
+      toast('Aún no es momento, vuelve el ' + longDate(d.date));
+      return;
+    }
+    if (st === 'today' && !btn.classList.contains('is-open')) { openAnimated(btn, d); return; }
+    track('novena_open_day', { day: d.day, word: d.word });
+    openModal(d, st);
   }
-}
 
-function showRevealSilently(a) {
-  // Muestra el contenido ya descubierto sin hacer scroll automático en la carga.
-  const orig = Element.prototype.scrollIntoView;
-  Element.prototype.scrollIntoView = () => {};
-  showReveal(a, { animate: false });
-  Element.prototype.scrollIntoView = orig;
-}
-
-function trackVisit() {
-  const today = bogota().iso;
-  const last = localStorage.getItem('novena-last-visit');
-  const t = getTodayAguinaldo();
-  track('novena_landing_view', t, { phase: campaignPhase() });
-  if (last && last !== today) track('novena_return_visit', t, { previous_visit: last });
-  localStorage.setItem('novena-last-visit', today);
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  initModal();
-  // DEMO: ?fecha=2026-12-18&hora=10:00 permite enlazar directamente a una fecha simulada.
-  const qp = new URLSearchParams(location.search);
-  if (CONFIG.env === 'demo' && /^2026-12-(1[5-9]|2[0-5])$/.test(qp.get('fecha') || '')) setDemoDate(qp.get('fecha'), qp.get('hora') || '09:00');
-  boot();
-  trackVisit();
-  $('#hero-cta').addEventListener('click', (e) => { e.preventDefault(); scrollToToday(); });
-  if (CONFIG.env === 'demo') {
-    import('./demo-panel.js').then((m) => m.initDemoPanel({ boot, toast }));
+  function openAnimated(btn, d) {
+    if (btn.getAttribute('aria-busy') === 'true') return;
+    btn.setAttribute('aria-busy', 'true');
+    track('novena_open_day', { day: d.day, word: d.word });
+    markOpened(d.day);
+    btn.classList.add('is-untying');           // se desata el moño
+    wait(550).then(function () {
+      btn.classList.add('is-open', 'is-lifting'); // se levanta la tapa + destello
+      return wait(750);
+    }).then(function () {
+      btn.classList.remove('is-untying');
+      btn.removeAttribute('aria-busy');
+      renderProgress();
+      btn.querySelector('.box__status').textContent = d.word + ' · ver de nuevo';
+      openModal(d, 'today');
+      if (d.day === 24) goldRain();
+    });
   }
-});
 
-// Exponer utilidades para el panel de demo
-export { scrollToToday, now };
+  /* ------------------------------------------------------------------ */
+  /* Modal del día                                                       */
+  /* ------------------------------------------------------------------ */
+  function codeRow(d, expired) {
+    if (!d.code) return '';
+    if (isMarker(d.code)) return '<div class="code-row"><span class="marker">' + esc(d.code) + '</span></div>';
+    return '<div class="code-row"><span class="code' + (expired ? ' is-expired' : '') + '">' + esc(d.code) + '</span>' +
+      (expired ? '' : '<button type="button" class="btn btn--copy" data-copy="' + esc(d.code) + '">' + ICON.copy + '<span>Copiar código</span></button>') +
+      '</div>';
+  }
+
+  function photoHTML(p) {
+    if (isMarker(p.src)) {
+      return '<figure class="m-photo"><div class="m-photo__img is-marker"><span class="marker">' + esc(p.src) + '</span></div></figure>';
+    }
+    return '<figure class="m-photo"><div class="m-photo__img"><img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '" loading="lazy" decoding="async"></div></figure>';
+  }
+
+  function openModal(d, st) {
+    var expired = st === 'past' && !d.validAllYear;
+    var url = withUtm(d.ctaUrl, d);
+    var completed = d.day === 24 && st === 'today' && readStore().opened.length >= 9;
+    var photos = d.photos || [];
+    var validity = d.validityText || ('Válido solo hoy ' + longDate(d.date) + ' en fajasfajitex.com. Aplican términos y condiciones.');
+
+    var html =
+      '<p class="m-label">' + longDate(d.date).toUpperCase() + ' · ' + esc(d.ordinal) + '</p>' +
+      '<h2 class="m-word" id="m-word">' + esc(d.word) + '</h2>' +
+      '<p class="m-phrase">' + esc(d.phrase) + '</p>' +
+      '<p class="m-text">' + esc(d.text) + '</p>' +
+      (completed ? '<p class="m-complete">Completaste tu novena Fajitex</p>' : '') +
+      '<section class="gift-card' + (d.day === 24 ? ' is-big' : '') + '" aria-label="' + esc(d.giftLabel) + '">' +
+        '<p class="gift-card__label">' + ICON.gift + esc(d.giftLabel) + '</p>' +
+        (expired ? '<p class="expired-note">Este aguinaldo ya pasó</p>' : '') +
+        '<p class="gift-text">' + rich(d.gift) + '</p>' +
+        codeRow(d, expired) +
+      '</section>' +
+      '<div class="m-products' + (photos.length > 1 ? ' is-pair' : '') + '">' + photos.map(photoHTML).join('') + '</div>' +
+      '<p class="m-product-name">' + rich(d.productName) + '</p>' +
+      '<div class="m-cta"><a class="btn btn--rojo btn--block" href="' + esc(url) + '" target="_blank" rel="noopener" data-cta>' +
+        esc(d.ctaLabel) + ICON.arrow + '</a></div>' +
+      (d.ctaUrlPending ? '<p class="m-cta-note">Enlace final del dúo: <span class="marker">' + esc(d.ctaUrlPending) + '</span>. Mientras tanto, colección de cinturillas.</p>' : '') +
+      '<p class="m-valid">' + (expired ? 'Este aguinaldo fue válido solo el ' + longDate(d.date) + '.' : esc(validity)) + '</p>' +
+      '<figure class="m-ambient"><img src="' + esc(d.ambientImage) + '" alt="Ambiente navideño: ' + esc(d.ambient) + '" loading="lazy" decoding="async">' +
+        '<figcaption><small>Esta noche de novena</small>' + esc(d.ambient.charAt(0).toUpperCase() + d.ambient.slice(1)) + '</figcaption></figure>';
+
+    var content = $('#modal-content');
+    content.innerHTML = html;
+    content.scrollTop = 0;
+
+    // Imágenes que no existan: no romper el diseño
+    content.querySelectorAll('.m-photo img').forEach(function (img) {
+      img.addEventListener('error', function () { img.parentNode.classList.add('is-missing'); img.remove(); });
+    });
+    var amb = content.querySelector('.m-ambient img');
+    amb.addEventListener('error', function () { amb.remove(); });
+
+    bindCopy(content, d);
+    content.querySelector('[data-cta]').addEventListener('click', function () {
+      track('novena_cta_click', { day: d.day, url: url });
+    });
+
+    var modal = $('#modal');
+    if (!modal.open) modal.showModal();
+    $('#modal-close').focus();
+  }
+
+  function bindCopy(root, d) {
+    var btn = root.querySelector('[data-copy]');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      copyText(d.code).then(function (ok) {
+        btn.classList.add('is-done');
+        btn.innerHTML = ICON.check + '<span>' + (ok ? '¡Copiado!' : 'Copia el código manualmente') + '</span>';
+        track('novena_copy_code', { day: d.day, code: d.code });
+        setTimeout(function () { btn.classList.remove('is-done'); btn.innerHTML = ICON.copy + '<span>Copiar código</span>'; }, 2400);
+      });
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, fallback);
+    }
+    return Promise.resolve(fallback());
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove(); return ok;
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Partículas doradas de fondo y lluvia dorada del día 24              */
+  /* ------------------------------------------------------------------ */
+  function ambientSparkles() {
+    if (reduceMotion) return;
+    var c = $('#sparkles'), ctx = c.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, parts = [];
+    function size() {
+      W = window.innerWidth; H = window.innerHeight;
+      c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(46, W / 22));
+      parts = Array.from({ length: n }, function () {
+        return { x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + .4, s: Math.random() * .25 + .06, p: Math.random() * 6.28 };
+      });
+    }
+    size(); window.addEventListener('resize', size);
+    function frame(t) {
+      if (!document.hidden) {
+        ctx.clearRect(0, 0, W, H);
+        parts.forEach(function (q) {
+          q.y -= q.s; q.x += Math.sin(t / 3000 + q.p) * .12;
+          if (q.y < -4) { q.y = H + 4; q.x = Math.random() * W; }
+          ctx.globalAlpha = .25 + .35 * (0.5 + 0.5 * Math.sin(t / 900 + q.p));
+          ctx.fillStyle = '#C9A96E';
+          ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 6.283); ctx.fill();
+        });
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function goldRain() {
+    if (reduceMotion) return;
+    var c = document.createElement('canvas');
+    c.className = 'gold-rain'; c.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(c);
+    var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = window.innerWidth, H = window.innerHeight;
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var cols = ['#C9A96E', '#E8D3A6', '#FFF4D6', '#B8925A'];
+    var flakes = Array.from({ length: W < 600 ? 110 : 180 }, function () {
+      return { x: Math.random() * W, y: -Math.random() * H, vy: 1.6 + Math.random() * 2.6, vx: (Math.random() - .5) * .8,
+        r: 1 + Math.random() * 2.6, a: Math.random() * 6.28, col: cols[Math.floor(Math.random() * cols.length)] };
+    });
+    var t0 = performance.now();
+    (function frame(t) {
+      var el = t - t0;
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = el > 3200 ? Math.max(0, 1 - (el - 3200) / 900) : 1;
+      flakes.forEach(function (f) {
+        f.y += f.vy; f.x += f.vx + Math.sin(el / 400 + f.a) * .4;
+        ctx.fillStyle = f.col;
+        ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.a + el / 500);
+        ctx.fillRect(-f.r, -f.r / 2.5, f.r * 2, f.r / 1.25);
+        ctx.restore();
+      });
+      if (el < 4100) requestAnimationFrame(frame); else c.remove();
+    })(t0);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Secciones estáticas a partir del JSON                               */
+  /* ------------------------------------------------------------------ */
+  function renderStatic() {
+    var c = DATA.campaign;
+    $('#terms-list').innerHTML = c.terms.map(function (t) { return '<li>' + rich(t) + '</li>'; }).join('');
+    $('#privacy-link').innerHTML = isMarker(c.privacyPolicyUrl)
+      ? 'política de tratamiento de datos <span class="marker">' + esc(c.privacyPolicyUrl) + '</span>'
+      : '<a href="' + esc(c.privacyPolicyUrl) + '" target="_blank" rel="noopener">política de tratamiento de datos</a>';
+    $('#social').innerHTML = c.social.map(function (s) {
+      return '<li>' + (isMarker(s.url)
+        ? '<span class="footer__social-pending">' + esc(s.name) + ' <span class="marker">' + esc(s.url) + '</span></span>'
+        : '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>') + '</li>';
+    }).join('');
+    $('#free-shipping').textContent = c.freeShipping;
+    $('#payments').innerHTML = c.payments.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
+
+    // Logo oficial desde el CDN; si no carga, logo local.
+    document.querySelectorAll('#logo, [data-logo]').forEach(function (img) {
+      img.addEventListener('error', function onErr() {
+        img.removeEventListener('error', onErr);
+        img.src = c.logoLocal;
+      });
+      img.src = c.logo;
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Arranque                                                            */
+  /* ------------------------------------------------------------------ */
+  function init() {
+    renderStatic();
+    renderGrid();
+    ambientSparkles();
+
+    $('#grid').addEventListener('click', function (e) {
+      var btn = e.target.closest('.box');
+      if (btn) onBoxClick(btn);
+    });
+
+    var modal = $('#modal');
+    $('#modal-close').addEventListener('click', function () { modal.close(); });
+    modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
+    modal.addEventListener('close', function () { if (lastTrigger) lastTrigger.focus(); });
+
+    $('#hero-cta').addEventListener('click', function () {
+      var btn = document.querySelector('.box[data-state="today"]');
+      var target = btn || $('#calendario');
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      if (btn) setTimeout(function () { onBoxClick(btn); }, reduceMotion ? 0 : 650);
+    });
+
+    setInterval(updateCountdowns, 30000);
+    if (previewBase !== null) console.info('[Novena] Modo prueba: fecha simulada ' + preview + ' (America/Bogota)');
+  }
+
+  fetch('data/novena.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (json) { DATA = json; init(); })
+    .catch(function (err) {
+      $('#grid').innerHTML = '<li style="grid-column:1/-1;text-align:center">No pudimos cargar la novena. Intenta de nuevo en unos minutos.</li>';
+      console.error('[Novena] Error cargando data/novena.json', err);
+    });
+})();

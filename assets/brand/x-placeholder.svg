@@ -1,0 +1,14 @@
+<!-- MARCADOR DE POSICIÓN — Reemplazar por la X escultórica OFICIAL de Fajitex.
+     Este archivo solo reserva el espacio y la composición; no representa la geometría oficial. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Espacio reservado para la X escultórica oficial de Fajitex">
+  <defs>
+    <linearGradient id="xa" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B3263A"/><stop offset=".45" stop-color="#960C1D"/><stop offset="1" stop-color="#5A0712"/>
+    </linearGradient>
+    <linearGradient id="xb" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6A2A55"/><stop offset=".5" stop-color="#441533"/><stop offset="1" stop-color="#22091A"/>
+    </linearGradient>
+  </defs>
+  <path d="M38 22c46 8 78 46 92 98s48 92 82 100c-46 6-86-30-102-82S70 46 38 22z" fill="url(#xa)"/>
+  <path d="M206 24c-44 10-74 48-88 98s-46 90-86 96c48 8 88-28 104-80s34-90 70-114z" fill="url(#xb)" opacity=".96"/>
+</svg>

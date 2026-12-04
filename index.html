@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La Novena de Aguinaldos Fajitex</title>
+  <meta name="description" content="9 días, 9 intenciones, 9 aguinaldos. Del 16 al 24 de diciembre, cada día una nueva sorpresa de Fajitex para ti.">
+  <meta name="theme-color" content="#441533">
+  <meta name="robots" content="noindex, nofollow"><!-- Prototipo: no indexar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Tipografías provisionales: reemplazar por las oficiales del ecommerce Fajitex -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/novena.css">
+  <link rel="modulepreload" href="js/app.js">
+</head>
+<body>
+  <a class="sr-only" href="#calendario">Ir al calendario</a>
+
+  <div class="proto-bar" role="note">Prototipo · Datos comerciales de demostración · No es el sitio oficial</div>
+  <div class="announce">Navidad, qué bien te queda celebrar</div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="header-back" href="https://www.fajasfajitex.com" aria-label="Ir a la tienda Fajitex">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <span>Tienda</span>
+      </a>
+      <!-- Logo oficial: reemplazar el logotipo de texto provisional por el SVG oficial (CONFIG.brand.logoUrl) -->
+      <a class="logo" href="https://www.fajasfajitex.com" aria-label="Fajitex, inicio"><span class="logo__word">FAJITEX</span></a>
+      <div class="header-icons">
+        <a class="icon-btn" href="https://www.fajasfajitex.com/account" aria-label="Mi cuenta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        </a>
+        <a class="icon-btn" href="https://www.fajasfajitex.com/cart" aria-label="Carrito">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 7h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+          <span class="cart-count" data-cart-count hidden>0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero__copy">
+          <p class="hero__kicker">Fajitex · Navidad 2026</p>
+          <h1 id="hero-title">La Novena <em>de Aguinaldos</em></h1>
+          <p class="hero__tagline">9 días, 9 intenciones, 9 aguinaldos.</p>
+          <p class="hero__dates">Del 16 al 24 de diciembre</p>
+          <p class="hero__status" id="hero-status" aria-live="polite"></p><br>
+          <a class="btn btn--light" id="hero-cta" href="#calendario">Mi aguinaldo de hoy</a>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <img class="hero__x" src="assets/brand/x-placeholder.svg" alt="" width="240" height="240">
+          <div class="hero__boxes" id="hero-boxes"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="calendar" id="calendario" aria-labelledby="cal-title">
+      <div class="wrap">
+        <header class="calendar__head">
+          <p class="eyebrow">Nuestra novena</p>
+          <h2 class="calendar__title" id="cal-title">Cada día, una nueva <em>razón para celebrar.</em></h2>
+          <p class="calendar__note" id="calendar-note"></p>
+          <p class="pre-countdown" id="pre-countdown" hidden>Faltan <strong data-pre></strong> para el primer aguinaldo</p>
+        </header>
+        <ol class="calendar__grid" id="calendar-grid" aria-label="Calendario de aguinaldos del 16 al 24 de diciembre"></ol>
+      </div>
+    </section>
+
+    <section class="reveal" id="revelacion" tabindex="-1" aria-live="polite" aria-label="Tu aguinaldo de hoy" hidden></section>
+
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="wrap">
+        <h2 class="sr-only" id="intro-title">Sobre la Novena de Aguinaldos</h2>
+        <p class="intro__lead">En Colombia, diciembre tiene algo especial. Nos reunimos, cantamos, compartimos y esperamos con ilusión la llegada de la Navidad.</p>
+        <p>Este año queremos vivir nuestra novena contigo.</p>
+        <p>Del 16 al 24 de diciembre, cada día tenemos una intención y un aguinaldo especial para ti.</p>
+        <p class="intro__mail">Revisa tu correo cada mañana. Una nueva sorpresa estará esperando por ti.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span class="logo__word">FAJITEX</span>
+      <p class="claim">Navidad, qué bien te queda celebrar.</p>
+      <nav aria-label="Enlaces del pie de página">
+        <a href="https://www.fajasfajitex.com">Tienda</a>
+        <a href="https://www.fajasfajitex.com/account">Mi cuenta</a>
+        <a href="#calendario">Calendario</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <div class="modal__inner">
+      <button type="button" class="modal__close" id="modal-close" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <p class="eyebrow" id="modal-eyebrow"></p>
+      <h2 id="modal-title"></h2>
+      <div class="modal__body" id="modal-body"></div>
+      <button type="button" class="btn btn--primary" id="modal-cta"></button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

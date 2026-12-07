@@ -225,6 +225,30 @@ button{font:inherit;color:inherit;cursor:pointer}
 .giro .prod__off{z-index:2}
 .giro__tip{position:absolute;right:8px;bottom:8px;z-index:2;padding:4px 9px;border-radius:20px;background:rgba(68,21,51,.85);color:var(--crema);font:400 9.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 @media (prefers-reduced-motion:reduce){.giro__cara{transition:none}.giro:not(.is-tocado) .giro__cara--frente,.trio__slot--gratis{animation:none}}
+/* Día 19 · Marilyn: dúo con titular grande y sellos */
+.duo__t{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 16px;color:var(--morado)}
+.duo__t small{display:block;font:400 10px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.duo__a,.duo__b{display:flex;flex-direction:column;align-items:center;line-height:1}
+.duo__a b{font:400 64px/.95 var(--serif)}
+.duo__b{position:relative;padding:12px 18px 10px;border-radius:8px;background:radial-gradient(120% 120% at 30% 0%,#C0142B,var(--rojo) 55%,#6E0815);color:var(--crema);
+  box-shadow:0 10px 22px -10px rgba(150,12,29,.8);transform:rotate(-3deg);animation:late 2.2s ease-in-out infinite}
+.duo__b b{font:400 64px/.95 var(--serif);letter-spacing:-.01em}
+.duo__b b i{font-style:normal;font-size:.55em;vertical-align:.55em}
+.duo__b::after{content:'';position:absolute;inset:4px;border:1px dashed rgba(248,241,231,.55);border-radius:6px;pointer-events:none}
+.duo__mas{font:400 34px/1 var(--serif);color:var(--rojo)}
+@keyframes late{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(-1deg) scale(1.06)}}
+.prods--duo .prod:last-child{transform:rotate(2.2deg)}
+.prods--duo .prod:last-child:hover{transform:rotate(0) translateY(-3px)}
+.prods--duo .prod:last-child{border:2px solid var(--rojo)}
+.sello{position:absolute;z-index:3;top:8px;left:8px;width:62px;height:62px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--morado);color:var(--crema);font:400 24px/1 var(--serif);box-shadow:0 6px 14px -6px rgba(0,0,0,.6);transform:rotate(-10deg)}
+.sello small{font:400 8.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.sello b{font-weight:400}
+.prods--duo .prod:last-child .sello{left:auto;right:8px;width:74px;height:74px;font-size:28px;background:var(--rojo);transform:rotate(12deg);
+  outline:2px dashed rgba(248,241,231,.6);outline-offset:-6px;animation:sello 2.2s ease-in-out infinite}
+@keyframes sello{0%,100%{transform:rotate(12deg) scale(1)}50%{transform:rotate(6deg) scale(1.1)}}
+@media(min-width:620px){.duo__a b,.duo__b b{font-size:76px}}
+@media (prefers-reduced-motion:reduce){.duo__b,.prods--duo .sello{animation:none}}
 /* Número y estado */
 .door__num{position:absolute;z-index:3;left:12px;top:12px;font:400 clamp(34px,9vw,54px)/1 var(--serif);color:var(--crema);text-shadow:0 2px 10px rgba(0,0,0,.4)}
 .door__estado{position:absolute;z-index:3;left:12px;bottom:10px;right:10px;display:flex;align-items:center;gap:6px;font:400 9px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--crema)}
@@ -412,7 +436,7 @@ dialog[open] .m{animation:entra .5s var(--ease)}
 @keyframes abreme{0%,70%,100%{transform:rotate(2.2deg)}74%{transform:rotate(-2deg) scale(1.03)}78%{transform:rotate(5deg) scale(1.03)}82%{transform:rotate(-1deg)}86%{transform:rotate(3.5deg)}90%{transform:rotate(2.2deg)}}
 .combo__mas{position:absolute;z-index:6;left:50%;top:38%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;display:grid;place-items:center;
   background:var(--rojo);color:var(--crema);font:400 26px/1 var(--serif);box-shadow:0 0 0 4px var(--crema),0 8px 18px rgba(0,0,0,.25);animation:mas 2.4s ease-in-out infinite}
-@keyframes mas{0%,100%{transform:scale(1)}50%{transform:scale(1.12) rotate(90deg)}}
+@keyframes mas{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
 .prods--combo .prod__n{font-size:15px}
 .prods--combo .prod__d{font-size:11px}
 .prod--regalo .prod__foto{overflow:visible}
@@ -637,9 +661,9 @@ const PRODUCTOS = {
     banner:'../assets/productos/banner-bodys.mp4', poster:'../assets/productos/banner-bodys-poster.webp',
     body:{nombre:'Body Control', frente:'../assets/productos/body-control-frente.webp', espalda:'../assets/productos/body-control-espalda.webp',
       talle:'Nuevo · Acceso anticipado', desc:'Control y reducción de abdomen. Manga corta y escote cuadrado.', ideal:'Jeans, faldas y pantalones de tiro alto.'}},
-  19: {titulo:'Tus dos Marilyn', ver:'Ver Marilyn', items:[
-    {nombre:'Faja Marilyn', foto:null, talle:'Primera faja', desc:'Precio regular.', pend:'Foto oficial pendiente'},
-    {nombre:'Faja Marilyn', foto:null, off:'−50%', talle:'Segunda faja', desc:'50% OFF en la segunda.', pend:'Foto oficial pendiente'}
+  19: {titulo:'Tus dos Marilyn', ver:'Ver Marilyn', combo:true, duo:true, items:[
+    {nombre:'Faja Marilyn', foto:'../assets/productos/marilyn-negra.webp', sello:'<small>Paga</small>1ª', talle:'Primera faja', desc:'Pagas tu primera Marilyn.'},
+    {nombre:'Faja Marilyn', foto:'../assets/productos/marilyn-color-piel.webp', sello:'<b>50%</b><small>OFF</small>', talle:'Segunda faja', desc:'Llévate la segunda con 50% OFF.'}
   ]},
   20: {titulo:'Tu combo de cuidado integral', ver:'Ver combo', items:[
     {nombre:'Faja posquirúrgica', foto:null, off:'−25%', talle:'Posquirúrgica', desc:'Uso posparto: por confirmar según la referencia.', pend:'Referencia y foto pendientes'},
@@ -770,9 +794,9 @@ function revelar(d){
   const p = PUERTAS[d];
   const elem = d === 24 ? belenSVG(true) + `<p class="belen__cap" aria-live="polite">Toca cada figura del pesebre</p>` : `<span class="door__ph">${svgIcon(p.icon)}</span>`;
   const pr = PRODUCTOS[d];
-  const prods = !pr ? '' : pr.bodys ? bodysHTML(pr, d) : `<p class="prods__t">${pr.titulo}</p><div class="prods ${pr.combo ? 'prods--combo' : 'prods--3'}">${pr.items.map((r, i) => (pr.combo && i === 1 ? '<span class="combo__mas" aria-hidden="true">+</span>' : '') + (r.regalo ? tarjetaRegalo(r) : `
+  const prods = !pr ? '' : pr.bodys ? bodysHTML(pr, d) : `${pr.duo ? DUO_T : `<p class="prods__t">${pr.titulo}</p>`}<div class="prods ${pr.combo ? 'prods--combo' : 'prods--3'}${pr.duo ? ' prods--duo' : ''}">${pr.items.map((r, i) => (pr.combo && i === 1 ? '<span class="combo__mas" aria-hidden="true">+</span>' : '') + (r.regalo ? tarjetaRegalo(r) : `
       <a class="prod prod--real" href="${r.url ? urlUtm(r.url, d) : ctaUrl(d)}" target="_blank" rel="noopener">
-        <span class="prod__foto">${r.foto ? `<img src="${r.foto}" alt="${r.nombre}" loading="lazy">` : `<span class="prod__pend">${r.pend || 'Foto oficial pendiente'}</span>`}${r.off ? `<span class="prod__off">${r.off}</span>` : ''}</span>
+        <span class="prod__foto">${r.foto ? `<img src="${r.foto}" alt="${r.nombre}" loading="lazy">` : `<span class="prod__pend">${r.pend || 'Foto oficial pendiente'}</span>`}${r.off ? `<span class="prod__off">${r.off}</span>` : ''}${r.sello ? `<span class="sello">${r.sello}</span>` : ''}</span>
         <span class="prod__b"><span class="prod__talle">${r.talle}</span><span class="prod__n">${r.nombre}</span>
         <span class="prod__d">${r.desc}</span>${r.ideal ? `<span class="prod__i"><b>Ideal para:</b> ${r.ideal}</span>` : ''}
         <span class="prod__ver">${pr.ver} →</span></span></a>`)).join('')}</div>`;
@@ -802,6 +826,10 @@ function revelar(d){
       <p class="m__manana"><small>${d === 24 ? 'GRACIAS' : 'MAÑANA'}</small>${d === 24 ? 'Gracias por vivir esta novena con nosotras.' : 'Una nueva sorpresa te espera mañana.'}</p>
     </div>`);
 }
+/* Día 19: titular grande 'Paga 1 · la 2ª al 50%' */
+const DUO_T = `<div class="duo__t" aria-label="Paga una Marilyn y llévate la segunda con 50% de descuento">
+  <span class="duo__a"><small>Paga</small><b>1</b></span><span class="duo__mas" aria-hidden="true">+</span>
+  <span class="duo__b"><small>la segunda con</small><b>50<i>%</i></b><small>OFF</small></span></div>`;
 /* Día 18: banner de los nuevos Bodys + 'paga 2, lleva 3' + body que gira (frente/espalda) */
 function bodysHTML(pr, d){
   const b = pr.body, mini = `<img src="${b.frente}" alt="" loading="lazy">`;

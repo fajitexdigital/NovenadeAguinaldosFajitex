@@ -355,7 +355,29 @@ dialog[open] .m{animation:entra .5s var(--ease)}
 .envoltura.is-abierta .envoltura__cinta--h{opacity:0;transform:scaleX(0)}
 .envoltura.is-abierta .envoltura__hoja--izq{transform:perspective(600px) rotateY(80deg) translateX(-30%)}
 .envoltura.is-abierta .envoltura__hoja--der{transform:perspective(600px) rotateY(-80deg) translateX(30%)}
-.prod--regalo .prod__off{z-index:4;opacity:0;transition:opacity .4s ease 1s}
+.prod--regalo .prod__b.regalo__despues{display:none}
+.prod--regalo.is-descubierto .prod__b.regalo__antes{display:none}
+.prod--regalo.is-descubierto .prod__b.regalo__despues{display:flex;animation:capIn .6s var(--ease) .5s both}
+.regalo__antes .prod__n{color:var(--rojo)}
+/* Combo: cinturilla + regalo, lado a lado y con más juego */
+.prods--combo{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:4px 0 22px;padding:6px 2px;overflow:visible}
+.prods--combo .prod{transition:transform .35s var(--ease),box-shadow .35s}
+.prods--combo .prod:first-child{transform:rotate(-2.2deg)}
+.prods--combo .prod--regalo{transform:rotate(2.2deg);animation:abreme 3.2s ease-in-out infinite 1s}
+.prods--combo .prod--regalo.is-descubierto{animation:none;transform:rotate(0) scale(1.02);box-shadow:0 14px 30px rgba(150,12,29,.25)}
+.prods--combo .prod:first-child:hover{transform:rotate(0) translateY(-3px)}
+@keyframes abreme{0%,70%,100%{transform:rotate(2.2deg)}74%{transform:rotate(-2deg) scale(1.03)}78%{transform:rotate(5deg) scale(1.03)}82%{transform:rotate(-1deg)}86%{transform:rotate(3.5deg)}90%{transform:rotate(2.2deg)}}
+.combo__mas{position:absolute;z-index:6;left:50%;top:38%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;display:grid;place-items:center;
+  background:var(--rojo);color:var(--crema);font:400 26px/1 var(--serif);box-shadow:0 0 0 4px var(--crema),0 8px 18px rgba(0,0,0,.25);animation:mas 2.4s ease-in-out infinite}
+@keyframes mas{0%,100%{transform:scale(1)}50%{transform:scale(1.12) rotate(90deg)}}
+.prods--combo .prod__n{font-size:15px}
+.prods--combo .prod__d{font-size:11px}
+.prod--regalo .prod__foto{overflow:visible}
+.prod--regalo .prod__foto img{border-radius:4px 4px 0 0}
+.prod--regalo .envoltura{overflow:hidden;border-radius:4px 4px 0 0}
+.confeti{position:absolute;left:50%;top:42%;z-index:8;width:7px;height:11px;pointer-events:none;animation:confeti 1.5s cubic-bezier(.2,.7,.3,1) both}
+@keyframes confeti{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) + 90px)) rotate(var(--r));opacity:0}}
+.prod__off{z-index:4;opacity:0;transition:opacity .4s ease 1s}
 .prod--regalo.is-descubierto .prod__off{opacity:1}
 .prod--regalo.is-descubierto .prod__foto img{animation:revela 1.2s var(--ease) .4s both}
 @keyframes revela{from{transform:scale(1.12);filter:brightness(1.4)}to{transform:none;filter:none}}
@@ -501,7 +523,7 @@ const PUERTAS = {
       intencion:'Confianza', consid:'Estrella de Belén.',
       reflexion:'Así como la estrella de Belén ilumina el camino hacia la Navidad, queremos que la confianza ilumine cada una de tus decisiones.\n\nQue puedas elegir ese vestido, ese escote o esa blusa que tanto te gusta, sin que nada limite tus ganas de lucir increíble.',
       deseo:'Que la confianza sea eso que nunca te falte al salir de casa.',
-      titular:'Que nada te limite al momento de vestir.', beneficio:'Por la compra de una cinturilla, recibe unos cubrepezones de la marca UVA.', codigo:'CONFIANZA', cta:'Mi cinturilla y mi regalo'},
+      titular:'Que nada te limite al momento de vestir.', beneficio:'Por la compra de una cinturilla, recibe un regalo.', codigo:'CONFIANZA', cta:'Mi cinturilla y mi regalo'},
   18:{color:'rojo', img:null, elemento:'Natilla y buñuelos', icon:'natilla', etiqueta:false, ordinal:'TERCER',
       intencion:'Bienestar', consid:'Natilla y buñuelos.',
       reflexion:'Los buñuelos recién hechos, la natilla, los villancicos y esas conversaciones que se alargan después de la novena.\n\nDiciembre nos recuerda que el bienestar también está en disfrutar las pequeñas cosas.\n\nComo estrenar una prenda que moldea tus curvas, te hace sentir cómoda y te permite crear diferentes formas de vestir.',
@@ -564,10 +586,9 @@ const PRODUCTOS = {
     {nombre:'Shorts levanta glúteos talle alto', foto:'../assets/productos/shorts-levanta-gluteos-talle-alto.webp',
      talle:'Talle alto · Corto', desc:'Realzan los glúteos, moldean las caderas, definen la cintura y controlan el abdomen completo hasta debajo del busto.', ideal:'Vestidos, enterizos y prendas de tiro alto.'}
   ]},
-  17: {titulo:'Tu cinturilla y tu regalo', ver:'Ver cinturillas', items:[
-    {nombre:'Cinturilla Fajitex negra', foto:'../assets/productos/cinturilla-negra.webp', talle:'Compra', desc:'Define tu cintura y estiliza tu figura.', url:'/collections/ver-todas-las-cinturillas-fajitex'},
-    {nombre:'Cinturilla Fajitex color piel', foto:'../assets/productos/cinturilla-color-piel.webp', talle:'Compra', desc:'Define tu cintura y estiliza tu figura.', url:'/collections/ver-todas-las-cinturillas-fajitex'},
-    {nombre:'Cubrepezones UVA', foto:'../assets/productos/cubrepezones.webp', regalo:true, off:'Regalo', talle:'Tu obsequio', desc:'Recíbelos de regalo por la compra de tu cinturilla.'}
+  17: {titulo:'Tu cinturilla y tu regalo', ver:'Ver cinturillas', combo:true, items:[
+    {nombre:'Cinturilla Fajitex', foto:'../assets/productos/cinturilla-negra.webp', talle:'Tu compra', desc:'Define tu cintura y estiliza tu figura.', url:'/collections/ver-todas-las-cinturillas-fajitex'},
+    {nombre:'Cubrepezones UVA', foto:'../assets/productos/cubrepezones.webp', regalo:true, off:'Regalo', talle:'Tu obsequio', desc:'Tuyos por la compra de tu cinturilla.'}
   ]},
   18: {titulo:'Paga 2 y lleva 3', ver:'Ver bodys', items:[1,2,3].map(i => (
     {nombre:'Body Control', foto:null, off:i === 3 ? '¡Gratis!' : 'Nuevo', talle:'Acceso anticipado', desc:'Nueva colección Bodys Control.', pend:'Foto oficial y referencia ' + i + ' pendientes'}))},
@@ -704,12 +725,12 @@ function revelar(d){
   const p = PUERTAS[d];
   const elem = d === 24 ? belenSVG(true) + `<p class="belen__cap" aria-live="polite">Toca cada figura del pesebre</p>` : usaFoto(p) ? `<img src="${p.img}" alt="${p.elemento}">` : `<span class="door__ph">${svgIcon(p.icon)}<small>Imagen pendiente · ${p.elemento}</small></span>`;
   const pr = PRODUCTOS[d];
-  const prods = !pr ? '' : `<p class="prods__t">${pr.titulo}</p><div class="prods prods--3">${pr.items.map(r => r.regalo ? tarjetaRegalo(r) : `
+  const prods = !pr ? '' : `<p class="prods__t">${pr.titulo}</p><div class="prods ${pr.combo ? 'prods--combo' : 'prods--3'}">${pr.items.map((r, i) => (pr.combo && i === 1 ? '<span class="combo__mas" aria-hidden="true">+</span>' : '') + (r.regalo ? tarjetaRegalo(r) : `
       <a class="prod prod--real" href="${r.url ? urlUtm(r.url, d) : ctaUrl(d)}" target="_blank" rel="noopener">
         <span class="prod__foto">${r.foto ? `<img src="${r.foto}" alt="${r.nombre}" loading="lazy">` : `<span class="prod__pend">${r.pend || 'Foto oficial pendiente'}</span>`}${r.off ? `<span class="prod__off">${r.off}</span>` : ''}</span>
         <span class="prod__b"><span class="prod__talle">${r.talle}</span><span class="prod__n">${r.nombre}</span>
         <span class="prod__d">${r.desc}</span>${r.ideal ? `<span class="prod__i"><b>Ideal para:</b> ${r.ideal}</span>` : ''}
-        <span class="prod__ver">${pr.ver} →</span></span></a>`).join('')}</div>`;
+        <span class="prod__ver">${pr.ver} →</span></span></a>`)).join('')}</div>`;
   const codigo = p.codigo ? `<div class="codigo"><span>${p.codigo}</span><button class="btn btn--morado" onclick="copiar(this,'${p.codigo}')">Copiar código</button></div>` : '';
   const beneficio = d === 24
     ? `<div class="anual"><p style="font:400 10px/1.4 var(--sans);letter-spacing:.24em">GRAN AGUINALDO · 2027</p>
@@ -745,19 +766,27 @@ const MONO = '<svg viewBox="0 0 120 80" aria-hidden="true"><defs><linearGradient
   + '<ellipse cx="60" cy="40" rx="9" ry="8" fill="url(#satin)" stroke="#C9AE90" stroke-width="1"/></svg>';
 function tarjetaRegalo(r){
   return `<div class="prod prod--real prod--regalo">
-    <span class="prod__foto"><img src="${r.foto}" alt="${r.nombre}" loading="lazy">${r.off ? `<span class="prod__off">${r.off}</span>` : ''}
+    <span class="prod__foto"><img src="${r.foto}" alt="" loading="lazy">${r.off ? `<span class="prod__off">${r.off}</span>` : ''}
       <button type="button" class="envoltura" aria-label="Abrir tu regalo">
         <span class="envoltura__hoja envoltura__hoja--izq"></span><span class="envoltura__hoja envoltura__hoja--der"></span>
         <span class="envoltura__cinta envoltura__cinta--v"></span><span class="envoltura__cinta envoltura__cinta--h"></span>
         <span class="envoltura__mono">${MONO}</span>
         <span class="envoltura__txt">Toca el moño<br>y abre tu regalo</span>
       </button></span>
-    <span class="prod__b"><span class="prod__talle">${r.talle}</span><span class="prod__n">${r.nombre}</span><span class="prod__d">${r.desc}</span></span></div>`;
+    <span class="prod__b regalo__antes"><span class="prod__talle">Tu regalo</span><span class="prod__n">¿Qué será?</span><span class="prod__d">Toca el moño para descubrirlo.</span></span>
+    <span class="prod__b regalo__despues" aria-live="polite"><span class="prod__talle">${r.talle}</span><span class="prod__n">${r.nombre}</span><span class="prod__d">${r.desc}</span></span></div>`;
 }
 document.addEventListener('click', e => {
   const env = e.target.closest('.envoltura'); if (!env || env.classList.contains('is-abierta')) return;
   env.classList.add('is-abierta'); sonidoApertura();
   const card = env.closest('.prod--regalo'); card.classList.add('is-descubierto');
+  card.querySelector('img').alt = card.querySelector('.regalo__despues .prod__n').textContent;
+  // Confeti en colores de marca
+  const foto = card.querySelector('.prod__foto'), COLS = ['#960C1D','#C2283C','#441533','#B76A9A','#F8F1E7','#FFFFFF'];
+  for (let i = 0; i < 34; i++){ const c = document.createElement('i'); c.className = 'confeti';
+    const ang = Math.random()*Math.PI*2, dist = 60 + Math.random()*90;
+    c.style.cssText = `--x:${Math.cos(ang)*dist}px;--y:${Math.sin(ang)*dist - 40}px;--r:${Math.random()*720-360}deg;background:${COLS[i % COLS.length]};animation-delay:${Math.random()*.15}s;${Math.random()<.4?'border-radius:50%;width:6px;height:6px':''}`;
+    foto.appendChild(c); setTimeout(() => c.remove(), 1700); }
   setTimeout(() => env.remove(), 1400);
 });
 /* Pesebre interactivo del modal: tocar una figura la ilumina y cuenta su significado */
@@ -826,8 +855,91 @@ let sonido = false, ac = null;
 try { sonido = localStorage.getItem('novena-sonido') === 'on'; } catch(e){}
 const bSon = document.getElementById('sonido');
 function pintaSon(){ bSon.textContent = 'Sonido: ' + (sonido ? 'ON' : 'OFF'); bSon.setAttribute('aria-pressed', sonido); }
-bSon.onclick = () => { sonido = !sonido; try{localStorage.setItem('novena-sonido', sonido?'on':'off')}catch(e){} pintaSon(); };
+bSon.onclick = () => { sonido = !sonido; try{localStorage.setItem('novena-sonido', sonido?'on':'off')}catch(e){} pintaSon(); sonido ? Musica.play() : Musica.stop(); };
 pintaSon();
+// Si la preferencia guardada es ON, la música arranca con el primer toque (los navegadores exigen un gesto)
+if (sonido) addEventListener('pointerdown', () => sonido && Musica.play(), {once:true});
+
+/* "Noche de luces": melodía navideña original con toques de música electrónica.
+   Composición propia generada con Web Audio (sin grabaciones ni melodías protegidas).
+   116 BPM · Do mayor · Do – Lam – Fa – Sol. Capas: campana FM, arpegio, pad con efecto sidechain,
+   bajo pulsante, bombo four-on-the-floor y cascabeles. */
+const Musica = (() => {
+  const BPM = 116, PASO = 60 / BPM / 4, PASOS = 128; // 8 compases de 16 semicorcheas
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  const ACORDES = [[48,52,55],[45,48,52],[41,45,48],[43,47,50],[48,52,55],[45,48,52],[41,45,48],[48,52,55]];
+  const ACORDE_B = {6:[43,47,50]};             // compás 7: Fa → Sol a mitad
+  const BAJO = [36,33,29,31,36,33,29,36];
+  const MELODIA = [
+    [[0,76,2],[2,79,2],[4,84,2],[6,83,2],[8,79,4],[12,76,4]],
+    [[0,81,3],[3,79,3],[6,76,2],[8,72,4],[12,74,4]],
+    [[0,77,2],[2,81,2],[4,84,2],[6,86,2],[8,84,3],[11,81,3],[14,79,2]],
+    [[0,79,4],[4,83,2],[6,86,2],[8,83,4],[12,79,2],[14,74,2]],
+    [[0,76,2],[2,79,2],[4,84,2],[6,88,2],[8,86,4],[12,84,4]],
+    [[0,84,2],[2,83,2],[4,81,4],[8,76,4],[12,79,4]],
+    [[0,77,2],[2,81,2],[4,84,4],[8,83,2],[10,86,2],[12,79,4]],
+    [[0,84,4],[4,79,2],[6,76,2],[8,72,8]]];
+  let bus, comp, ruido, paso = 0, proximo = 0, timer = null, sidechain;
+  function init(){
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (bus) return;
+    comp = ac.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; comp.connect(ac.destination);
+    bus = ac.createGain(); bus.gain.value = 0; bus.connect(comp);
+    sidechain = ac.createGain(); sidechain.connect(bus);
+    ruido = ac.createBuffer(1, ac.sampleRate * .5, ac.sampleRate);
+    const d = ruido.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const env = (g, t, a, v, dec) => { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + dec); };
+  function bombo(t){ const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .14);
+    env(g, t, .003, .55, .28); o.connect(g).connect(bus); o.start(t); o.stop(t + .35);
+    // "Sidechain": el pad y el arpegio respiran con cada golpe
+    sidechain.gain.cancelScheduledValues(t); sidechain.gain.setValueAtTime(.25, t); sidechain.gain.linearRampToValueAtTime(1, t + PASO * 3); }
+  function cascabel(t, v){ const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = ruido;
+    f.type = 'bandpass'; f.frequency.value = 8200 + Math.random() * 1500; f.Q.value = 3; env(g, t, .002, v, .07 + Math.random() * .05);
+    s.connect(f).connect(g).connect(bus); s.start(t, Math.random() * .3); s.stop(t + .15); }
+  function bajo(t, m){ const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = mtof(m);
+    f.type = 'lowpass'; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(220, t + .18); env(g, t, .005, .22, .2);
+    o.connect(f).connect(g).connect(bus); o.start(t); o.stop(t + .25); }
+  function pad(t, acorde, dur){ acorde.forEach(m => [-7, 7].forEach(det => { const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+    o.type = 'sawtooth'; o.frequency.value = mtof(m + 12); o.detune.value = det; f.type = 'lowpass'; f.frequency.value = 1300;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.028, t + .25); g.gain.setValueAtTime(.028, t + dur - .2); g.gain.linearRampToValueAtTime(0, t + dur);
+    o.connect(f).connect(g).connect(sidechain); o.start(t); o.stop(t + dur + .05); })); }
+  function arpegio(t, m){ const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain(); o.type = 'square'; o.frequency.value = mtof(m);
+    f.type = 'lowpass'; f.frequency.value = 2600; f.Q.value = 6; env(g, t, .004, .035, .12); o.connect(f).connect(g).connect(sidechain); o.start(t); o.stop(t + .18); }
+  function campana(t, m, dur){ // síntesis FM tipo celesta
+    const c = ac.createOscillator(), mo = ac.createOscillator(), mg = ac.createGain(), g = ac.createGain();
+    c.frequency.value = mtof(m); mo.frequency.value = mtof(m) * 3.5; mg.gain.setValueAtTime(mtof(m) * 2.2, t); mg.gain.exponentialRampToValueAtTime(1, t + .6);
+    mo.connect(mg).connect(c.frequency); env(g, t, .004, .11, Math.max(.5, dur * PASO * 2.2));
+    const eco = ac.createDelay(); eco.delayTime.value = PASO * 3; const ge = ac.createGain(); ge.gain.value = .28;
+    c.connect(g); g.connect(bus); g.connect(eco).connect(ge).connect(bus);
+    c.start(t); mo.start(t); c.stop(t + 2.5); mo.stop(t + 2.5); }
+  function programa(n, t){
+    const compas = Math.floor(n / 16), s = n % 16, intro = vuelta === 0 && compas < 2;
+    if (s % 4 === 0 && !intro) bombo(t);
+    cascabel(t, s % 4 === 2 ? .09 : .035);
+    if (s % 4 === 2 && !intro) bajo(t, BAJO[compas]);
+    const acorde = (ACORDE_B[compas] && s >= 8) ? ACORDE_B[compas] : ACORDES[compas];
+    if (s === 0 || (ACORDE_B[compas] && s === 8)) pad(t, acorde, PASO * (ACORDE_B[compas] ? 8 : 16));
+    if (!intro || s % 2 === 0) arpegio(t, acorde[(s * 2 + (s % 3)) % 3] + 24 + (s % 8 >= 4 ? 12 : 0));
+    MELODIA[compas].forEach(([p, m, d]) => { if (p === s) campana(t, m, d); });
+  }
+  let vuelta = 0;
+  function tick(){
+    while (proximo < ac.currentTime + .15){ programa(paso, proximo); proximo += PASO; paso = (paso + 1) % PASOS; if (paso === 0) vuelta++; }
+  }
+  return {
+    play(){ try { init(); ac.resume(); if (timer) return; paso = 0; vuelta = 0; proximo = ac.currentTime + .08;
+      bus.gain.cancelScheduledValues(ac.currentTime); bus.gain.setValueAtTime(bus.gain.value, ac.currentTime); bus.gain.linearRampToValueAtTime(.32, ac.currentTime + 1.2);
+      timer = setInterval(tick, 25); tick(); } catch(e){} },
+    stop(){ if (!timer) return; clearInterval(timer); timer = null; const t = ac.currentTime;
+      bus.gain.cancelScheduledValues(t); bus.gain.setValueAtTime(bus.gain.value, t); bus.gain.linearRampToValueAtTime(0, t + .6); },
+    get sonando(){ return !!timer; },
+    // Renderiza la pieza a un archivo de audio (para revisión fuera de la página)
+    render(off, seg){ const prevAc = ac; ac = off; bus = null; init(); bus.gain.value = .32;
+      let t = .05, n = 0; vuelta = 0; while (t < seg){ programa(n % PASOS, t); t += PASO; n++; if (n % PASOS === 0) vuelta++; }
+      ac = prevAc; bus = null; return off.startRendering(); }
+  };
+})();
 function sonidoDesbloqueo(){
   if (!sonido) return;
   try {

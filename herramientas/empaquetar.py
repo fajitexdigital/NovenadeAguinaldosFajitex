@@ -5,7 +5,7 @@ import base64, re, os
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORIGEN = os.path.join(RAIZ, 'muestra', 'index.html')
 DESTINO = os.path.join(RAIZ, 'muestra', 'novena-fajitex-muestra.html')
-MIME = {'.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.otf': 'font/otf'}
+MIME = {'.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.otf': 'font/otf', '.mp4': 'video/mp4'}
 html = open(ORIGEN, encoding='utf-8').read()
 def incrusta(m):
     ruta = os.path.normpath(os.path.join(RAIZ, 'muestra', m.group(0)))

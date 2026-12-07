@@ -127,7 +127,64 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* Estados */
 .door[data-estado="bloqueada"] .door__front{filter:saturate(.75) brightness(.78)}
-.door[data-estado="finalizada"] .door__front{filter:grayscale(.7) brightness(.55)}
+/* PASADA: la puerta queda abierta, se ve la intención vivida */
+.door[data-estado="finalizada"] .door__front{transform:rotateY(-104deg);filter:grayscale(.5) brightness(.6)}
+.door__in-hoy,.door__in-vivido{display:none;text-align:center;padding:0 10px}
+.door[data-estado="abierta"] .door__in-hoy,.door.is-abriendo .door__in-hoy{display:block}
+.door[data-estado="finalizada"] .door__in-vivido{display:block}
+.door__in-vivido small{display:block;font:400 8.5px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--rojo-oscuro);opacity:.75;margin-bottom:4px}
+.door__in-vivido b{display:block;font:400 clamp(18px,4.6vw,26px)/1 var(--serif);color:var(--rojo-oscuro)}
+.door__in-vivido i{display:block;margin-top:6px;font:400 8.5px/1 var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--morado);opacity:.7}
+.door[data-estado="finalizada"] .door__inner{background:radial-gradient(75% 85% at 50% 50%,rgba(248,241,231,.55) 0%,rgba(150,95,120,.55) 50%,#3A1029 100%);box-shadow:inset 0 0 0 1px rgba(248,241,231,.12),inset 0 0 30px rgba(0,0,0,.45)}
+.door[data-estado="finalizada"] .door__in-vivido small,.door[data-estado="finalizada"] .door__in-vivido i{color:var(--crema);opacity:.7}
+.door[data-estado="finalizada"] .door__in-vivido b{color:var(--crema)}
+.door[data-dia="24"] .door__candado{top:auto;bottom:12px;transform:none}
+.door[data-etiqueta] .door__candado{top:80%}
+.door.is-desbloqueando[data-dia="24"] .door__candado{animation-name:candadoCae24}
+@keyframes candadoCae24{0%,56%{transform:none}8%,40%{transform:rotate(-12deg)}24%,48%{transform:rotate(12deg)}70%{transform:scale(1.15);opacity:1}100%{transform:translateY(140%) rotate(28deg);opacity:0}}
+
+/* Candado (puertas bloqueadas y animación de desbloqueo) */
+.door__candado{position:absolute;z-index:4;right:9px;top:56%;width:22px;height:30px;transform:translateY(-50%);pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+.door__candado svg{width:100%;height:100%;overflow:visible;fill:none;stroke:var(--crema);stroke-width:1.6;stroke-linecap:round}
+.door__candado .cuerpo{fill:rgba(248,241,231,.14)}
+.door__candado .arco{transform-origin:16px 13px;transition:transform .3s}
+.door[data-estado="disponible"]:not(.is-desbloqueando) .door__candado,.door[data-estado="abierta"] .door__candado,.door[data-estado="finalizada"] .door__candado{display:none}
+.door.is-desbloqueando{z-index:6}
+.door.is-desbloqueando .door__candado{animation:candadoCae 1.7s var(--ease) forwards}
+.door.is-desbloqueando .door__candado .arco{animation:arcoAbre 1.7s ease forwards}
+.door.is-desbloqueando .door__front{animation:puertaDespierta 1.7s ease forwards}
+.door.is-desbloqueando::before{content:'';position:absolute;inset:-14px;border-radius:14px;pointer-events:none;z-index:7;
+  background:radial-gradient(closest-side,rgba(255,244,224,.85),rgba(255,244,224,0));opacity:0;animation:fogonazo 1.7s ease forwards}
+@keyframes candadoCae{0%{transform:translateY(-50%)}8%,24%,40%{transform:translateY(-50%) rotate(-12deg)}16%,32%,48%{transform:translateY(-50%) rotate(12deg)}
+  56%{transform:translateY(-50%) rotate(0)}70%{transform:translateY(-50%) scale(1.15);opacity:1}100%{transform:translateY(160%) rotate(28deg);opacity:0}}
+@keyframes arcoAbre{0%,50%{transform:none}64%,100%{transform:translateY(-5px) rotate(-38deg)}}
+@keyframes puertaDespierta{0%,55%{transform:none;filter:saturate(.75) brightness(.78)}75%{transform:rotateY(-3deg);filter:brightness(1.25)}100%{transform:rotateY(-14deg);filter:none}}
+@keyframes fogonazo{0%,52%{opacity:0}66%{opacity:1}100%{opacity:0}}
+
+/* DISPONIBLE: la puerta entreabierta "llama" a entrar, con luz que se escapa por la rendija */
+.door[data-estado="disponible"]:not(.is-desbloqueando):not(.is-abriendo) .door__front{animation:llamar 3.6s ease-in-out infinite}
+.door[data-dia="24"][data-estado="disponible"]:not(.is-desbloqueando):not(.is-abriendo) .door__front{animation-name:llamar24}
+.door[data-dia="24"][data-estado="disponible"]:hover .door__front{transform:rotateY(-12deg)!important}
+@keyframes llamar24{0%,100%{transform:rotateY(-5deg)}12%{transform:rotateY(-10deg)}20%{transform:rotateY(-6deg)}28%{transform:rotateY(-9deg)}42%{transform:rotateY(-4deg)}}
+.door[data-dia="24"].is-desbloqueando .door__front{animation-name:puertaDespierta24}
+@keyframes puertaDespierta24{0%,55%{transform:none;filter:saturate(.75) brightness(.78)}75%{transform:rotateY(-2deg);filter:brightness(1.25)}100%{transform:rotateY(-5deg);filter:none}}
+@keyframes llamar{0%,100%{transform:rotateY(-14deg)}12%{transform:rotateY(-26deg)}20%{transform:rotateY(-17deg)}28%{transform:rotateY(-24deg)}42%{transform:rotateY(-12deg)}}
+.door[data-estado="disponible"]:hover .door__front,.door[data-estado="disponible"]:focus-visible .door__front{animation-play-state:paused;transform:rotateY(-30deg)!important;transition:transform .4s var(--ease)}
+.door[data-estado="disponible"] .door__inner{background:radial-gradient(70% 90% at 92% 50%,#FFFDF6 0%,#FFE7C8 30%,#E9A58E 60%,var(--rojo) 95%)}
+.door[data-estado="disponible"] .door__inner::after{content:'';position:absolute;top:0;bottom:0;right:0;width:46%;
+  background:linear-gradient(90deg,rgba(255,250,240,0),rgba(255,250,240,.95));animation:luz 3.6s ease-in-out infinite}
+.door__rayo{display:none;position:absolute;z-index:-1;top:6%;bottom:6%;right:-10px;width:26px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,244,224,.95),rgba(255,214,190,.35) 55%,rgba(255,214,190,0));filter:blur(6px);animation:luz 3.6s ease-in-out infinite}
+.door[data-estado="disponible"] .door__rayo{display:block}
+@keyframes luz{0%,100%{opacity:.55}12%,28%{opacity:1}42%{opacity:.5}}
+.door__llama{display:none;position:absolute;z-index:5;left:50%;bottom:-11px;transform:translateX(-50%);white-space:nowrap;padding:5px 10px;border-radius:999px;
+  background:var(--crema);color:var(--rojo);font:400 9px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;box-shadow:0 6px 14px rgba(0,0,0,.35);animation:llamaTxt 3.6s ease-in-out infinite}
+.door[data-estado="disponible"]:not(.is-desbloqueando) .door__llama{display:block}
+@keyframes llamaTxt{0%,100%{transform:translate(-50%,0)}12%{transform:translate(-50%,-3px)}28%{transform:translate(-50%,-1px)}}
+
+/* Botón de recorrido de la muestra */
+.sim .sim__play{background:var(--rojo);border-color:var(--rojo);color:var(--crema)}
+.sim__dia{min-width:92px;text-align:center;font:400 13px/1 var(--serif);letter-spacing:.02em;color:var(--crema)}
 .door[data-estado="finalizada"] .door__estado{color:var(--crema-70)}
 .door[data-estado="disponible"]{animation:latido 3.2s ease-in-out infinite}
 .door[data-estado="disponible"]::after{content:'';position:absolute;inset:-3px;border-radius:9px;pointer-events:none;
@@ -264,6 +321,7 @@ dialog #fuegos{z-index:5}
 .nevada path+path{fill:#EFE5D8}
 
 @media (prefers-reduced-motion:reduce){
+  .door[data-estado="disponible"] .door__front{transform:rotateY(-16deg)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   #particulas,#nieve{display:none}
 }
@@ -284,6 +342,10 @@ dialog #fuegos{z-index:5}
     <button type="button" data-fecha="2026-12-24">24 dic</button>
     <button type="button" data-fecha="2026-12-26">26 dic</button>
     <button type="button" data-fecha="todas">Todas abiertas</button>
+  </div>
+  <div class="sim" role="group" aria-label="Recorrido">
+    <button type="button" class="sim__play" id="sim-play">▶ Ver la novena avanzar</button>
+    <span class="sim__dia" id="sim-dia" aria-live="polite">18 de dic.</span>
   </div>
   <div class="sim" role="group" aria-label="Estilo de puertas">
     <span>Puertas:</span>
@@ -422,16 +484,18 @@ function estadoDe(dia){
   if (f === fechaMuestra) return abiertas.has(dia) ? 'abierta' : 'disponible';
   return f < fechaMuestra ? 'finalizada' : 'bloqueada';
 }
-const TXT = {bloqueada:LOCK+'Muy pronto', disponible:'Tu aguinaldo de hoy', abierta:'Aguinaldo descubierto', finalizada:'Finalizado'};
+const CANDADO = '<svg viewBox="0 0 32 44"><path class="arco" d="M9 20v-7a7 7 0 0 1 14 0v7"/><rect class="cuerpo" x="4" y="20" width="24" height="20" rx="3"/><path d="M16 28v5"/><circle cx="16" cy="27" r="1.6"/></svg>';
+const TXT = {bloqueada:'Muy pronto', disponible:'Tu aguinaldo de hoy', abierta:'Aguinaldo descubierto', finalizada:'Finalizado'};
 
 function render(){
   document.getElementById('bento').innerHTML = Object.keys(PUERTAS).map(d => {
     const p = PUERTAS[d], st = estadoDe(+d);
     const fondo = usaFoto(p) ? `<img class="door__img" src="${p.img}" alt="" loading="lazy">`
       : `<span class="door__ph${p.etiqueta ? ' door__ph--cinta' : ''}">${svgIcon(p.icon)}</span>`;
-    return `<button type="button" class="door" style="grid-area:d${d}" data-dia="${d}" data-color="${p.color}" data-estado="${st}"
+    return `<button type="button" class="door" style="grid-area:d${d}"${p.etiqueta ? ' data-etiqueta' : ''} data-dia="${d}" data-color="${p.color}" data-estado="${st}"
         aria-label="${d} de diciembre, ${st === 'disponible' ? 'tu aguinaldo de hoy' : st}">
-      <span class="door__inner" aria-hidden="true"><span>Tu aguinaldo</span></span>
+      <span class="door__rayo" aria-hidden="true"></span>
+      <span class="door__inner" aria-hidden="true"><span class="door__in-hoy">Tu aguinaldo</span><span class="door__in-vivido"><small>Vivimos</small><b>${p.intencion}</b><i>${d} de diciembre</i></span></span>
       <span class="door__estado-abierta">Aguinaldo descubierto</span>
       <span class="door__front">
         ${fondo}
@@ -439,8 +503,10 @@ function render(){
         <svg class="door__nieve" viewBox="0 0 200 26" preserveAspectRatio="none" aria-hidden="true"><path d="${NIEVE[d%3]}"/></svg>
         <span class="door__num">${d}</span>
         ${d==='24' ? '<span class="door__titulo"><small>Nochebuena</small>El gran aguinaldo<br>de Navidad</span>' : ''}
+        <span class="door__candado" aria-hidden="true">${CANDADO}</span>
         <span class="door__estado">${TXT[st]}</span>
       </span>
+      <span class="door__llama" aria-hidden="true">Toca para entrar</span>
     </button>`;
   }).join('');
   document.querySelectorAll('.door').forEach(b => b.addEventListener('click', () => clic(b)));
@@ -543,11 +609,50 @@ document.querySelectorAll('[data-modo]').forEach(b => b.onclick = () => {
   document.querySelectorAll('[data-modo]').forEach(x => x.setAttribute('aria-pressed', x === b));
   modoPuertas = b.dataset.modo; render();
 });
+/* Actualiza estados sin redibujar, para que las puertas animen el paso de un día a otro */
+function actualizarEstados(animar){
+  document.querySelectorAll('.door').forEach(btn => {
+    const d = +btn.dataset.dia, st = estadoDe(d), antes = btn.dataset.estado;
+    if (st === antes) return;
+    btn.classList.remove('is-desbloqueando','is-abriendo');
+    btn.dataset.estado = st;
+    btn.querySelector('.door__estado').innerHTML = TXT[st];
+    btn.setAttribute('aria-label', `${d} de diciembre, ${st === 'disponible' ? 'tu aguinaldo de hoy, toca para entrar' : st}`);
+    if (st === 'disponible' && animar) desbloquear(btn);
+  });
+}
+/* Animación de desbloqueo: el candado tiembla, se abre y cae; la puerta despierta y empieza a llamar */
+function desbloquear(btn){
+  if (reduce) return;
+  btn.classList.add('is-desbloqueando');
+  sonidoDesbloqueo();
+  setTimeout(() => btn.classList.remove('is-desbloqueando'), 1750);
+}
+/* En producción: la animación se ve una sola vez por día (se recuerda en el navegador) */
+function desbloqueoDelDia(){
+  const hoy = document.querySelector('.door[data-estado="disponible"]'); if (!hoy) return;
+  const k = 'novena-desbloqueo-' + fechaMuestra;
+  if (MODO_DEMO || !localStorage.getItem(k)){ setTimeout(() => desbloquear(hoy), 500); try{ localStorage.setItem(k, '1'); }catch(e){} }
+}
+const MODO_DEMO = true;
+
 /* Selector de fecha de muestra */
-document.querySelectorAll('[data-fecha]').forEach(b => b.onclick = () => {
-  document.querySelectorAll('[data-fecha]').forEach(x => x.setAttribute('aria-pressed', x === b));
-  fechaMuestra = b.dataset.fecha; abiertas.clear(); render();
-});
+let recorrido = null;
+function irAFecha(f){
+  fechaMuestra = f; abiertas.clear();
+  document.querySelectorAll('[data-fecha]').forEach(x => x.setAttribute('aria-pressed', x.dataset.fecha === f));
+  actualizarEstados(true);
+  document.getElementById('sim-dia').textContent = f === 'todas' ? '' : (+f.slice(8) + ' de dic.');
+}
+document.querySelectorAll('[data-fecha]').forEach(b => b.onclick = () => { pararRecorrido(); irAFecha(b.dataset.fecha); });
+function pararRecorrido(){ clearInterval(recorrido); recorrido = null; document.getElementById('sim-play').textContent = '▶ Ver la novena avanzar'; }
+document.getElementById('sim-play').onclick = () => {
+  if (recorrido) return pararRecorrido();
+  let dia = 15; irAFecha('2026-12-15');
+  document.getElementById('bento').scrollIntoView({behavior:'smooth', block:'center'});
+  document.getElementById('sim-play').textContent = '■ Detener';
+  recorrido = setInterval(() => { dia++; if (dia > 25){ pararRecorrido(); return; } irAFecha('2026-12-' + dia); }, 2600);
+};
 
 /* ---------------- Sonido (Web Audio, original) ---------------- */
 let sonido = false, ac = null;
@@ -556,6 +661,20 @@ const bSon = document.getElementById('sonido');
 function pintaSon(){ bSon.textContent = 'Sonido: ' + (sonido ? 'ON' : 'OFF'); bSon.setAttribute('aria-pressed', sonido); }
 bSon.onclick = () => { sonido = !sonido; try{localStorage.setItem('novena-sonido', sonido?'on':'off')}catch(e){} pintaSon(); };
 pintaSon();
+function sonidoDesbloqueo(){
+  if (!sonido) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const t = ac.currentTime;
+    [[1320,.0],[1980,.05],[660,.9],[990,.98],[1320,1.06]].forEach(([f, dt], i) => {
+      const o = ac.createOscillator(), g = ac.createGain(), t0 = t + dt;
+      o.type = i < 2 ? 'triangle' : 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(i < 2 ? .05 : .06, t0 + .01);
+      g.gain.exponentialRampToValueAtTime(.0001, t0 + (i < 2 ? .12 : .9));
+      o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + 1);
+    });
+  } catch(e){}
+}
 function sonidoApertura(){
   if (!sonido) return;
   try {
@@ -679,6 +798,7 @@ function fuegos(dur, gran){
 }
 
 render();
+desbloqueoDelDia();
 </script>
 </body>
 </html>

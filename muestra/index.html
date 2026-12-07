@@ -328,11 +328,12 @@ dialog[open] .m{animation:entra .5s var(--ease)}
 .prods__t{margin:0 0 10px;font:italic 400 19px/1.2 var(--serif);color:var(--morado)}
 .prods--3{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -26px 18px;padding:0 26px 6px;scrollbar-width:thin}
 .prods--3 .prod{flex:0 0 68%;scroll-snap-align:center}
-@media(min-width:620px){.prods--3{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0 0 18px;padding:0}}
+@media(min-width:620px){.prods--3:has(> :nth-child(4)){grid-template-columns:repeat(2,1fr)}.prods--3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));overflow:visible;margin:0 0 18px;padding:0}}
 .prod--real{display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}
 .prod--real:hover,.prod--real:focus-visible{transform:translateY(-3px);box-shadow:0 10px 22px rgba(68,21,51,.18)}
 .prod__foto{position:relative;display:block;aspect-ratio:3/4;background:#F1ECE6;overflow:hidden}
 .prod__foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.prod__pend{position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;background:repeating-linear-gradient(135deg,#F1E7DA 0 10px,#EBDFD0 10px 20px);color:#8B6C76;font:400 9px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .prod__off{position:absolute;top:8px;left:8px;background:var(--rojo);color:var(--crema);font:400 12px/1 var(--serif);padding:5px 7px;border-radius:2px}
 .prod--real .prod__b{display:flex;flex-direction:column;gap:5px;flex:1}
 .prod__talle{font:400 9px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--rojo)}
@@ -470,39 +471,42 @@ const PUERTAS = {
   16:{color:'rojo', img:null, elemento:'Pesebre', icon:'pesebre', etiqueta:false, ordinal:'PRIMER',
       intencion:'Amor', consid:'Pesebre y comienzo de la novena.',
       reflexion:'Hoy comienza nuestra novena. Volvemos a reunirnos alrededor del pesebre y recordamos que la Navidad empieza con el amor. Entre tantos detalles para los demás, recuerda que tú también mereces uno.',
-      titular:'Que el amor también empiece por ti.', beneficio:'25% OFF en toda la categoría Shorts.', codigo:'AGUINALDO25', cta:'Mis shorts con 25% OFF', pct:25},
+      titular:'Que el amor también empiece por ti.', beneficio:'25% OFF en Shorts Push Up.', codigo:'AGUINALDO25', cta:'Mis shorts con 25% OFF'},
   17:{color:'morado', img:'../assets/puertas/17-estrella.webp', elemento:'Estrella de Belén', icon:'estrella', etiqueta:true, ordinal:'SEGUNDO',
       intencion:'Confianza', consid:'Estrella de Belén.',
-      reflexion:'Así como la estrella de Belén nos recuerda que siempre existe un camino por descubrir, que esta Navidad renueves la confianza en ti y en todo aquello que te hace brillar.',
-      titular:'Que nunca te falten las ganas de brillar.', beneficio:'Por la compra de una cinturilla, recibe unos Nipskin de obsequio.', cta:'Mi cinturilla y mi regalo'},
+      reflexion:'Así como la estrella de Belén ilumina el camino hacia la Navidad, queremos que la confianza ilumine cada una de tus decisiones.\n\nQue puedas elegir ese vestido, ese escote o esa blusa que tanto te gusta, sin que nada limite tus ganas de lucir increíble.',
+      deseo:'Que la confianza sea eso que nunca te falte al salir de casa.',
+      titular:'Que nada te limite al momento de vestir.', beneficio:'Por la compra de una cinturilla, recibe unos cubrepezones de la marca UVA.', codigo:'CONFIANZA', cta:'Mi cinturilla y mi regalo'},
   18:{color:'rojo', img:null, elemento:'Natilla y buñuelos', icon:'natilla', etiqueta:false, ordinal:'TERCER',
       intencion:'Bienestar', consid:'Natilla y buñuelos.',
-      reflexion:'El sonido de las panderetas, los buñuelos recién hechos y la natilla que compartimos nos recuerdan que la felicidad también está en disfrutar las pequeñas cosas. Que nunca te falten espacios para ti.',
-      titular:'Disfruta lo bonito de sentirte bien.', beneficio:'Acceso anticipado a los nuevos Bodys Control.', cta:'Ser de las primeras'},
+      reflexion:'Los buñuelos recién hechos, la natilla, los villancicos y esas conversaciones que se alargan después de la novena.\n\nDiciembre nos recuerda que el bienestar también está en disfrutar las pequeñas cosas.\n\nComo estrenar una prenda que moldea tus curvas, te hace sentir cómoda y te permite crear diferentes formas de vestir.',
+      deseo:'Que sentirte bien sea una costumbre de todos los días.',
+      titular:'Sentirte bien te queda muy bien.', beneficio:'Acceso anticipado a los nuevos Bodys Control. Paga 2 y lleva 3.', codigo:'BIENESTAR', cta:'Mis tres nuevos bodys'},
   19:{color:'morado', img:'../assets/puertas/19-velitas.webp', elemento:'Velitas encendidas', icon:'velitas', etiqueta:false, ordinal:'CUARTO',
       intencion:'Fe', consid:'Velitas encendidas.',
       reflexion:'Cada luz que encendemos en Navidad representa una ilusión, un deseo y algo en lo que seguimos creyendo. Que nunca se apague la confianza en todo lo que puedes llegar a ser.',
-      titular:'Nunca dejes de creer en ti.', beneficio:'Compra una faja Marilyn y recibe 50% OFF en la segunda.', cta:'Mis dos Marilyn'},
+      titular:'Nunca dejes de creer en ti.', beneficio:'Compra una faja Marilyn y recibe 50% OFF en la segunda.', codigo:'FE', cta:'Mis dos Marilyn'},
   20:{color:'rojo', img:null, elemento:'Carta de deseos', icon:'carta', etiqueta:true, ordinal:'QUINTO',
-      intencion:'Esperanza', consid:'Carta de deseos y la dulce espera.',
+      intencion:'Cuidado', consid:'Carta de deseos y la dulce espera.',
       reflexion:'Cada noche de novena nos acerca a aquello que esperamos con tanta ilusión. Que el nuevo año traiga sueños cumplidos, nuevos comienzos y muchas razones para celebrar.',
-      titular:'Lo más bonito todavía está por venir.', beneficio:'Bono de recompra para enero y febrero de 2027.', cta:'Mi regalo para el 2027'},
+      titular:'Lo más bonito todavía está por venir.', beneficio:'25% OFF en el combo de faja y brasier posquirúrgico.', codigo:'CUIDADO', cta:'Mi combo de cuidado integral'},
   21:{color:'morado', img:null, elemento:'Panderetas y maracas', icon:'pandereta', etiqueta:false, ordinal:'SEXTO',
       intencion:'Fortaleza', consid:'Panderetas, maracas y villancicos.',
-      reflexion:'Hoy, mientras cantamos esos villancicos que nos acompañan desde pequeños, recordamos cuánto hemos vivido y todo el camino que hemos recorrido. Celebra cada paso que te trajo hasta aquí.',
-      titular:'Celebra todo lo que has logrado.', beneficio:'Dúo especial de cinturilla más short levantacola.', cta:'Mi dúo especial'},
+      reflexion:'El camino de María y José hacia Belén nos recuerda que detrás de las grandes alegrías también existen historias de esfuerzo, perseverancia y fortaleza.\n\nHoy queremos celebrar cada paso que has dado, cada reto que has superado y cada decisión que has tomado por ti.\n\nCada mujer tiene diferentes maneras de vestir, diferentes necesidades y una forma única de disfrutar sus curvas.\n\nPor eso creamos diferentes soluciones para acompañarte.',
+      deseo:'Que nunca te falten razones para celebrar a la mujer que eres.',
+      titular:'Celebra a la mujer en la que te has convertido.', beneficio:'20% OFF en cuatro categorías: fajas, cinturillas, shorts y brasieres.', codigo:'FORTALEZA', cta:'Mis prendas favoritas con 20% OFF'},
   22:{color:'rojo', img:null, elemento:'Libro de la novena', icon:'libro', etiqueta:false, ordinal:'SÉPTIMO',
-      intencion:'Gratitud', consid:'Libro de la Novena de Aguinaldos.',
+      intencion:'Libertad', consid:'Libro de la Novena de Aguinaldos.',
       reflexion:'Los gozos que repetimos cada noche nos recuerdan lo bonito de estar juntos. Por las risas, los abrazos, las personas que nos acompañan y todos esos momentos que hacen especial la Navidad. Gracias por permitirnos ser parte de tus días.',
-      titular:'Qué bonito tener tanto por agradecer.', beneficio:'Obsequio especial por la compra de dos o más prendas.', cta:'Mi regalo especial'},
+      titular:'Qué bonito tener tanto por agradecer.', beneficio:'30% OFF en un combo de tres shorts Push Up de diferentes largos: extracorto, corto y media pierna.', codigo:'LIBERTAD', cta:'Mis tres shorts Push Up'},
   23:{color:'morado', img:'../assets/puertas/23-regalos.webp', elemento:'Regalos con cintas de satín', icon:'regalos', etiqueta:true, ordinal:'OCTAVO',
-      intencion:'Generosidad', consid:'Regalos y juegos de aguinaldos.',
+      intencion:'Elegancia', consid:'Regalos y juegos de aguinaldos.',
       reflexion:'Ya casi llega la Navidad. Entre los últimos regalos y los juegos de aguinaldos, recordamos que compartir es una de las maneras más bonitas de demostrar cariño. Qué fortuna tener a quién regalarle.',
-      titular:'La felicidad también se regala.', beneficio:'Ticket For You de $100.000 por compras superiores a $260.000.', cta:'Un regalo para compartir'},
+      titular:'La felicidad también se regala.', beneficio:'25% OFF en Luxury Shape.', codigo:'ELEGANCIA', cta:'Mi aguinaldo Luxury'},
   24:{color:'rojo', img:null, elemento:'Nacimiento y regalos Fajitex', icon:'nacimiento', etiqueta:false, ordinal:'NOVENO',
       intencion:'Alegría', consid:'Nacimiento del Niño Jesús y Nochebuena.',
       reflexion:'Después de nueve días de gozos, villancicos y encuentros, llegó el momento que tanto esperábamos. Hoy celebramos la alegría de estar juntos y agradecemos por todo lo vivido. Nuestra novena termina, pero queremos seguir celebrando contigo durante todo el próximo año.',
-      titular:'La Navidad termina. Nuestro regalo no.', beneficio:'20% OFF en todas las compras en el sitio web de Fajitex durante 2027.', codigo:'AmoFajitex20', cta:'Mi regalo para todo el año'}
+      titular:'La Navidad termina. Nuestro regalo no.', beneficio:'20% OFF en todas las compras realizadas en el ecommerce durante 2027.', codigo:'AmoFajitex20', cta:'Un año entero para celebrar'}
 };
 
 /* Iconos lineales SOLO para placeholders identificados (no son el arte final) */
@@ -527,22 +531,52 @@ const belenSVG = (inter) => `<svg class="belen${inter ? ' belen--inter' : ''}" v
 const MES = 'de diciembre';
 /* Productos reales por día. Fotos oficiales sin retocar (solo redimensionadas). Textos tomados de fajasfajitex.com */
 const PRODUCTOS = {
-  16: [
+  16: {titulo:'Elige tu short ideal', ver:'Ver shorts', items:[
     {nombre:'Shorts levantacola descaderados', foto:'../assets/productos/shorts-levantacola-descaderado.webp',
      talle:'Descaderado · Corto', desc:'Realzan los glúteos, moldean las caderas y controlan el abdomen bajo.', ideal:'Prendas de tiro bajo.'},
-    {nombre:'Shorts Push Up talle medio', foto:'../assets/productos/shorts-push-up-talle-medio.webp',
+    {nombre:'Shorts Push Up talle medio', foto:'../assets/productos/shorts-push-up-talle-medio.webp', off:'−25%',
      talle:'Talle medio · Media pierna', desc:'Realzan los glúteos, moldean las caderas, controlan el abdomen y los flancos, y definen la cintura.', ideal:'Prendas de tiro medio y alto.'},
     {nombre:'Shorts levanta glúteos talle alto', foto:'../assets/productos/shorts-levanta-gluteos-talle-alto.webp',
      talle:'Talle alto · Corto', desc:'Realzan los glúteos, moldean las caderas, definen la cintura y controlan el abdomen completo hasta debajo del busto.', ideal:'Vestidos, enterizos y prendas de tiro alto.'}
-  ]
+  ]},
+  17: {titulo:'Tu cinturilla y tu regalo', ver:'Ver cinturillas', items:[
+    {nombre:'Cinturilla Fajitex', foto:null, talle:'Compra', desc:'Elige tu cinturilla favorita.', pend:'Referencias por confirmar'},
+    {nombre:'Cubrepezones UVA', foto:null, off:'Regalo', talle:'Obsequio', desc:'Recíbelos de regalo por la compra de tu cinturilla.', pend:'Foto oficial UVA pendiente'}
+  ]},
+  18: {titulo:'Paga 2 y lleva 3', ver:'Ver bodys', items:[1,2,3].map(i => (
+    {nombre:'Body Control', foto:null, off:i === 3 ? '¡Gratis!' : 'Nuevo', talle:'Acceso anticipado', desc:'Nueva colección Bodys Control.', pend:'Foto oficial y referencia ' + i + ' pendientes'}))},
+  19: {titulo:'Tus dos Marilyn', ver:'Ver Marilyn', items:[
+    {nombre:'Faja Marilyn', foto:null, talle:'Primera faja', desc:'Precio regular.', pend:'Foto oficial pendiente'},
+    {nombre:'Faja Marilyn', foto:null, off:'−50%', talle:'Segunda faja', desc:'50% OFF en la segunda.', pend:'Foto oficial pendiente'}
+  ]},
+  20: {titulo:'Tu combo de cuidado integral', ver:'Ver combo', items:[
+    {nombre:'Faja posquirúrgica', foto:null, off:'−25%', talle:'Posquirúrgica', desc:'Uso posparto: por confirmar según la referencia.', pend:'Referencia y foto pendientes'},
+    {nombre:'Brasier posquirúrgico', foto:null, off:'−25%', talle:'Posquirúrgico', desc:'Uso posparto: por confirmar según la referencia.', pend:'Referencia y foto pendientes'}
+  ]},
+  21: {titulo:'Elige tu categoría', ver:'Ver categoría', items:[
+    {nombre:'Fajas', foto:null, off:'−20%', talle:'Categoría', desc:'Todas las fajas Fajitex.', url:'/collections/ver-todas-las-fajas-fajitex', pend:'Foto oficial pendiente'},
+    {nombre:'Cinturillas', foto:null, off:'−20%', talle:'Categoría', desc:'Todas las cinturillas Fajitex.', url:'/collections/ver-todas-las-cinturillas-fajitex', pend:'Foto oficial pendiente'},
+    {nombre:'Shorts', foto:'../assets/productos/shorts-push-up-talle-medio.webp', off:'−20%', talle:'Categoría', desc:'Todos los shorts Fajitex.', url:'/collections/ver-todas-las-shorts-fajitex'},
+    {nombre:'Brasieres', foto:null, off:'−20%', talle:'Categoría', desc:'Todos los brasieres Fajitex.', url:'/', pend:'Foto y enlace pendientes'}
+  ]},
+  22: {titulo:'Tus tres largos', ver:'Ver shorts', items:[
+    {nombre:'Short Push Up extracorto', foto:null, off:'−30%', talle:'Extracorto', desc:'Parte del combo de tres shorts.', pend:'Foto oficial pendiente'},
+    {nombre:'Short Push Up corto', foto:null, off:'−30%', talle:'Corto', desc:'Parte del combo de tres shorts.', pend:'Foto oficial pendiente'},
+    {nombre:'Short Push Up media pierna', foto:'../assets/productos/shorts-push-up-talle-medio.webp', off:'−30%', talle:'Media pierna', desc:'Parte del combo de tres shorts.'}
+  ]},
+  23: {titulo:'Luxury Shape', ver:'Ver Luxury', items:[
+    {nombre:'Luxury Shape', foto:null, off:'−25%', talle:'Línea Luxury', desc:'Toda la línea Luxury Shape.', pend:'Referencias y fotos pendientes'},
+    {nombre:'Luxury Shape', foto:null, off:'−25%', talle:'Línea Luxury', desc:'Toda la línea Luxury Shape.', pend:'Referencias y fotos pendientes'}
+  ]}
 };
 const NIEVE = [
   'M0 0H200V9C194 13 189 10 183 12 178 14 177 22 172 22 167 22 168 13 160 13 150 13 146 18 136 16 127 14 122 10 112 12 104 14 103 26 97 26 91 26 93 15 84 14 72 13 66 19 55 17 46 15 41 10 31 12 24 14 24 20 19 20 14 20 15 12 8 12 4 12 2 13 0 12Z',
   'M0 0H200V11C192 15 186 11 177 13 168 15 163 19 155 17 148 15 147 11 140 12 134 13 135 24 129 24 123 24 125 14 116 13 104 12 99 18 88 16 79 14 74 10 64 12 56 14 57 21 51 21 45 21 47 13 38 12 26 11 20 17 11 15 6 14 3 11 0 11Z',
   'M0 0H200V10C195 14 190 11 182 13 176 15 176 23 170 23 164 23 166 14 156 13 144 12 140 17 129 16 119 15 114 10 103 12 93 14 90 19 80 17 71 15 69 11 62 12 56 13 57 25 51 25 45 25 47 15 38 14 28 13 23 18 14 16 7 14 4 10 0 10Z'];
 /* Destino de cada CTA (URL por confirmar con el equipo) + UTM */
-const CTA_URL = {"16": "/collections/ver-todas-las-shorts-fajitex", "17": "/collections/ver-todas-las-cinturillas-fajitex", "18": "/collections/body-s", "19": "/products/faja-marilyn-media-pierna", "20": "/collections/ver-todas-las-fajas-fajitex", "21": "/collections/ver-todas-las-cinturillas-fajitex", "22": "/collections/ver-todas-las-fajas-fajitex", "23": "/collections/productos-luxury", "24": "/"};
-const ctaUrl = d => `https://www.fajasfajitex.com${CTA_URL[d]}?utm_source=novena&utm_medium=landing&utm_campaign=novena_fajitex_2026&utm_content=dia_${String(d-15).padStart(2,'0')}`;
+const CTA_URL = {"16": "/collections/ver-todas-las-shorts-fajitex", "17": "/collections/ver-todas-las-cinturillas-fajitex", "18": "/collections/body-s", "19": "/products/faja-marilyn-media-pierna", "20": "/collections/ver-todas-las-fajas-fajitex", "21": "/", "22": "/collections/ver-todas-las-shorts-fajitex", "23": "/collections/productos-luxury", "24": "/"};
+const urlUtm = (ruta, d) => `https://www.fajasfajitex.com${ruta}?utm_source=novena&utm_medium=landing&utm_campaign=novena_fajitex_2026&utm_content=dia_${String(d-15).padStart(2,'0')}`;
+const ctaUrl = d => urlUtm(CTA_URL[d], d);
 
 let fechaMuestra = '2026-12-18';
 let modoPuertas = 'iconos';
@@ -643,19 +677,13 @@ function irAHoy(){ const b = document.querySelector('.door[data-estado="disponib
 function revelar(d){
   const p = PUERTAS[d];
   const elem = d === 24 ? belenSVG(true) + `<p class="belen__cap" aria-live="polite">Toca cada figura del pesebre</p>` : usaFoto(p) ? `<img src="${p.img}" alt="${p.elemento}">` : `<span class="door__ph">${svgIcon(p.icon)}<small>Imagen pendiente · ${p.elemento}</small></span>`;
-  const reales = PRODUCTOS[d];
-  const prods = d === 24 ? '' : reales
-    ? `<p class="prods__t">Elige tu short ideal</p><div class="prods prods--3">${reales.map(r => `
-      <a class="prod prod--real" href="${ctaUrl(d)}" target="_blank" rel="noopener">
-        <span class="prod__foto"><img src="${r.foto}" alt="${r.nombre}" loading="lazy"><span class="prod__off">−${p.pct}%</span></span>
+  const pr = PRODUCTOS[d];
+  const prods = !pr ? '' : `<p class="prods__t">${pr.titulo}</p><div class="prods prods--3">${pr.items.map(r => `
+      <a class="prod prod--real" href="${r.url ? urlUtm(r.url, d) : ctaUrl(d)}" target="_blank" rel="noopener">
+        <span class="prod__foto">${r.foto ? `<img src="${r.foto}" alt="${r.nombre}" loading="lazy">` : `<span class="prod__pend">${r.pend || 'Foto oficial pendiente'}</span>`}${r.off ? `<span class="prod__off">${r.off}</span>` : ''}</span>
         <span class="prod__b"><span class="prod__talle">${r.talle}</span><span class="prod__n">${r.nombre}</span>
-        <span class="prod__d">${r.desc}</span><span class="prod__i"><b>Ideal para:</b> ${r.ideal}</span>
-        <span class="prod__ver">Ver shorts →</span></span></a>`).join('')}</div>`
-    : `<div class="prods">${[1,2].map(i => `
-      <div class="prod"><div class="prod__img">Foto oficial<br>pendiente</div><div class="prod__b">
-        <p class="prod__n">Producto real ${i}</p><p class="prod__r">Ref. · línea · compresión</p>
-        <p class="prod__p">${p.pct ? '<s>$ precio</s><b>$ −' + p.pct + '%</b>' : '$ precio regular'}</p>
-        <span class="tag-sim">${p.pct ? 'Precio simulado' : 'Dato pendiente'}</span></div></div>`).join('')}</div>`;
+        <span class="prod__d">${r.desc}</span>${r.ideal ? `<span class="prod__i"><b>Ideal para:</b> ${r.ideal}</span>` : ''}
+        <span class="prod__ver">${pr.ver} →</span></span></a>`).join('')}</div>`;
   const codigo = p.codigo ? `<div class="codigo"><span>${p.codigo}</span><button class="btn btn--morado" onclick="copiar(this,'${p.codigo}')">Copiar código</button></div>` : '';
   const beneficio = d === 24
     ? `<div class="anual"><p style="font:400 10px/1.4 var(--sans);letter-spacing:.24em">GRAN AGUINALDO · 2027</p>
@@ -671,7 +699,7 @@ function revelar(d){
     </div>
     <div class="m__body">
       <p class="m__consid"><b>CONSIDERACIÓN</b>${p.consid}</p>
-      <p class="m__reflexion">${p.reflexion}</p>
+      <p class="m__reflexion">${p.reflexion.replace(/\n\n/g, '<br><br>')}</p>${p.deseo ? `<p class="m__consid m__deseo"><b>NUESTRO DESEO</b>${p.deseo}</p>` : ''}
       <p class="m__intlabel">INTENCIÓN DEL DÍA</p>
       <p class="m__intencion">${p.intencion}</p>
       <p class="m__titular">${p.titular}</p>

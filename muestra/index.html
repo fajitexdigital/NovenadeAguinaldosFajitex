@@ -334,6 +334,31 @@ dialog[open] .m{animation:entra .5s var(--ease)}
 .prod__foto{position:relative;display:block;aspect-ratio:3/4;background:#F1ECE6;overflow:hidden}
 .prod__foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
 .prod__pend{position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;background:repeating-linear-gradient(135deg,#F1E7DA 0 10px,#EBDFD0 10px 20px);color:#8B6C76;font:400 9px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.prod--regalo .prod__foto{overflow:hidden}
+.envoltura{position:absolute;inset:0;z-index:3;border:0;padding:0;background:none;cursor:pointer;display:block}
+.envoltura__hoja{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 1s var(--ease) .25s;
+  background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.35) 0 1.5px,transparent 2px) 0 0/22px 22px,
+  linear-gradient(115deg,#B3182C 0%,#960C1D 35%,#C2283C 50%,#7E0918 70%,#A3142A 100%)}
+.envoltura__hoja--izq{left:0;transform-origin:left center;box-shadow:inset -6px 0 10px rgba(0,0,0,.18)}
+.envoltura__hoja--der{right:0;transform-origin:right center;box-shadow:inset 6px 0 10px rgba(0,0,0,.18)}
+.envoltura__cinta{position:absolute;background:linear-gradient(90deg,#D9C3A9,#FFF9EF 45%,#F1E4D2 55%,#C9AE90);transition:opacity .4s ease .15s,transform .6s var(--ease) .1s}
+.envoltura__cinta--v{top:0;bottom:0;left:calc(50% - 8px);width:16px}
+.envoltura__cinta--h{left:0;right:0;top:calc(42% - 8px);height:16px;background:linear-gradient(180deg,#D9C3A9,#FFF9EF 45%,#F1E4D2 55%,#C9AE90)}
+.envoltura__mono{position:absolute;left:50%;top:42%;width:58%;max-width:150px;transform:translate(-50%,-56%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));transition:transform .55s var(--ease),opacity .45s ease;animation:monoLate 2.4s ease-in-out infinite}
+.envoltura__mono svg{display:block;width:100%;height:auto}
+@keyframes monoLate{0%,100%{transform:translate(-50%,-56%) scale(1)}50%{transform:translate(-50%,-56%) scale(1.06)}}
+.envoltura__txt{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:88%;bottom:9%;padding:6px 10px;border-radius:3px;background:rgba(70,5,15,.78);text-align:center;color:var(--crema);font:400 9.5px/1.45 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 4px rgba(0,0,0,.5);transition:opacity .3s}
+.envoltura:hover .envoltura__mono,.envoltura:focus-visible .envoltura__mono{animation-duration:.8s}
+.envoltura.is-abierta .envoltura__mono{animation:none;transform:translate(-50%,-260%) rotate(-18deg) scale(1.2);opacity:0}
+.envoltura.is-abierta .envoltura__txt{opacity:0}
+.envoltura.is-abierta .envoltura__cinta--v{opacity:0;transform:scaleY(0)}
+.envoltura.is-abierta .envoltura__cinta--h{opacity:0;transform:scaleX(0)}
+.envoltura.is-abierta .envoltura__hoja--izq{transform:perspective(600px) rotateY(80deg) translateX(-30%)}
+.envoltura.is-abierta .envoltura__hoja--der{transform:perspective(600px) rotateY(-80deg) translateX(30%)}
+.prod--regalo .prod__off{z-index:4;opacity:0;transition:opacity .4s ease 1s}
+.prod--regalo.is-descubierto .prod__off{opacity:1}
+.prod--regalo.is-descubierto .prod__foto img{animation:revela 1.2s var(--ease) .4s both}
+@keyframes revela{from{transform:scale(1.12);filter:brightness(1.4)}to{transform:none;filter:none}}
 .prod__off{position:absolute;top:8px;left:8px;background:var(--rojo);color:var(--crema);font:400 12px/1 var(--serif);padding:5px 7px;border-radius:2px}
 .prod--real .prod__b{display:flex;flex-direction:column;gap:5px;flex:1}
 .prod__talle{font:400 9px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--rojo)}
@@ -540,8 +565,9 @@ const PRODUCTOS = {
      talle:'Talle alto · Corto', desc:'Realzan los glúteos, moldean las caderas, definen la cintura y controlan el abdomen completo hasta debajo del busto.', ideal:'Vestidos, enterizos y prendas de tiro alto.'}
   ]},
   17: {titulo:'Tu cinturilla y tu regalo', ver:'Ver cinturillas', items:[
-    {nombre:'Cinturilla Fajitex', foto:null, talle:'Compra', desc:'Elige tu cinturilla favorita.', pend:'Referencias por confirmar'},
-    {nombre:'Cubrepezones UVA', foto:null, off:'Regalo', talle:'Obsequio', desc:'Recíbelos de regalo por la compra de tu cinturilla.', pend:'Foto oficial UVA pendiente'}
+    {nombre:'Cinturilla Fajitex negra', foto:'../assets/productos/cinturilla-negra.webp', talle:'Compra', desc:'Define tu cintura y estiliza tu figura.', url:'/collections/ver-todas-las-cinturillas-fajitex'},
+    {nombre:'Cinturilla Fajitex color piel', foto:'../assets/productos/cinturilla-color-piel.webp', talle:'Compra', desc:'Define tu cintura y estiliza tu figura.', url:'/collections/ver-todas-las-cinturillas-fajitex'},
+    {nombre:'Cubrepezones UVA', foto:'../assets/productos/cubrepezones.webp', regalo:true, off:'Regalo', talle:'Tu obsequio', desc:'Recíbelos de regalo por la compra de tu cinturilla.'}
   ]},
   18: {titulo:'Paga 2 y lleva 3', ver:'Ver bodys', items:[1,2,3].map(i => (
     {nombre:'Body Control', foto:null, off:i === 3 ? '¡Gratis!' : 'Nuevo', talle:'Acceso anticipado', desc:'Nueva colección Bodys Control.', pend:'Foto oficial y referencia ' + i + ' pendientes'}))},
@@ -678,7 +704,7 @@ function revelar(d){
   const p = PUERTAS[d];
   const elem = d === 24 ? belenSVG(true) + `<p class="belen__cap" aria-live="polite">Toca cada figura del pesebre</p>` : usaFoto(p) ? `<img src="${p.img}" alt="${p.elemento}">` : `<span class="door__ph">${svgIcon(p.icon)}<small>Imagen pendiente · ${p.elemento}</small></span>`;
   const pr = PRODUCTOS[d];
-  const prods = !pr ? '' : `<p class="prods__t">${pr.titulo}</p><div class="prods prods--3">${pr.items.map(r => `
+  const prods = !pr ? '' : `<p class="prods__t">${pr.titulo}</p><div class="prods prods--3">${pr.items.map(r => r.regalo ? tarjetaRegalo(r) : `
       <a class="prod prod--real" href="${r.url ? urlUtm(r.url, d) : ctaUrl(d)}" target="_blank" rel="noopener">
         <span class="prod__foto">${r.foto ? `<img src="${r.foto}" alt="${r.nombre}" loading="lazy">` : `<span class="prod__pend">${r.pend || 'Foto oficial pendiente'}</span>`}${r.off ? `<span class="prod__off">${r.off}</span>` : ''}</span>
         <span class="prod__b"><span class="prod__talle">${r.talle}</span><span class="prod__n">${r.nombre}</span>
@@ -710,6 +736,30 @@ function revelar(d){
       <p class="m__manana"><small>${d === 24 ? 'GRACIAS' : 'MAÑANA'}</small>${d === 24 ? 'Gracias por vivir esta novena con nosotras.' : 'Una nueva sorpresa te espera mañana.'}</p>
     </div>`);
 }
+/* Tarjeta de obsequio envuelta: al tocar el moño se abre y descubre la foto */
+const MONO = '<svg viewBox="0 0 120 80" aria-hidden="true"><defs><linearGradient id="satin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset=".45" stop-color="#F1E4D2"/><stop offset=".55" stop-color="#FFF9EF"/><stop offset="1" stop-color="#D9C3A9"/></linearGradient></defs>'
+  + '<path d="M60 40C46 14 14 6 12 26c-1 14 26 16 48 14Z" fill="url(#satin)" stroke="#C9AE90" stroke-width="1"/>'
+  + '<path d="M60 40C74 14 106 6 108 26c1 14-26 16-48 14Z" fill="url(#satin)" stroke="#C9AE90" stroke-width="1"/>'
+  + '<path d="M56 44 40 76l10-4 6 8 8-34Z" fill="url(#satin)" stroke="#C9AE90" stroke-width="1"/><path d="M64 44l16 32-10-4-6 8-8-34Z" fill="url(#satin)" stroke="#C9AE90" stroke-width="1"/>'
+  + '<path d="M24 22c8-6 22-2 30 12M96 22c-8-6-22-2-30 12" fill="none" stroke="#C9AE90" stroke-width=".8" opacity=".7"/>'
+  + '<ellipse cx="60" cy="40" rx="9" ry="8" fill="url(#satin)" stroke="#C9AE90" stroke-width="1"/></svg>';
+function tarjetaRegalo(r){
+  return `<div class="prod prod--real prod--regalo">
+    <span class="prod__foto"><img src="${r.foto}" alt="${r.nombre}" loading="lazy">${r.off ? `<span class="prod__off">${r.off}</span>` : ''}
+      <button type="button" class="envoltura" aria-label="Abrir tu regalo">
+        <span class="envoltura__hoja envoltura__hoja--izq"></span><span class="envoltura__hoja envoltura__hoja--der"></span>
+        <span class="envoltura__cinta envoltura__cinta--v"></span><span class="envoltura__cinta envoltura__cinta--h"></span>
+        <span class="envoltura__mono">${MONO}</span>
+        <span class="envoltura__txt">Toca el moño<br>y abre tu regalo</span>
+      </button></span>
+    <span class="prod__b"><span class="prod__talle">${r.talle}</span><span class="prod__n">${r.nombre}</span><span class="prod__d">${r.desc}</span></span></div>`;
+}
+document.addEventListener('click', e => {
+  const env = e.target.closest('.envoltura'); if (!env || env.classList.contains('is-abierta')) return;
+  env.classList.add('is-abierta'); sonidoApertura();
+  const card = env.closest('.prod--regalo'); card.classList.add('is-descubierto');
+  setTimeout(() => env.remove(), 1400);
+});
 /* Pesebre interactivo del modal: tocar una figura la ilumina y cuenta su significado */
 document.addEventListener('click', e => {
   const g = e.target.closest('.belen--inter [data-n]'); if (!g) return;

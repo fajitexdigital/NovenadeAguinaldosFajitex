@@ -201,6 +201,22 @@ dialog[open] .m{animation:entra .5s var(--ease)}
 .prod__p{margin:0;font-size:12px}
 .prod__p s{color:#8B6C76;margin-right:6px}
 .prod__p b{color:var(--rojo)}
+.prods__t{margin:0 0 10px;font:italic 400 19px/1.2 var(--serif);color:var(--morado)}
+.prods--3{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -26px 18px;padding:0 26px 6px;scrollbar-width:thin}
+.prods--3 .prod{flex:0 0 68%;scroll-snap-align:center}
+@media(min-width:620px){.prods--3{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0 0 18px;padding:0}}
+.prod--real{display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}
+.prod--real:hover,.prod--real:focus-visible{transform:translateY(-3px);box-shadow:0 10px 22px rgba(68,21,51,.18)}
+.prod__foto{position:relative;display:block;aspect-ratio:3/4;background:#F1ECE6;overflow:hidden}
+.prod__foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.prod__off{position:absolute;top:8px;left:8px;background:var(--rojo);color:var(--crema);font:400 12px/1 var(--serif);padding:5px 7px;border-radius:2px}
+.prod--real .prod__b{display:flex;flex-direction:column;gap:5px;flex:1}
+.prod__talle{font:400 9px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--rojo)}
+.prod--real .prod__n{font:400 16px/1.2 var(--serif);color:var(--morado);margin:0}
+.prod__d{font-size:11.5px;line-height:1.45;color:#5A4650}
+.prod__i{font-size:11px;line-height:1.4;color:#8B6C76}
+.prod__i b{font-weight:400;color:#5A4650}
+.prod__ver{margin-top:auto;padding-top:4px;font:400 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--rojo)}
 .tag-sim{display:inline-block;margin-top:4px;font:400 8.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#7A5A00;background:#FFF0B8;padding:3px 5px;border-radius:2px}
 .codigo{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 14px}
 .codigo span{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border:1.5px dashed var(--rojo);font:400 18px/1 var(--sans);letter-spacing:.12em;color:var(--rojo);background:#fff}
@@ -375,6 +391,17 @@ const ICON = {
 const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const svgIcon = k => `<svg class="ico" viewBox="0 0 64 64" aria-hidden="true">${ICON[k]}</svg>`;
 const MES = 'de diciembre';
+/* Productos reales por día. Fotos oficiales sin retocar (solo redimensionadas). Textos tomados de fajasfajitex.com */
+const PRODUCTOS = {
+  16: [
+    {nombre:'Shorts levantacola descaderados', foto:'../assets/productos/shorts-levantacola-descaderado.webp',
+     talle:'Descaderado · Corto', desc:'Realzan los glúteos, moldean las caderas y controlan el abdomen bajo.', ideal:'Prendas de tiro bajo.'},
+    {nombre:'Shorts Push Up talle medio', foto:'../assets/productos/shorts-push-up-talle-medio.webp',
+     talle:'Talle medio · Media pierna', desc:'Realzan los glúteos, moldean las caderas, controlan el abdomen y los flancos, y definen la cintura.', ideal:'Prendas de tiro medio y alto.'},
+    {nombre:'Shorts levanta glúteos talle alto', foto:'../assets/productos/shorts-levanta-gluteos-talle-alto.webp',
+     talle:'Talle alto · Corto', desc:'Realzan los glúteos, moldean las caderas, definen la cintura y controlan el abdomen completo hasta debajo del busto.', ideal:'Vestidos, enterizos y prendas de tiro alto.'}
+  ]
+};
 const NIEVE = [
   'M0 0H200V9C194 13 189 10 183 12 178 14 177 22 172 22 167 22 168 13 160 13 150 13 146 18 136 16 127 14 122 10 112 12 104 14 103 26 97 26 91 26 93 15 84 14 72 13 66 19 55 17 46 15 41 10 31 12 24 14 24 20 19 20 14 20 15 12 8 12 4 12 2 13 0 12Z',
   'M0 0H200V11C192 15 186 11 177 13 168 15 163 19 155 17 148 15 147 11 140 12 134 13 135 24 129 24 123 24 125 14 116 13 104 12 99 18 88 16 79 14 74 10 64 12 56 14 57 21 51 21 45 21 47 13 38 12 26 11 20 17 11 15 6 14 3 11 0 11Z',
@@ -471,7 +498,15 @@ function irAHoy(){ const b = document.querySelector('.door[data-estado="disponib
 function revelar(d){
   const p = PUERTAS[d];
   const elem = usaFoto(p) ? `<img src="${p.img}" alt="${p.elemento}">` : `<span class="door__ph">${svgIcon(p.icon)}<small>Imagen pendiente · ${p.elemento}</small></span>`;
-  const prods = d === 24 ? '' : `<div class="prods">${[1,2].map(i => `
+  const reales = PRODUCTOS[d];
+  const prods = d === 24 ? '' : reales
+    ? `<p class="prods__t">Elige tu short ideal</p><div class="prods prods--3">${reales.map(r => `
+      <a class="prod prod--real" href="${ctaUrl(d)}" target="_blank" rel="noopener">
+        <span class="prod__foto"><img src="${r.foto}" alt="${r.nombre}" loading="lazy"><span class="prod__off">−${p.pct}%</span></span>
+        <span class="prod__b"><span class="prod__talle">${r.talle}</span><span class="prod__n">${r.nombre}</span>
+        <span class="prod__d">${r.desc}</span><span class="prod__i"><b>Ideal para:</b> ${r.ideal}</span>
+        <span class="prod__ver">Ver shorts →</span></span></a>`).join('')}</div>`
+    : `<div class="prods">${[1,2].map(i => `
       <div class="prod"><div class="prod__img">Foto oficial<br>pendiente</div><div class="prod__b">
         <p class="prod__n">Producto real ${i}</p><p class="prod__r">Ref. · línea · compresión</p>
         <p class="prod__p">${p.pct ? '<s>$ precio</s><b>$ −' + p.pct + '%</b>' : '$ precio regular'}</p>

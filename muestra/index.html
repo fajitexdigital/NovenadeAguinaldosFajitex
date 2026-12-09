@@ -373,6 +373,31 @@ button{font:inherit;color:inherit;cursor:pointer}
 .colgado-wrap.is-sumado .colgado__menos{opacity:1;transform:none;pointer-events:auto}
 .colgado__nom{margin-top:16px;font:400 12.5px/1.2 var(--serif);color:var(--morado);text-align:center}
 @media (prefers-reduced-motion:reduce){.colgado,.colgados__luces ellipse,.arma.is-listo .colgado__pinza{animation:none}}
+/* Día 23 · vitrina Luxury */
+.lux{position:relative;display:block;margin:0 0 18px;padding:22px 16px 20px;border-radius:10px;overflow:hidden;text-decoration:none;text-align:center;color:var(--crema);
+  background:radial-gradient(90% 70% at 50% 0%,#5A1D44,#2A0C20 70%,#1A0613);box-shadow:inset 0 0 0 1px rgba(217,179,108,.55),inset 0 0 0 6px #2A0C20,inset 0 0 0 7px rgba(217,179,108,.35),0 18px 34px -18px rgba(42,12,32,.9)}
+.lux__brillos i{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFE9A8;box-shadow:0 0 6px 2px rgba(255,214,140,.7);opacity:0;animation:destello 3.2s ease-in-out infinite}
+@keyframes destello{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+.lux__marca{position:relative;display:block;margin-bottom:14px;font:italic 400 40px/1 var(--serif);letter-spacing:.02em;
+  background:linear-gradient(100deg,#B08A4E 20%,#FFF4D6 40%,#D9B36C 55%,#B08A4E 75%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:oro 4s linear infinite}
+.lux__marca small{display:block;margin-bottom:4px;font:400 10px/1 var(--sans);font-style:normal;letter-spacing:.34em;text-transform:uppercase;color:#D9B36C;-webkit-text-fill-color:#D9B36C}
+@keyframes oro{to{background-position:-250% 0}}
+.lux__arcos{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.lux__arco{display:block;aspect-ratio:3/4.3;border-radius:999px 999px 6px 6px;overflow:hidden;border:3px solid #D9B36C;box-shadow:0 0 0 1px #8A6A2E,inset 0 0 0 1px #FFF4D6;background:#2A0C20}
+.lux__arco img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 4px 4px;display:block;transition:transform .8s var(--ease)}
+.lux__arco--1{margin-top:28px}
+.lux__arco--0 img{transform:scale(1.3);transform-origin:50% 92%}
+.lux:hover .lux__arco--0 img{transform:scale(1.34)}
+.lux:hover .lux__arco img{transform:scale(1.04)}
+.lux__sello{position:absolute;left:50%;top:52%;z-index:2;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#FFF4D6,#D9B36C 45%,#8A6A2E);color:#2A0C20;box-shadow:0 10px 20px -8px rgba(0,0,0,.7),0 0 0 4px rgba(42,12,32,.9),0 0 0 5px rgba(217,179,108,.7);
+  animation:selloLux 3s ease-in-out infinite}
+.lux__sello b{font:400 30px/1 var(--serif)}
+.lux__sello small{font:400 10px/1 var(--sans);letter-spacing:.24em}
+@keyframes selloLux{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(4deg) scale(1.06)}}
+.lux__txt{display:block;margin:16px 0 6px;font:italic 400 18px/1.3 var(--serif);color:var(--crema)}
+.lux__ver{display:block;font:400 10px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#D9B36C}
+@media (prefers-reduced-motion:reduce){.lux__marca,.lux__sello,.lux__brillos i{animation:none}}
 /* Número y estado */
 .door__num{position:absolute;z-index:3;left:12px;top:12px;font:400 clamp(34px,9vw,54px)/1 var(--serif);color:var(--crema);text-shadow:0 2px 10px rgba(0,0,0,.4)}
 .door__estado{position:absolute;z-index:3;left:12px;bottom:10px;right:10px;display:flex;align-items:center;gap:6px;font:400 9px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--crema)}
@@ -740,7 +765,7 @@ const PUERTAS = {
   23:{color:'morado', img:'../assets/puertas/23-regalos.webp', elemento:'Regalos con cintas de satín', icon:'regalos', etiqueta:true, ordinal:'OCTAVO',
       intencion:'Elegancia', consid:'Regalos y juegos de aguinaldos.',
       reflexion:'Ya casi llega la Navidad. Entre los últimos regalos y los juegos de aguinaldos, recordamos que compartir es una de las maneras más bonitas de demostrar cariño. Qué fortuna tener a quién regalarle.',
-      titular:'La felicidad también se regala.', beneficio:'25% OFF en Luxury Shape.', codigo:'ELEGANCIA', cta:'Mi aguinaldo Luxury'},
+      titular:'La felicidad también se regala.', beneficio:'25% OFF en todas las prendas Luxury.', codigo:'ELEGANCIA', cta:'Mi aguinaldo Luxury'},
   24:{color:'rojo', img:null, elemento:'Nacimiento y regalos Fajitex', icon:'nacimiento', etiqueta:false, ordinal:'NOVENO',
       intencion:'Alegría', consid:'Nacimiento del Niño Jesús y Nochebuena.',
       reflexion:'Después de nueve días de gozos, villancicos y encuentros, llegó el momento que tanto esperábamos. Hoy celebramos la alegría de estar juntos y agradecemos por todo lo vivido. Nuestra novena termina, pero queremos seguir celebrando contigo durante todo el próximo año.',
@@ -806,10 +831,9 @@ const PRODUCTOS = {
     {nombre:'Talle medio · media pierna', foto:'../assets/productos/short-pushup-talle-medio-media-pierna.webp'},
     {nombre:'Talle alto · corto', foto:'../assets/productos/short-pushup-talle-alto-corto.webp'}
   ]},
-  23: {titulo:'Luxury Shape', ver:'Ver Luxury', items:[
-    {nombre:'Luxury Shape', foto:null, off:'−25%', talle:'Línea Luxury', desc:'Toda la línea Luxury Shape.', pend:'Referencias y fotos pendientes'},
-    {nombre:'Luxury Shape', foto:null, off:'−25%', talle:'Línea Luxury', desc:'Toda la línea Luxury Shape.', pend:'Referencias y fotos pendientes'}
-  ]}
+  23: {titulo:'Colección Luxury', ver:'Ver colección Luxury', luxury:true, fotos:[
+    {src:'../assets/productos/luxury-frente.webp', alt:'Dos modelos con fajas de la colección Luxury, de frente', pos:'50% 88%'},
+    {src:'../assets/productos/luxury-espalda.webp', alt:'Fajas de la colección Luxury, de espalda', pos:'50% 55%'}]}
 };
 const NIEVE = [
   'M0 0H200V9C194 13 189 10 183 12 178 14 177 22 172 22 167 22 168 13 160 13 150 13 146 18 136 16 127 14 122 10 112 12 104 14 103 26 97 26 91 26 93 15 84 14 72 13 66 19 55 17 46 15 41 10 31 12 24 14 24 20 19 20 14 20 15 12 8 12 4 12 2 13 0 12Z',
@@ -922,7 +946,7 @@ function revelar(d){
   const p = PUERTAS[d];
   const elem = d === 24 ? belenSVG(true) + `<p class="belen__cap" aria-live="polite">Toca cada figura del pesebre</p>` : `<span class="door__ph">${svgIcon(p.icon)}</span>`;
   const pr = PRODUCTOS[d];
-  const prods = !pr ? '' : pr.bodys ? bodysHTML(pr, d) : pr.cuadrantes ? cuadrantesHTML(pr, d) : pr.arma ? armaHTML(pr, d) : `${pr.duoT ? duoT(pr.duoT) : pr.duo ? DUO_T : `<p class="prods__t">${pr.titulo}</p>`}<div class="prods ${pr.combo ? 'prods--combo' : 'prods--3'}${pr.duo && pr.combo ? ' prods--duo' : ''}">${pr.items.map((r, i) => (pr.combo && i === 1 ? '<span class="combo__mas" aria-hidden="true">+</span>' : '') + (r.regalo ? tarjetaRegalo(r) : `
+  const prods = !pr ? '' : pr.bodys ? bodysHTML(pr, d) : pr.cuadrantes ? cuadrantesHTML(pr, d) : pr.arma ? armaHTML(pr, d) : pr.luxury ? luxuryHTML(pr, d) : `${pr.duoT ? duoT(pr.duoT) : pr.duo ? DUO_T : `<p class="prods__t">${pr.titulo}</p>`}<div class="prods ${pr.combo ? 'prods--combo' : 'prods--3'}${pr.duo && pr.combo ? ' prods--duo' : ''}">${pr.items.map((r, i) => (pr.combo && i === 1 ? '<span class="combo__mas" aria-hidden="true">+</span>' : '') + (r.regalo ? tarjetaRegalo(r) : `
       <a class="prod prod--real" href="${r.url ? urlUtm(r.url, d) : ctaUrl(d)}" target="_blank" rel="noopener">
         <span class="prod__foto">${r.foto ? `<img src="${r.foto}" alt="${r.nombre}" loading="lazy">` : `<span class="prod__pend">${r.pend || 'Foto oficial pendiente'}</span>`}${r.off ? `<span class="prod__off">${r.off}</span>` : ''}${r.sello ? `<span class="sello">${r.sello}</span>` : ''}</span>
         <span class="prod__b"><span class="prod__talle">${r.talle}</span><span class="prod__n">${r.nombre}</span>
@@ -1081,6 +1105,17 @@ document.addEventListener('click', e => {
       c.style.cssText = `top:50%;--x:${(Math.random()*2-1)*150}px;--y:${-40-Math.random()*110}px;--r:${Math.random()*720-360}deg;background:${col[i%4]};animation-delay:${Math.random()*.15}s`;
       bar.appendChild(c); setTimeout(() => c.remove(), 1600); } }
 });
+/* Día 23: vitrina Luxury — arcos con marco dorado, sello 25% y destellos */
+function luxuryHTML(pr, d){
+  const brillos = Array.from({length: 14}, (_, i) => `<i style="left:${(i*37)%100}%;top:${(i*53)%100}%;animation-delay:${(i*.29).toFixed(2)}s"></i>`).join('');
+  return `<a class="lux" href="${ctaUrl(d)}" target="_blank" rel="noopener">
+    <span class="lux__brillos" aria-hidden="true">${brillos}</span>
+    <span class="lux__marca"><small>Colección</small>Luxury</span>
+    <span class="lux__arcos">${pr.fotos.map((f, i) => `<span class="lux__arco lux__arco--${i}"><img src="${f.src}" alt="${f.alt}" loading="lazy" style="object-position:${f.pos}"></span>`).join('')}</span>
+    <span class="lux__sello"><b>25%</b><small>OFF</small></span>
+    <span class="lux__txt">En todas las prendas Luxury</span>
+    <span class="lux__ver">${pr.ver} →</span></a>`;
+}
 /* Día 19: titular grande 'Paga 1 · la 2ª al 50%' */
 const duoT = ([a1, a2, b1, b2, b3, label]) => `<div class="duo__t" aria-label="${label}">
   <span class="duo__a"><small>${a1}</small><b>${a2}</b></span><span class="duo__mas" aria-hidden="true">+</span>

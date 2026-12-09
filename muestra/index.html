@@ -282,9 +282,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .precios__tot span:last-child{text-align:right}
 .precios__tot b{display:block;font:400 24px/1.1 var(--serif);letter-spacing:0;color:var(--rojo)}
 .precios__nota{margin:0 0 18px;padding:10px 14px;border-radius:6px;background:rgba(150,12,29,.06);font:italic 400 15px/1.4 var(--serif);color:var(--morado)}
-.tallas{display:flex;gap:10px;justify-content:center;margin:0 0 16px}
+.tallas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px;text-align:left}
+.tallas fieldset{margin:0;padding:10px 10px 8px;border:1px solid #EADFD3;border-radius:6px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.tallas legend{padding:0 4px;font:400 15px/1 var(--serif);color:var(--morado)}
+.tallas__msg{min-height:1em;font:400 10.5px/1.3 var(--sans);color:var(--rojo)}
+.precios__aplica{margin:-2px 0 10px;text-align:left;font:400 10px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--rojo)}
+.btn.is-cargando{opacity:.7;pointer-events:none}
 .tallas label{display:flex;flex-direction:column;gap:4px;font:400 9.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--morado)}
-.tallas select{min-width:120px;padding:9px 10px;border:1px solid #C9AE90;border-radius:4px;background:#fff;font:400 14px var(--sans)}
+.tallas select{width:100%;padding:9px 10px;border:1px solid #C9AE90;border-radius:4px;background:#fff;font:400 14px var(--sans)}
 .tallas select.falta{border-color:var(--rojo);box-shadow:0 0 0 3px rgba(150,12,29,.15)}
 
 .regalo4__cinta{position:absolute;z-index:3;pointer-events:none;transition:opacity .5s ease,transform .7s var(--ease);
@@ -719,7 +724,7 @@ const PRODUCTOS = {
      fotos:['../assets/productos/faja-022841-ambiente.webp','../assets/productos/faja-022841-frente.webp']},
     {nombre:'Brasier de control tipo top', ref:'022140', precio:100900, corto:'Brasier', url:'/products/brasier-de-control-con-broche-post-quirurgico',
      fotos:['../assets/productos/brasier-022140-frente.webp','../assets/productos/brasier-022140-espalda.webp']}
-  ], nota:'Posquirúrgico y posparto: un combo perfecto también para las que van a ser mamás.'},
+  ], nota:'Posquirúrgico y posparto: un combo perfecto también para las que van a ser mamás.', aplica:'Aplica para todas las tallas y colores.'},
   21: {titulo:'Elige tu categoría', ver:'Ver categoría', items:[
     {nombre:'Fajas', foto:null, off:'−20%', talle:'Categoría', desc:'Todas las fajas Fajitex.', url:'/collections/ver-todas-las-fajas-fajitex', pend:'Foto oficial pendiente'},
     {nombre:'Cinturillas', foto:null, off:'−20%', talle:'Categoría', desc:'Todas las cinturillas Fajitex.', url:'/collections/ver-todas-las-cinturillas-fajitex', pend:'Foto oficial pendiente'},
@@ -878,20 +883,48 @@ function revelar(d){
       <a class="btn btn--rojo" href="${ctaUrl(d)}" target="_blank" rel="noopener"${CARRITO[d] ? ` data-carrito="${d}"` : ''}>${p.cta}</a>
       <p class="m__manana"><small>${d === 24 ? 'GRACIAS' : 'MAÑANA'}</small>${d === 24 ? 'Gracias por vivir esta novena con nosotras.' : 'Una nueva sorpresa te espera mañana.'}</p>
     </div>`);
+  cargarVariantes(d);
 }
 /* Día 20: regalo de cuatro cuadrantes (faja + brasier) con moño al centro, precios con el 25% y carrito directo */
 const COP = n => '$' + Math.round(n).toLocaleString('es-CO');
-/* Carrito directo de Shopify: /cart/<variante>:1,<variante>:1?discount=CODIGO deja el combo listo para pagar con el código aplicado.
-   Faltan los IDs de variante por talla (solo lectura del catálogo); mientras falten, el botón lleva a la ficha de la faja. */
-const CARRITO = {20: {items:[{corto:'Faja', tallas:null}, {corto:'Brasier', tallas:null}]}};
-const carritoListo = d => CARRITO[d] && CARRITO[d].items.every(i => i.tallas && Object.keys(i.tallas).length);
+/* Carrito directo, sin conexión a la administración de Shopify:
+   - Tallas y colores: se leen de la ficha pública de cada producto (/products/<handle>.js), la misma que usa la tienda.
+   - Dentro de fajasfajitex.com: /cart/add.js suma el combo al carrito de la clienta y /discount/CODIGO lo deja aplicado.
+   - Fuera de la tienda (esta muestra): enlace de carrito /cart/<variante>:1,<variante>:1?discount=CODIGO. */
+const CARRITO = {20: {items:[{corto:'Faja', handle:'faja-marilyn-a-la-rodilla-con-broches'}, {corto:'Brasier', handle:'brasier-de-control-con-broche-post-quirurgico'}]}};
+const EN_TIENDA = /(^|\.)fajasfajitex\.com$|myshopify\.com$/.test(location.hostname);
+const BASE = EN_TIENDA ? '' : TIENDA;
+const carritoListo = d => CARRITO[d] && CARRITO[d].items.every(i => i.prod);
+async function cargarVariantes(d){
+  const c = CARRITO[d]; if (!c) return;
+  try {
+    await Promise.all(c.items.map(async it => { if (!it.prod){ const r = await fetch(`${BASE}/products/${it.handle}.js`); if (!r.ok) throw 0; it.prod = await r.json(); } }));
+  } catch(_){ return; } /* sin acceso a la tienda: el botón lleva a la ficha del producto */
+  const caja = document.querySelector(`.tallas[data-d="${d}"]`); if (!caja) return;
+  caja.innerHTML = c.items.map((it, i) => `<fieldset data-i="${i}"><legend>${it.corto}</legend>${it.prod.options.map((o, k) => {
+    const n = typeof o === 'string' ? o : o.name, vals = typeof o === 'string' ? [...new Set(it.prod.variants.map(v => v.options[k]))] : o.values;
+    return `<label>${n}<select data-k="${k}"><option value="">Elige</option>${vals.map(v => `<option>${v}</option>`).join('')}</select></label>`;
+  }).join('')}<small class="tallas__msg" aria-live="polite"></small></fieldset>`).join('');
+  caja.hidden = false;
+}
+function varianteElegida(fs, prod){
+  const sel = [...fs.querySelectorAll('select')];
+  if (sel.some(s => !s.value)) return null;
+  return prod.variants.find(v => sel.every(s => v.options[+s.dataset.k] === s.value)) || false;
+}
+document.addEventListener('change', e => {
+  const fs = e.target.closest('.tallas fieldset'); if (!fs) return;
+  const d = +fs.parentNode.dataset.d, prod = CARRITO[d].items[+fs.dataset.i].prod, v = varianteElegida(fs, prod), msg = fs.querySelector('.tallas__msg');
+  fs.querySelectorAll('select').forEach(s => s.value && s.classList.remove('falta'));
+  msg.textContent = v === false ? 'Esa combinación no existe.' : v && !v.available ? 'Agotada en esa talla y color.' : '';
+});
 function cuadrantesHTML(pr, d){
   const [f, b] = pr.items, q = [[f.fotos[0], 'Faja'], [b.fotos[0], 'Brasier · frente'], [b.fotos[1], 'Brasier · espalda'], [f.fotos[1], 'Faja']];
   const fila = r => `<li><span class="precios__n">${r.nombre}<small>Ref. ${r.ref}</small></span>
       <span class="precios__v">${r.precio ? `<s>${COP(r.precio)}</s><b>${COP(r.precio * (1 - pr.off))}</b>` : '<em>Precio por confirmar</em>'}</span>
       <a href="${urlUtm(r.url, d)}" target="_blank" rel="noopener">${pr.ver} ${r.corto.toLowerCase()} →</a></li>`;
   const tot = pr.items.every(r => r.precio) ? pr.items.reduce((a, r) => a + r.precio, 0) : null;
-  const tallas = carritoListo(d) ? `<div class="tallas">${CARRITO[d].items.map((it, i) => `<label>${it.corto}<select data-i="${i}"><option value="">Talla</option>${Object.entries(it.tallas).map(([t, v]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`).join('')}</div>` : '';
+  const tallas = CARRITO[d] ? `<div class="tallas" data-d="${d}" hidden></div>` : '';
   return `<p class="prods__t">${pr.titulo}</p>
     <div class="regalo4">
       ${q.map(([src, et], i) => `<span class="regalo4__q regalo4__q--${i}"><img src="${src}" alt="${et}" loading="lazy"><small>${et}</small></span>`).join('')}
@@ -901,7 +934,7 @@ function cuadrantesHTML(pr, d){
     </div>
     <ul class="precios">${pr.items.map(fila).join('')}
       ${tot ? `<li class="precios__tot"><span>Tu combo</span><span><s>${COP(tot)}</s><b>${COP(tot * (1 - pr.off))}</b></span></li>` : ''}</ul>
-    <p class="precios__nota">${pr.nota}</p>${tallas}`;
+    <p class="precios__aplica">${pr.aplica || ''}</p><p class="precios__nota">${pr.nota}</p>${tallas}`;
 }
 document.addEventListener('click', e => {
   const m = e.target.closest('.regalo4__mono'); if (!m) return;
@@ -912,13 +945,24 @@ document.addEventListener('click', e => {
     c.style.cssText = `top:50%;--x:${(Math.random()*2-1)*160}px;--y:${-60-Math.random()*120}px;--r:${Math.random()*720-360}deg;background:${col[i%4]};animation-delay:${Math.random()*.15}s`;
     box.appendChild(c); setTimeout(() => c.remove(), 1600); }
 });
-/* Con tallas elegidas, el botón principal arma el carrito con el código ya aplicado */
-document.addEventListener('click', e => {
+/* Con talla y color elegidos, el botón principal deja el combo en el carrito con el código aplicado */
+document.addEventListener('click', async e => {
   const a = e.target.closest('a[data-carrito]'); if (!a) return;
-  const d = +a.dataset.carrito; if (!carritoListo(d)) return;
-  const sel = [...document.querySelectorAll('.tallas select')];
-  if (sel.some(s => !s.value)){ e.preventDefault(); sel.find(s => !s.value).focus(); sel.forEach(s => s.classList.toggle('falta', !s.value)); return; }
-  a.href = TIENDA + '/cart/' + sel.map(s => s.value + ':1').join(',') + '?discount=' + encodeURIComponent(PUERTAS[d].codigo) + '&' + UTM(d);
+  const d = +a.dataset.carrito; if (!carritoListo(d)) return; /* sin datos de la tienda: sigue el enlace normal */
+  e.preventDefault();
+  const fss = [...document.querySelectorAll(`.tallas[data-d="${d}"] fieldset`)];
+  const vs = fss.map(fs => varianteElegida(fs, CARRITO[d].items[+fs.dataset.i].prod));
+  const malo = vs.findIndex(v => !v || !v.available);
+  if (malo > -1){ const fs = fss[malo]; fs.querySelectorAll('select').forEach(s => s.classList.toggle('falta', !s.value));
+    (fs.querySelector('select.falta') || fs.querySelector('select')).focus(); if (vs[malo] === null) fs.querySelector('.tallas__msg').textContent = 'Elige talla y color.'; return; }
+  const cod = encodeURIComponent(PUERTAS[d].codigo);
+  if (EN_TIENDA){
+    a.classList.add('is-cargando');
+    const r = await fetch('/cart/add.js', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({items: vs.map(v => ({id:v.id, quantity:1}))})});
+    location.href = r.ok ? `/discount/${cod}?redirect=/cart` : a.href;
+  } else {
+    window.open(`${TIENDA}/cart/${vs.map(v => v.id + ':1').join(',')}?discount=${cod}&${UTM(d)}`, '_blank', 'noopener');
+  }
 });
 /* Día 19: titular grande 'Paga 1 · la 2ª al 50%' */
 const DUO_T = `<div class="duo__t" aria-label="Paga una Marilyn y llévate la segunda con 50% de descuento">

@@ -333,40 +333,46 @@ button{font:inherit;color:inherit;cursor:pointer}
 .arma__msg{margin:0 0 8px;text-align:center;font:italic 400 16px/1.35 var(--serif);color:var(--morado)}
 .arma__msg b{font-style:normal;color:var(--rojo)}
 .arma__ver{display:block;text-align:center;font:400 10px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--rojo);text-decoration:none}
-/* Día 22 · árbol de Navidad con bolitas */
-.arbol{position:relative;aspect-ratio:4/5;max-width:420px;margin:0 auto}
-.arbol__svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 14px 18px rgba(18,56,38,.35))}
-.arbol__luces circle{animation:titila 1.8s ease-in-out infinite}
+/* Día 22 · regalos colgados de una guirnalda, sostenidos por un icono navideño */
+.colgados{position:relative;margin:0 0 4px}
+.colgados__guirnalda{display:block;width:calc(100% + 20px);height:44px;margin:0 -10px}
+.colgados__luces ellipse{animation:titila 1.8s ease-in-out infinite}
 @keyframes titila{50%{opacity:.35}}
-.arbol__estrella{fill:#D9B36C;stroke:#F8F1E7;stroke-width:1.5;transition:fill .5s,filter .5s;transform-origin:200px 34px}
-.arbol__halo{opacity:0;transition:opacity .6s}
-.arma.is-listo .arbol__estrella{fill:#FFE08A;filter:drop-shadow(0 0 8px #FFE9A8);animation:estrellaGira 2.4s ease-in-out infinite}
-.arma.is-listo .arbol__halo{opacity:1}
-@keyframes estrellaGira{50%{transform:scale(1.18) rotate(8deg)}}
-.arma__item.bola-wrap,.arma__item.bola-wrap.is-sumado{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
-.bola-wrap{position:absolute;width:31%;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,0)}
-.bola-wrap--0{left:50%;top:19%}
-.bola-wrap--1{left:27%;top:51%}
-.bola-wrap--2{left:73%;top:51%}
-.bola{position:relative;width:100%;aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% -14%;animation:balanceo 3.2s ease-in-out infinite}
-.bola-wrap--1 .bola{animation-delay:-1s}.bola-wrap--2 .bola{animation-delay:-2s}
-@keyframes balanceo{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-.bola__gancho{position:absolute;left:50%;top:-11%;width:22%;height:14%;transform:translateX(-50%);border-radius:3px 3px 2px 2px;
-  background:linear-gradient(90deg,#B08A4E,#F1D9A0 45%,#B08A4E);box-shadow:0 2px 2px rgba(0,0,0,.25)}
-.bola__gancho::before{content:'';position:absolute;left:50%;top:-55%;width:40%;height:60%;transform:translateX(-50%);border:2px solid #D9B36C;border-bottom:0;border-radius:50% 50% 0 0}
-.bola__foto{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:4px solid #F8F1E7;background:#EDE6DE;
-  box-shadow:inset -10px -12px 20px rgba(0,0,0,.25),0 8px 14px -6px rgba(0,0,0,.5);transition:border-color .3s,box-shadow .3s}
-.bola__foto img{width:100%;height:100%;object-fit:cover;object-position:50% 72%;transform:scale(1.25);transform-origin:50% 80%}
-.bola__foto::after{content:'';position:absolute;left:16%;top:10%;width:30%;height:22%;border-radius:50%;background:radial-gradient(rgba(255,255,255,.35),transparent 70%);transform:rotate(-30deg)}
-.bola-wrap.is-sumado .bola__foto{border-color:var(--rojo);box-shadow:inset -10px -12px 20px rgba(0,0,0,.25),0 0 0 3px #F8F1E7,0 0 18px 4px rgba(255,214,140,.8)}
-.bola-wrap.pop .bola{animation:pop .35s var(--ease),balanceo 3.2s ease-in-out infinite .35s}
-.bola-wrap .arma__n{top:auto;bottom:-2%;left:auto;right:-2%;width:30px;height:30px;border:2px solid #F8F1E7}
-.bola__menos{position:absolute;left:-4%;bottom:22%;width:28px;height:28px;border-radius:50%;border:2px solid #F8F1E7;background:var(--morado);color:var(--crema);font:400 16px/1 var(--sans);
+.arma.is-listo .colgados__luces ellipse{animation-duration:.7s;filter:drop-shadow(0 0 3px #FFE9A8)}
+.colgados__fila{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-26px;padding:0 4px;align-items:start}
+.arma__item.colgado-wrap,.arma__item.colgado-wrap.is-sumado{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:30px;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.colgado-wrap{z-index:1}.colgado-wrap.is-sumado{z-index:2}
+.colgado__hilo{position:absolute;top:2px;height:34px;width:0;border-left:2px dotted #8A6A2E}
+.colgado-wrap--izq .colgado__hilo{left:10%}
+.colgado-wrap--der .colgado__hilo{right:10%}
+.colgado{position:relative;width:100%;padding:6px;border-radius:4px;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.22) 1.5px,transparent 2.5px) 0 0/12px 12px,linear-gradient(160deg,#B3132A,#6E0815);
+  box-shadow:0 12px 18px -10px rgba(68,21,51,.6);animation:cuelga 3.4s ease-in-out infinite;transition:box-shadow .3s}
+.colgado-wrap--izq .colgado{transform-origin:10% 0;transform:rotate(5deg)}
+.colgado-wrap--der .colgado{transform-origin:90% 0;transform:rotate(-5deg);animation-name:cuelgaDer;animation-delay:-1.2s}
+.colgado-wrap:nth-child(3) .colgado{animation-delay:-2.1s}
+@keyframes cuelga{0%,100%{transform:rotate(2deg)}50%{transform:rotate(5deg)}}
+@keyframes cuelgaDer{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(-5deg)}}
+.colgado::before,.colgado::after{content:'';position:absolute;background:linear-gradient(90deg,#E9D9C4,#FFF9EF 50%,#E9D9C4);pointer-events:none}
+.colgado::before{left:calc(50% - 4px);width:8px;top:0;height:6px}
+.colgado::after{left:calc(50% - 4px);width:8px;bottom:0;height:6px}
+.colgado__btn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.colgado__foto{display:block;aspect-ratio:400/560;border:2px solid #F8F1E7;border-radius:2px;overflow:hidden;background:#EDE6DE}
+.colgado__foto img{width:100%;height:100%;object-fit:cover;display:block}
+.colgado__pinza{position:absolute;top:-22px;width:40px;height:40px;z-index:3;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));pointer-events:none}
+.colgado-wrap--izq .colgado__pinza{left:-6px}
+.colgado-wrap--der .colgado__pinza{right:-6px}
+.colgado__pinza svg{width:100%;height:100%;display:block}
+.colgado-wrap.is-sumado .colgado{box-shadow:0 0 0 2px #F8F1E7,0 0 20px 4px rgba(255,214,140,.85),0 12px 18px -10px rgba(68,21,51,.6)}
+.colgado-wrap.pop .colgado__pinza{animation:repica .5s ease-in-out}
+.arma.is-listo .colgado__pinza{animation:repica 1.2s ease-in-out infinite}
+@keyframes repica{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.colgado-wrap .arma__n{top:auto;left:auto;bottom:-10px;right:-6px;width:30px;height:30px;border:2px solid #F8F1E7;z-index:4}
+.colgado__menos{position:absolute;left:-10px;bottom:-10px;z-index:4;width:28px;height:28px;border-radius:50%;border:2px solid #F8F1E7;background:var(--morado);color:var(--crema);font:400 16px/1 var(--sans);
   cursor:pointer;opacity:0;transform:scale(.4);transition:.3s var(--ease);pointer-events:none}
-.bola-wrap.is-sumado .bola__menos{opacity:1;transform:none;pointer-events:auto}
-.bola__nom{margin-top:7px;padding:4px 8px;border-radius:20px;background:rgba(248,241,231,.95);color:var(--morado);font:400 10.5px/1.15 var(--serif);text-align:center;box-shadow:0 3px 8px -4px rgba(0,0,0,.4)}
-.arma .arma__barra{margin-top:10px}
-@media (prefers-reduced-motion:reduce){.bola,.arbol__luces circle,.arma.is-listo .arbol__estrella{animation:none}}
+.colgado-wrap.is-sumado .colgado__menos{opacity:1;transform:none;pointer-events:auto}
+.colgado__nom{margin-top:16px;font:400 12.5px/1.2 var(--serif);color:var(--morado);text-align:center}
+@media (prefers-reduced-motion:reduce){.colgado,.colgados__luces ellipse,.arma.is-listo .colgado__pinza{animation:none}}
 /* Número y estado */
 .door__num{position:absolute;z-index:3;left:12px;top:12px;font:400 clamp(34px,9vw,54px)/1 var(--serif);color:var(--crema);text-shadow:0 2px 10px rgba(0,0,0,.4)}
 .door__estado{position:absolute;z-index:3;left:12px;bottom:10px;right:10px;display:flex;align-items:center;gap:6px;font:400 9px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--crema)}
@@ -1029,27 +1035,34 @@ document.addEventListener('click', async e => {
   }
 });
 /* Día 22: 'Arma tu trío' — suma shorts y al llegar a 3 se desbloquea el 30% */
-const ARBOL = `<svg class="arbol__svg" viewBox="0 0 400 500" aria-hidden="true">
-  <defs><linearGradient id="pino" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E6B4F"/><stop offset="1" stop-color="#123826"/></linearGradient>
-  <radialGradient id="estrellaLuz"><stop offset="0" stop-color="#FFF4D6"/><stop offset="1" stop-color="#FFF4D6" stop-opacity="0"/></radialGradient></defs>
-  <rect x="182" y="440" width="36" height="44" rx="4" fill="#5A3A2A"/>
-  <path d="M200 40 L300 175 H262 L345 300 H300 L385 445 H15 L100 300 H55 L138 175 H100 Z" fill="url(#pino)"/>
-  <path d="M128 150 Q200 190 272 150 M88 270 Q200 320 312 270 M52 400 Q200 460 348 400" fill="none" stroke="#F8F1E7" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" opacity=".85"/>
-  <g class="arbol__luces">${[[150,165],[250,168],[118,282],[200,300],[282,284],[80,410],[160,432],[240,432],[320,410]].map(([x,y],i) => `<circle cx="${x}" cy="${y}" r="5" style="animation-delay:${i*.23}s" fill="${['#960C1D','#F8F1E7','#D9B36C'][i%3]}"/>`).join('')}</g>
-  <circle class="arbol__halo" cx="200" cy="34" r="46" fill="url(#estrellaLuz)"/>
-  <path class="arbol__estrella" d="M200 6l8 18 20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2z"/>
-</svg>`;
+/* Iconos navideños que sostienen cada regalo desde una esquina */
+const PINZA = {
+  campana:'<svg viewBox="0 0 40 40"><path d="M20 7c-6 0-9 5-9 11v6l-3 4h24l-3-4v-6c0-6-3-11-9-11Z" fill="#D9B36C" stroke="#8A6A2E" stroke-width="1.2"/><circle cx="20" cy="31" r="3" fill="#8A6A2E"/><path d="M14 13c1-2 3-3 5-3" stroke="#FFF4D6" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M20 7c-3-4-8-3-8 0s5 2 8 0c3 2 8 3 8 0s-5-4-8 0Z" fill="#960C1D"/></svg>',
+  estrella:'<svg viewBox="0 0 40 40"><path d="M20 3l4.6 10.6 11.4 1-8.7 7.5 2.6 11.2L20 27.4l-9.9 5.9 2.6-11.2L4 14.6l11.4-1Z" fill="#E9C46A" stroke="#8A6A2E" stroke-width="1.2" stroke-linejoin="round"/><path d="M20 9l2.4 5.6" stroke="#FFF4D6" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  baston:'<svg viewBox="0 0 40 40"><defs><pattern id="rayas" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#F8F1E7"/><rect width="3.5" height="7" fill="#960C1D"/></pattern></defs><path d="M25 37V14a6 6 0 0 0-12 0" fill="none" stroke="#6E0815" stroke-width="7.5" stroke-linecap="round"/><path d="M25 37V14a6 6 0 0 0-12 0" fill="none" stroke="url(#rayas)" stroke-width="5.5" stroke-linecap="round"/></svg>'
+};
+const GUIRNALDA = `<svg class="colgados__guirnalda" viewBox="0 0 400 50" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 8 Q67 46 133 22 T267 22 T400 8" fill="none" stroke="#2E6B4F" stroke-width="7" stroke-linecap="round"/>
+  <path d="M0 8 Q67 46 133 22 T267 22 T400 8" fill="none" stroke="#123826" stroke-width="2" stroke-dasharray="3 5"/>
+  <g class="colgados__luces">${[[30,19],[75,31],[120,25],[165,18],[210,21],[255,27],[300,22],[345,16],[385,10]].map(([x,y],i) => `<ellipse cx="${x}" cy="${y+5}" rx="3.6" ry="5" style="animation-delay:${i*.21}s" fill="${['#960C1D','#F8F1E7','#D9B36C'][i%3]}"/>`).join('')}</g></svg>`;
 function armaHTML(pr, d){
+  const pinzas = ['campana', 'estrella', 'baston'];
   return `${duoT(pr.duoT)}<p class="prods__t">${pr.titulo}</p>
   <div class="arma" data-meta="${pr.arma}">
-    <div class="arbol">${ARBOL}${pr.items.map((r, i) => `<div class="arma__item bola-wrap bola-wrap--${i}" data-i="${i}">
-      <button type="button" class="bola" data-paso="1" aria-label="Agregar Short Push Up ${r.nombre}"><span class="bola__gancho" aria-hidden="true"></span>
-        <span class="bola__foto"><img src="${r.foto}" alt="" loading="lazy"></span><b class="arma__n" aria-live="polite">0</b></button>
-      <button type="button" class="bola__menos" data-paso="-1" aria-label="Quitar uno">−</button>
-      <span class="bola__nom">${r.nombre}</span></div>`).join('')}
-    </div>
+    <div class="colgados">${GUIRNALDA}<div class="colgados__fila">${pr.items.map((r, i) => `
+      <div class="arma__item colgado-wrap colgado-wrap--${i % 2 ? 'der' : 'izq'}" data-i="${i}">
+        <span class="colgado__hilo" aria-hidden="true"></span>
+        <div class="colgado">
+          <button type="button" class="colgado__btn" data-paso="1" aria-label="Agregar Short Push Up ${r.nombre}">
+            <span class="colgado__foto"><img src="${r.foto}" alt="Short Push Up ${r.nombre}" loading="lazy"></span></button>
+          <span class="colgado__pinza" aria-hidden="true">${PINZA[pinzas[i % 3]]}</span>
+          <b class="arma__n" aria-live="polite">0</b>
+          <button type="button" class="colgado__menos" data-paso="-1" aria-label="Quitar uno">−</button>
+        </div>
+        <span class="colgado__nom">${r.nombre}</span>
+      </div>`).join('')}</div></div>
     <div class="arma__barra" aria-hidden="true">${Array.from({length: pr.arma}, () => '<i></i>').join('')}</div>
-    <p class="arma__msg" aria-live="polite">Toca cada bolita para sumarla a tu árbol. Combina talla, color, largo y tiro.</p>
+    <p class="arma__msg" aria-live="polite">Toca cada regalo para sumarlo. Combina talla, color, largo y tiro.</p>
     <a class="arma__ver" href="${ctaUrl(d)}" target="_blank" rel="noopener">${pr.ver} →</a>
   </div>`;
 }

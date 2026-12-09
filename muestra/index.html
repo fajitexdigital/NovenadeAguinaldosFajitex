@@ -1255,10 +1255,39 @@ let sonido = false, ac = null;
 try { sonido = localStorage.getItem('novena-sonido') === 'on'; } catch(e){}
 const bSon = document.getElementById('sonido');
 function pintaSon(){ bSon.textContent = 'Sonido: ' + (sonido ? 'ON' : 'OFF'); bSon.setAttribute('aria-pressed', sonido); }
-bSon.onclick = () => { sonido = !sonido; try{localStorage.setItem('novena-sonido', sonido?'on':'off')}catch(e){} pintaSon(); sonido ? Musica.play() : Musica.stop(); };
+/* Desbloqueo de audio en celulares:
+   - el contexto se crea y se reanuda DENTRO del toque (touchend/click; pointerdown no cuenta en iOS);
+   - un buffer silencioso "despierta" la salida;
+   - en iPhone, la sesión pasa a 'playback' (y se mantiene un <audio> silencioso) para sonar aunque el interruptor esté en silencio. */
+let audioSilencio = null;
+function wavSilencio(){
+  const n = 8000, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  return URL.createObjectURL(new Blob([b], {type: 'audio/wav'}));
+}
+function desbloquearAudio(){
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    if (ac.state !== 'running') ac.resume();
+    const s = ac.createBufferSource(); s.buffer = ac.createBuffer(1, 1, 22050); s.connect(ac.destination); s.start(0);
+    if (sonido && !audioSilencio && /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document){
+      audioSilencio = new Audio(wavSilencio()); audioSilencio.loop = true; audioSilencio.setAttribute('playsinline', '');
+      audioSilencio.play().catch(() => { audioSilencio = null; });
+    }
+  } catch(e){}
+}
+const alTocar = () => { if (!sonido) return; desbloquearAudio(); if (!Musica.sonando) Musica.play(); };
+['touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, alTocar, {capture: true, passive: true}));
+document.addEventListener('visibilitychange', () => {
+  if (!ac) return;
+  if (document.hidden){ ac.suspend && ac.suspend(); audioSilencio && audioSilencio.pause(); }
+  else if (sonido){ ac.resume(); audioSilencio && audioSilencio.play().catch(() => {}); }
+});
+bSon.onclick = () => { sonido = !sonido; try{localStorage.setItem('novena-sonido', sonido?'on':'off')}catch(e){} pintaSon();
+  if (sonido){ desbloquearAudio(); Musica.play(); } else { Musica.stop(); audioSilencio && audioSilencio.pause(); audioSilencio = null; } };
 pintaSon();
-// Si la preferencia guardada es ON, la música arranca con el primer toque (los navegadores exigen un gesto)
-if (sonido) addEventListener('pointerdown', () => sonido && Musica.play(), {once:true});
 
 /* "Noche de luces": melodía navideña original con toques de música electrónica.
    Composición propia generada con Web Audio (sin grabaciones ni melodías protegidas).
@@ -1344,6 +1373,7 @@ function sonidoDesbloqueo(){
   if (!sonido) return;
   try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state !== 'running') ac.resume();
     const t = ac.currentTime;
     [[1320,.0],[1980,.05],[660,.9],[990,.98],[1320,1.06]].forEach(([f, dt], i) => {
       const o = ac.createOscillator(), g = ac.createGain(), t0 = t + dt;
@@ -1358,6 +1388,7 @@ function sonidoApertura(){
   if (!sonido) return;
   try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state !== 'running') ac.resume();
     [784, 988, 1175, 1568].forEach((f, i) => {
       const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .09;
       o.type = 'sine'; o.frequency.value = f;

@@ -309,6 +309,30 @@ button{font:inherit;color:inherit;cursor:pointer}
 .prods--3:has(> :nth-child(4)) .prod__off{font-size:11px;padding:5px 7px;letter-spacing:.04em}
 .prods--3:has(> :nth-child(4)) .prod__n{font-size:20px}
 .prods--3:has(> :nth-child(4)) .prod__foto img{object-position:50% 25%}
+/* Día 22 · arma tu trío */
+.arma{margin:0 0 18px}
+.arma__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.arma__item{display:flex;flex-direction:column;background:#fff;border:1px solid #EADFD3;border-radius:6px;overflow:hidden;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.arma__item.is-sumado{border-color:var(--rojo);box-shadow:0 10px 20px -12px rgba(150,12,29,.6)}
+.arma__item.pop{animation:pop .35s var(--ease)}
+@keyframes pop{50%{transform:scale(1.04) rotate(-1deg)}}
+.arma__foto{position:relative;display:block;aspect-ratio:400/560;background:#F1ECE6}
+.arma__foto img{width:100%;height:100%;object-fit:cover;display:block}
+.arma__n{position:absolute;top:6px;left:6px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--morado);color:var(--crema);font:400 15px/1 var(--serif);
+  opacity:0;transform:scale(.4);transition:.3s var(--ease)}
+.arma__item.is-sumado .arma__n{opacity:1;transform:none;background:var(--rojo)}
+.arma__nom{display:flex;align-items:center;justify-content:center;flex:1;padding:8px 4px 4px;font:400 12.5px/1.2 var(--serif);color:var(--morado);min-height:2.4em}
+.arma__ctl{display:flex;justify-content:center;gap:6px;padding:0 6px 8px}
+.arma__ctl button{flex:1;height:32px;border:1px solid #C9AE90;border-radius:4px;background:#fff;color:var(--morado);font:400 18px/1 var(--sans);cursor:pointer}
+.arma__ctl button[data-paso="1"]{background:var(--rojo);border-color:var(--rojo);color:var(--crema)}
+.arma__barra{position:relative;display:flex;gap:6px;margin:16px auto 8px;max-width:260px}
+.arma__barra i:not(.confeti){flex:1;height:8px;border-radius:8px;background:#EADFD3;transition:background .3s}
+.arma__barra i.on{background:var(--rojo)}
+.arma.is-listo .arma__barra i.on{background:linear-gradient(90deg,var(--rojo),#D9B36C,var(--rojo));background-size:200% 100%;animation:brilloBar 1.6s linear infinite}
+@keyframes brilloBar{to{background-position:-200% 0}}
+.arma__msg{margin:0 0 8px;text-align:center;font:italic 400 16px/1.35 var(--serif);color:var(--morado)}
+.arma__msg b{font-style:normal;color:var(--rojo)}
+.arma__ver{display:block;text-align:center;font:400 10px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--rojo);text-decoration:none}
 /* Número y estado */
 .door__num{position:absolute;z-index:3;left:12px;top:12px;font:400 clamp(34px,9vw,54px)/1 var(--serif);color:var(--crema);text-shadow:0 2px 10px rgba(0,0,0,.4)}
 .door__estado{position:absolute;z-index:3;left:12px;bottom:10px;right:10px;display:flex;align-items:center;gap:6px;font:400 9px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--crema)}
@@ -668,11 +692,11 @@ const PUERTAS = {
       intencion:'Fortaleza', consid:'Panderetas, maracas y villancicos.',
       reflexion:'El camino de María y José hacia Belén nos recuerda que detrás de las grandes alegrías también existen historias de esfuerzo, perseverancia y fortaleza.\n\nHoy queremos celebrar cada paso que has dado, cada reto que has superado y cada decisión que has tomado por ti.\n\nCada mujer tiene diferentes maneras de vestir, diferentes necesidades y una forma única de disfrutar sus curvas.\n\nPor eso creamos diferentes soluciones para acompañarte.',
       deseo:'Que nunca te falten razones para celebrar a la mujer que eres.',
-      titular:'Celebra a la mujer en la que te has convertido.', beneficio:'Lleva dos prendas de fajas, cinturillas, shorts o brasieres y recibe 20% OFF.', codigo:'FORTALEZA', cta:'Mis prendas favoritas con 20% OFF'},
+      titular:'Celebra a la mujer en la que te has convertido.', beneficio:'Lleva dos prendas de la misma categoría y recibe 20% OFF en fajas, cinturillas, shorts o brasieres.', codigo:'FORTALEZA', cta:'Mis prendas favoritas con 20% OFF'},
   22:{color:'rojo', img:null, elemento:'Libro de la novena', icon:'libro', etiqueta:false, ordinal:'SÉPTIMO',
       intencion:'Libertad', consid:'Libro de la Novena de Aguinaldos.',
       reflexion:'Los gozos que repetimos cada noche nos recuerdan lo bonito de estar juntos. Por las risas, los abrazos, las personas que nos acompañan y todos esos momentos que hacen especial la Navidad. Gracias por permitirnos ser parte de tus días.',
-      titular:'Qué bonito tener tanto por agradecer.', beneficio:'30% OFF en un combo de tres shorts Push Up de diferentes largos: extracorto, corto y media pierna.', codigo:'LIBERTAD', cta:'Mis tres shorts Push Up'},
+      titular:'Qué bonito tener tanto por agradecer.', beneficio:'Lleva 3 o más Shorts Push Up y recibe 30% OFF. Combínalos como quieras: talla, color, largo y tiro.', codigo:'LIBERTAD', cta:'Mis tres shorts Push Up'},
   23:{color:'morado', img:'../assets/puertas/23-regalos.webp', elemento:'Regalos con cintas de satín', icon:'regalos', etiqueta:true, ordinal:'OCTAVO',
       intencion:'Elegancia', consid:'Regalos y juegos de aguinaldos.',
       reflexion:'Ya casi llega la Navidad. Entre los últimos regalos y los juegos de aguinaldos, recordamos que compartir es una de las maneras más bonitas de demostrar cariño. Qué fortuna tener a quién regalarle.',
@@ -731,16 +755,16 @@ const PRODUCTOS = {
     {nombre:'Brasier de control tipo top', ref:'022140', precio:100900, corto:'Brasier', url:'/products/brasier-de-control-con-broche-post-quirurgico',
      fotos:['../assets/productos/brasier-022140-frente.webp','../assets/productos/brasier-022140-espalda.webp']}
   ], nota:'Posquirúrgico y posparto: un combo perfecto también para las que van a ser mamás.', aplica:'Aplica para todas las tallas y colores.'},
-  21: {titulo:'Elige tu categoría', ver:'Ver', duo:true, duoT:['Lleva', '2', 'prendas y recibe', '20', 'OFF', 'Lleva dos prendas y recibe 20% de descuento'], items:[
+  21: {titulo:'Elige tu categoría', ver:'Ver', duo:true, duoT:['Lleva', '2', 'de la misma categoría', '20', 'OFF', 'Lleva dos prendas de la misma categoría y recibe 20% de descuento'], items:[
     {nombre:'Fajas', ver:'Ver fajas', foto:'../assets/productos/faja-022841-ambiente.webp', off:'×2 · −20%', talle:'Categoría', desc:'Moldean y estilizan tu figura.', url:'/collections/ver-todas-las-fajas-fajitex'},
     {nombre:'Cinturillas', ver:'Ver cinturillas', foto:'../assets/productos/cinturilla-negra.webp', off:'×2 · −20%', talle:'Categoría', desc:'Definen tu cintura.', url:'/collections/ver-todas-las-cinturillas-fajitex'},
     {nombre:'Shorts', ver:'Ver shorts', foto:'../assets/productos/shorts-push-up-talle-medio.webp', off:'×2 · −20%', talle:'Categoría', desc:'Realzan y moldean.', url:'/collections/ver-todas-las-shorts-fajitex'},
     {nombre:'Brasieres', ver:'Ver brasieres', foto:'../assets/productos/brasier-022140-frente.webp', off:'×2 · −20%', talle:'Categoría', desc:'Soporte y comodidad.', url:'/collections/todos-los-brasiers'}
   ]},
-  22: {titulo:'Tus tres largos', ver:'Ver shorts', items:[
-    {nombre:'Short Push Up extracorto', foto:null, off:'−30%', talle:'Extracorto', desc:'Parte del combo de tres shorts.', pend:'Foto oficial pendiente'},
-    {nombre:'Short Push Up corto', foto:null, off:'−30%', talle:'Corto', desc:'Parte del combo de tres shorts.', pend:'Foto oficial pendiente'},
-    {nombre:'Short Push Up media pierna', foto:'../assets/productos/shorts-push-up-talle-medio.webp', off:'−30%', talle:'Media pierna', desc:'Parte del combo de tres shorts.'}
+  22: {titulo:'Arma tu trío', ver:'Ver shorts', arma:3, duoT:['Lleva', '3', 'o más y recibe', '30', 'OFF', 'Lleva tres o más Shorts Push Up y recibe 30% de descuento'], items:[
+    {nombre:'Descaderado · corto', foto:'../assets/productos/short-pushup-descaderado-corto.webp'},
+    {nombre:'Talle medio · media pierna', foto:'../assets/productos/short-pushup-talle-medio-media-pierna.webp'},
+    {nombre:'Talle alto · corto', foto:'../assets/productos/short-pushup-talle-alto-corto.webp'}
   ]},
   23: {titulo:'Luxury Shape', ver:'Ver Luxury', items:[
     {nombre:'Luxury Shape', foto:null, off:'−25%', talle:'Línea Luxury', desc:'Toda la línea Luxury Shape.', pend:'Referencias y fotos pendientes'},
@@ -858,7 +882,7 @@ function revelar(d){
   const p = PUERTAS[d];
   const elem = d === 24 ? belenSVG(true) + `<p class="belen__cap" aria-live="polite">Toca cada figura del pesebre</p>` : `<span class="door__ph">${svgIcon(p.icon)}</span>`;
   const pr = PRODUCTOS[d];
-  const prods = !pr ? '' : pr.bodys ? bodysHTML(pr, d) : pr.cuadrantes ? cuadrantesHTML(pr, d) : `${pr.duoT ? duoT(pr.duoT) : pr.duo ? DUO_T : `<p class="prods__t">${pr.titulo}</p>`}<div class="prods ${pr.combo ? 'prods--combo' : 'prods--3'}${pr.duo && pr.combo ? ' prods--duo' : ''}">${pr.items.map((r, i) => (pr.combo && i === 1 ? '<span class="combo__mas" aria-hidden="true">+</span>' : '') + (r.regalo ? tarjetaRegalo(r) : `
+  const prods = !pr ? '' : pr.bodys ? bodysHTML(pr, d) : pr.cuadrantes ? cuadrantesHTML(pr, d) : pr.arma ? armaHTML(pr, d) : `${pr.duoT ? duoT(pr.duoT) : pr.duo ? DUO_T : `<p class="prods__t">${pr.titulo}</p>`}<div class="prods ${pr.combo ? 'prods--combo' : 'prods--3'}${pr.duo && pr.combo ? ' prods--duo' : ''}">${pr.items.map((r, i) => (pr.combo && i === 1 ? '<span class="combo__mas" aria-hidden="true">+</span>' : '') + (r.regalo ? tarjetaRegalo(r) : `
       <a class="prod prod--real" href="${r.url ? urlUtm(r.url, d) : ctaUrl(d)}" target="_blank" rel="noopener">
         <span class="prod__foto">${r.foto ? `<img src="${r.foto}" alt="${r.nombre}" loading="lazy">` : `<span class="prod__pend">${r.pend || 'Foto oficial pendiente'}</span>`}${r.off ? `<span class="prod__off">${r.off}</span>` : ''}${r.sello ? `<span class="sello">${r.sello}</span>` : ''}</span>
         <span class="prod__b"><span class="prod__talle">${r.talle}</span><span class="prod__n">${r.nombre}</span>
@@ -969,6 +993,34 @@ document.addEventListener('click', async e => {
   } else {
     window.open(`${TIENDA}/cart/${vs.map(v => v.id + ':1').join(',')}?discount=${cod}&${UTM(d)}`, '_blank', 'noopener');
   }
+});
+/* Día 22: 'Arma tu trío' — suma shorts y al llegar a 3 se desbloquea el 30% */
+function armaHTML(pr, d){
+  return `${duoT(pr.duoT)}<p class="prods__t">${pr.titulo}</p>
+  <div class="arma" data-meta="${pr.arma}">
+    <div class="arma__grid">${pr.items.map((r, i) => `<div class="arma__item" data-i="${i}">
+      <span class="arma__foto"><img src="${r.foto}" alt="Short Push Up ${r.nombre}" loading="lazy"><b class="arma__n" aria-live="polite">0</b></span>
+      <span class="arma__nom">${r.nombre}</span>
+      <span class="arma__ctl"><button type="button" data-paso="-1" aria-label="Quitar uno">−</button><button type="button" data-paso="1" aria-label="Agregar uno">+</button></span></div>`).join('')}</div>
+    <div class="arma__barra" aria-hidden="true">${Array.from({length: pr.arma}, () => '<i></i>').join('')}</div>
+    <p class="arma__msg" aria-live="polite">Toca <b>+</b> y combina talla, color, largo y tiro.</p>
+    <a class="arma__ver" href="${ctaUrl(d)}" target="_blank" rel="noopener">${pr.ver} →</a>
+  </div>`;
+}
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.arma__ctl button'); if (!btn) return;
+  const arma = btn.closest('.arma'), meta = +arma.dataset.meta, item = btn.closest('.arma__item'), n = item.querySelector('.arma__n');
+  const v = Math.max(0, Math.min(9, +n.textContent + +btn.dataset.paso)); n.textContent = v;
+  item.classList.toggle('is-sumado', v > 0); item.classList.remove('pop'); void item.offsetWidth; if (+btn.dataset.paso > 0) item.classList.add('pop');
+  const tot = [...arma.querySelectorAll('.arma__n')].reduce((a, x) => a + +x.textContent, 0);
+  arma.querySelectorAll('.arma__barra i').forEach((x, i) => x.classList.toggle('on', i < tot));
+  const antes = arma.classList.contains('is-listo'); arma.classList.toggle('is-listo', tot >= meta);
+  arma.querySelector('.arma__msg').innerHTML = tot >= meta ? `<b>¡30% OFF desbloqueado!</b> Llevas ${tot} shorts.` : `Llevas ${tot}. Te ${meta - tot === 1 ? 'falta 1' : `faltan ${meta - tot}`} para el 30% OFF.`;
+  if (tot >= meta && !antes){ try { sonidoApertura(); } catch(_){}
+    const col = ['#960C1D','#441533','#F8F1E7','#D9B36C'], bar = arma.querySelector('.arma__barra');
+    for (let i = 0; i < 28; i++){ const c = document.createElement('i'); c.className = 'confeti';
+      c.style.cssText = `top:50%;--x:${(Math.random()*2-1)*150}px;--y:${-40-Math.random()*110}px;--r:${Math.random()*720-360}deg;background:${col[i%4]};animation-delay:${Math.random()*.15}s`;
+      bar.appendChild(c); setTimeout(() => c.remove(), 1600); } }
 });
 /* Día 19: titular grande 'Paga 1 · la 2ª al 50%' */
 const duoT = ([a1, a2, b1, b2, b3, label]) => `<div class="duo__t" aria-label="${label}">

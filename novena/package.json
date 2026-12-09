@@ -1,0 +1,6 @@
+{
+  "name": "novena-fajitex",
+  "private": true,
+  "description": "La Novena de Aguinaldos Fajitex 2026: página estática + API que entrega cada aguinaldo en su fecha.",
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,371 @@
+/* Contenido de cada aguinaldo. SOLO servidor: nunca se copia al navegador antes de su fecha.
+   Códigos, beneficios, productos y destinos de cada día de la novena (16–24 dic 2026). */
+module.exports = {
+  "16": {
+    "intencion": "Amor",
+    "consid": "Pesebre y comienzo de la novena.",
+    "reflexion": "Hoy comienza nuestra novena. Volvemos a reunirnos alrededor del pesebre y recordamos que la Navidad empieza con el amor. Entre tantos detalles para los demás, recuerda que tú también mereces uno.",
+    "deseo": "",
+    "titular": "Que el amor también empiece por ti.",
+    "beneficio": "25% OFF en Shorts Push Up.",
+    "codigo": "AGUINALDO25",
+    "cta": "Mis shorts con 25% OFF",
+    "ctaUrl": "/collections/ver-todas-las-shorts-fajitex",
+    "cond": "",
+    "productos": {
+      "titulo": "Elige tu short ideal",
+      "ver": "Ver shorts",
+      "items": [
+        {
+          "nombre": "Shorts levantacola descaderados",
+          "foto": "/assets/productos/shorts-levantacola-descaderado.webp",
+          "talle": "Descaderado · Corto",
+          "desc": "Realzan los glúteos, moldean las caderas y controlan el abdomen bajo.",
+          "ideal": "Prendas de tiro bajo."
+        },
+        {
+          "nombre": "Shorts Push Up talle medio",
+          "foto": "/assets/productos/shorts-push-up-talle-medio.webp",
+          "off": "−25%",
+          "talle": "Talle medio · Media pierna",
+          "desc": "Realzan los glúteos, moldean las caderas, controlan el abdomen y los flancos, y definen la cintura.",
+          "ideal": "Prendas de tiro medio y alto."
+        },
+        {
+          "nombre": "Shorts levanta glúteos talle alto",
+          "foto": "/assets/productos/shorts-levanta-gluteos-talle-alto.webp",
+          "talle": "Talle alto · Corto",
+          "desc": "Realzan los glúteos, moldean las caderas, definen la cintura y controlan el abdomen completo hasta debajo del busto.",
+          "ideal": "Vestidos, enterizos y prendas de tiro alto."
+        }
+      ]
+    },
+    "carrito": null
+  },
+  "17": {
+    "intencion": "Confianza",
+    "consid": "Estrella de Belén.",
+    "reflexion": "Así como la estrella de Belén ilumina el camino hacia la Navidad, queremos que la confianza ilumine cada una de tus decisiones.\n\nQue puedas elegir ese vestido, ese escote o esa blusa que tanto te gusta, sin que nada limite tus ganas de lucir increíble.",
+    "deseo": "Que la confianza sea eso que nunca te falte al salir de casa.",
+    "titular": "Que nada te limite al momento de vestir.",
+    "beneficio": "Por la compra de una cinturilla, recibe un regalo.",
+    "codigo": "CONFIANZA",
+    "cta": "Mi cinturilla y mi regalo",
+    "ctaUrl": "/collections/ver-todas-las-cinturillas-fajitex",
+    "cond": "",
+    "productos": {
+      "titulo": "Tu cinturilla y tu regalo",
+      "ver": "Ver cinturillas",
+      "combo": true,
+      "items": [
+        {
+          "nombre": "Cinturilla Fajitex",
+          "foto": "/assets/productos/cinturilla-negra.webp",
+          "talle": "Tu compra",
+          "desc": "Define tu cintura y estiliza tu figura.",
+          "url": "/collections/ver-todas-las-cinturillas-fajitex"
+        },
+        {
+          "nombre": "Cubrepezones UVA",
+          "foto": "/assets/productos/cubrepezones.webp",
+          "regalo": true,
+          "off": "Regalo",
+          "talle": "Tu obsequio",
+          "desc": "Tuyos por la compra de tu cinturilla."
+        }
+      ]
+    },
+    "carrito": null
+  },
+  "18": {
+    "intencion": "Bienestar",
+    "consid": "Natilla y buñuelos.",
+    "reflexion": "Los buñuelos recién hechos, la natilla, los villancicos y esas conversaciones que se alargan después de la novena.\n\nDiciembre nos recuerda que el bienestar también está en disfrutar las pequeñas cosas.\n\nComo estrenar una prenda que moldea tus curvas, te hace sentir cómoda y te permite crear diferentes formas de vestir.",
+    "deseo": "Que sentirte bien sea una costumbre de todos los días.",
+    "titular": "Sentirte bien te queda muy bien.",
+    "beneficio": "Acceso anticipado a los nuevos Bodys Control. Paga 2 y lleva 3.",
+    "codigo": "BIENESTAR",
+    "cta": "Mis tres nuevos bodys",
+    "ctaUrl": "/collections/body-s",
+    "cond": "",
+    "productos": {
+      "titulo": "Paga 2 y lleva 3",
+      "ver": "Ver bodys",
+      "bodys": true,
+      "banner": "/assets/productos/banner-bodys.mp4",
+      "poster": "/assets/productos/banner-bodys-poster.webp",
+      "body": {
+        "nombre": "Body Control",
+        "frente": "/assets/productos/body-control-frente.webp",
+        "espalda": "/assets/productos/body-control-espalda.webp",
+        "talle": "Nuevo · Acceso anticipado",
+        "desc": "Control y reducción de abdomen. Manga corta y escote cuadrado.",
+        "ideal": "Jeans, faldas y pantalones de tiro alto."
+      },
+      "trio": {
+        "aria": "Paga 2 y lleva 3",
+        "txt": "Elige 3 bodys y paga solo 2.",
+        "banner": "Nuevos Bodys. Paga 2, lleva 3. Control y reducción de abdomen."
+      }
+    },
+    "carrito": null
+  },
+  "19": {
+    "intencion": "Fe",
+    "consid": "Velitas encendidas.",
+    "reflexion": "Cada luz que encendemos en Navidad representa una ilusión, un deseo y algo en lo que seguimos creyendo. Que nunca se apague la confianza en todo lo que puedes llegar a ser.",
+    "deseo": "",
+    "titular": "Nunca dejes de creer en ti.",
+    "beneficio": "Compra una faja Marilyn y recibe 50% OFF en la segunda.",
+    "codigo": "FE",
+    "cta": "Mis dos Marilyn",
+    "ctaUrl": "/products/faja-marilyn-media-pierna",
+    "cond": "",
+    "productos": {
+      "titulo": "Tus dos Marilyn",
+      "ver": "Ver Marilyn",
+      "combo": true,
+      "duo": true,
+      "items": [
+        {
+          "nombre": "Faja Marilyn",
+          "foto": "/assets/productos/marilyn-negra.webp",
+          "sello": "<small>Paga</small>1ª",
+          "talle": "Primera faja",
+          "desc": "Pagas tu primera Marilyn."
+        },
+        {
+          "nombre": "Faja Marilyn",
+          "foto": "/assets/productos/marilyn-color-piel.webp",
+          "sello": "<b>50%</b><small>OFF</small>",
+          "talle": "Segunda faja",
+          "desc": "Llévate la segunda con 50% OFF."
+        }
+      ],
+      "duoT": [
+        "Paga",
+        "1",
+        "la segunda con",
+        "50",
+        "OFF",
+        "Paga una Marilyn y llévate la segunda con 50% de descuento"
+      ]
+    },
+    "carrito": null
+  },
+  "20": {
+    "intencion": "Cuidado",
+    "consid": "Carta de deseos y la dulce espera.",
+    "reflexion": "Cada noche de novena nos acerca a aquello que esperamos con tanta ilusión. Que el nuevo año traiga sueños cumplidos, nuevos comienzos y muchas razones para celebrar.",
+    "deseo": "",
+    "titular": "Lo más bonito todavía está por venir.",
+    "beneficio": "25% OFF en el combo de faja y brasier posquirúrgico.",
+    "codigo": "CUIDADO",
+    "cta": "Mi combo de cuidado integral",
+    "ctaUrl": "/products/faja-marilyn-a-la-rodilla-con-broches",
+    "cond": "",
+    "productos": {
+      "titulo": "Tu combo de cuidado integral",
+      "ver": "Ver",
+      "cuadrantes": true,
+      "off": 0.25,
+      "items": [
+        {
+          "nombre": "Faja Marilyn a la rodilla con broches",
+          "ref": "022841",
+          "precio": 268900,
+          "corto": "Faja",
+          "url": "/products/faja-marilyn-a-la-rodilla-con-broches",
+          "fotos": [
+            "/assets/productos/faja-022841-ambiente.webp",
+            "/assets/productos/faja-022841-frente.webp"
+          ]
+        },
+        {
+          "nombre": "Brasier de control tipo top",
+          "ref": "022140",
+          "precio": 100900,
+          "corto": "Brasier",
+          "url": "/products/brasier-de-control-con-broche-post-quirurgico",
+          "fotos": [
+            "/assets/productos/brasier-022140-frente.webp",
+            "/assets/productos/brasier-022140-espalda.webp"
+          ]
+        }
+      ],
+      "nota": "Posquirúrgico y posparto: un combo perfecto también para las que van a ser mamás.",
+      "aplica": "Aplica para todas las tallas y colores.",
+      "sello": "−25%"
+    },
+    "carrito": {
+      "items": [
+        {
+          "corto": "Faja",
+          "handle": "faja-marilyn-a-la-rodilla-con-broches"
+        },
+        {
+          "corto": "Brasier",
+          "handle": "brasier-de-control-con-broche-post-quirurgico"
+        }
+      ]
+    }
+  },
+  "21": {
+    "intencion": "Fortaleza",
+    "consid": "Panderetas, maracas y villancicos.",
+    "reflexion": "El camino de María y José hacia Belén nos recuerda que detrás de las grandes alegrías también existen historias de esfuerzo, perseverancia y fortaleza.\n\nHoy queremos celebrar cada paso que has dado, cada reto que has superado y cada decisión que has tomado por ti.\n\nCada mujer tiene diferentes maneras de vestir, diferentes necesidades y una forma única de disfrutar sus curvas.\n\nPor eso creamos diferentes soluciones para acompañarte.",
+    "deseo": "Que nunca te falten razones para celebrar a la mujer que eres.",
+    "titular": "Celebra a la mujer en la que te has convertido.",
+    "beneficio": "Lleva dos prendas de la misma categoría y recibe 20% OFF en fajas, cinturillas, shorts o brasieres.",
+    "codigo": "FORTALEZA",
+    "cta": "Mis prendas favoritas con 20% OFF",
+    "ctaUrl": "/",
+    "cond": "",
+    "productos": {
+      "titulo": "Elige tu categoría",
+      "ver": "Ver",
+      "duo": true,
+      "duoT": [
+        "Lleva",
+        "2",
+        "de la misma categoría",
+        "20",
+        "OFF",
+        "Lleva dos prendas de la misma categoría y recibe 20% de descuento"
+      ],
+      "items": [
+        {
+          "nombre": "Fajas",
+          "ver": "Ver fajas",
+          "foto": "/assets/productos/faja-022841-ambiente.webp",
+          "off": "×2 · −20%",
+          "talle": "Categoría",
+          "desc": "Moldean y estilizan tu figura.",
+          "url": "/collections/ver-todas-las-fajas-fajitex"
+        },
+        {
+          "nombre": "Cinturillas",
+          "ver": "Ver cinturillas",
+          "foto": "/assets/productos/cinturilla-negra.webp",
+          "off": "×2 · −20%",
+          "talle": "Categoría",
+          "desc": "Definen tu cintura.",
+          "url": "/collections/ver-todas-las-cinturillas-fajitex"
+        },
+        {
+          "nombre": "Shorts",
+          "ver": "Ver shorts",
+          "foto": "/assets/productos/shorts-push-up-talle-medio.webp",
+          "off": "×2 · −20%",
+          "talle": "Categoría",
+          "desc": "Realzan y moldean.",
+          "url": "/collections/ver-todas-las-shorts-fajitex"
+        },
+        {
+          "nombre": "Brasieres",
+          "ver": "Ver brasieres",
+          "foto": "/assets/productos/brasier-022140-frente.webp",
+          "off": "×2 · −20%",
+          "talle": "Categoría",
+          "desc": "Soporte y comodidad.",
+          "url": "/collections/todos-los-brasiers"
+        }
+      ]
+    },
+    "carrito": null
+  },
+  "22": {
+    "intencion": "Libertad",
+    "consid": "Libro de la Novena de Aguinaldos.",
+    "reflexion": "Los gozos que repetimos cada noche nos recuerdan lo bonito de estar juntos. Por las risas, los abrazos, las personas que nos acompañan y todos esos momentos que hacen especial la Navidad. Gracias por permitirnos ser parte de tus días.",
+    "deseo": "",
+    "titular": "Qué bonito tener tanto por agradecer.",
+    "beneficio": "Lleva 3 o más Shorts Push Up y recibe 30% OFF. Combínalos como quieras: talla, color, largo y tiro.",
+    "codigo": "LIBERTAD",
+    "cta": "Mis tres shorts Push Up",
+    "ctaUrl": "/collections/ver-todas-las-shorts-fajitex",
+    "cond": "",
+    "productos": {
+      "titulo": "Arma tu trío",
+      "ver": "Ver shorts",
+      "arma": 3,
+      "duoT": [
+        "Lleva",
+        "3",
+        "o más y recibe",
+        "30",
+        "OFF",
+        "Lleva tres o más Shorts Push Up y recibe 30% de descuento"
+      ],
+      "items": [
+        {
+          "nombre": "Descaderado · corto",
+          "foto": "/assets/productos/short-pushup-descaderado-corto.webp"
+        },
+        {
+          "nombre": "Talle medio · media pierna",
+          "foto": "/assets/productos/short-pushup-talle-medio-media-pierna.webp"
+        },
+        {
+          "nombre": "Talle alto · corto",
+          "foto": "/assets/productos/short-pushup-talle-alto-corto.webp"
+        }
+      ],
+      "premio": "30% OFF"
+    },
+    "carrito": null
+  },
+  "23": {
+    "intencion": "Elegancia",
+    "consid": "Regalos y juegos de aguinaldos.",
+    "reflexion": "Ya casi llega la Navidad. Entre los últimos regalos y los juegos de aguinaldos, recordamos que compartir es una de las maneras más bonitas de demostrar cariño. Qué fortuna tener a quién regalarle.",
+    "deseo": "",
+    "titular": "La felicidad también se regala.",
+    "beneficio": "25% OFF en todas las prendas Luxury.",
+    "codigo": "ELEGANCIA",
+    "cta": "Mi aguinaldo Luxury",
+    "ctaUrl": "/collections/productos-luxury",
+    "cond": "",
+    "productos": {
+      "titulo": "Colección Luxury",
+      "ver": "Ver colección Luxury",
+      "marca": "Luxury",
+      "vitrina": true,
+      "fotos": [
+        {
+          "src": "/assets/productos/luxury-frente.webp",
+          "alt": "Dos modelos con fajas de la colección Luxury, de frente",
+          "pos": "50% 88%"
+        },
+        {
+          "src": "/assets/productos/luxury-espalda.webp",
+          "alt": "Fajas de la colección Luxury, de espalda",
+          "pos": "50% 55%"
+        }
+      ],
+      "pct": "25",
+      "txt": "En todas las prendas Luxury"
+    },
+    "carrito": null
+  },
+  "24": {
+    "intencion": "Alegría",
+    "consid": "Nacimiento del Niño Jesús y Nochebuena.",
+    "reflexion": "Después de nueve días de gozos, villancicos y encuentros, llegó el momento que tanto esperábamos. Hoy celebramos la alegría de estar juntos y agradecemos por todo lo vivido. Nuestra novena termina, pero queremos seguir celebrando contigo durante todo el próximo año.",
+    "deseo": "",
+    "titular": "La Navidad termina. Nuestro regalo no.",
+    "beneficio": "20% OFF en todas las compras realizadas en el ecommerce durante 2027.",
+    "codigo": "AmoFajitex20",
+    "cta": "Un año entero para celebrar",
+    "ctaUrl": "/",
+    "cond": " (redención: 1 ene – 31 dic 2027, por confirmar)",
+    "productos": {
+      "anual": {
+        "pre": "GRAN AGUINALDO · 2027",
+        "pct": "20",
+        "txt": "En todas tus compras en fajasfajitex.com durante 2027."
+      }
+    },
+    "carrito": null
+  }
+};

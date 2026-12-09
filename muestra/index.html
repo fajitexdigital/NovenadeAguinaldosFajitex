@@ -249,6 +249,46 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes sello{0%,100%{transform:rotate(12deg) scale(1)}50%{transform:rotate(6deg) scale(1.1)}}
 @media(min-width:620px){.duo__a b,.duo__b b{font-size:76px}}
 @media (prefers-reduced-motion:reduce){.duo__b,.prods--duo .sello{animation:none}}
+/* Día 20 · regalo en cuatro cuadrantes */
+.regalo4{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;aspect-ratio:1;margin:4px 0 18px;padding:8px;border-radius:10px;
+  background:linear-gradient(90deg,transparent calc(50% - 9px),#FFF9EF calc(50% - 9px),#E9D9C4 50%,#FFF9EF calc(50% + 9px),transparent calc(50% + 9px)),
+    linear-gradient(0deg,transparent calc(50% - 9px),#FFF9EF calc(50% - 9px),#E9D9C4 50%,#FFF9EF calc(50% + 9px),transparent calc(50% + 9px)),
+    radial-gradient(circle at 30% 30%,rgba(255,255,255,.2) 2px,transparent 3px) 0 0/16px 16px,linear-gradient(160deg,#B3132A,#6E0815);
+  box-shadow:0 18px 34px -18px rgba(68,21,51,.75);transition:gap .7s var(--ease),padding .7s var(--ease)}
+.regalo4__q{position:relative;overflow:hidden;border-radius:4px;background:#F4F1EE;transition:transform .7s var(--ease)}
+.regalo4__q img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.regalo4__q small{position:absolute;left:6px;bottom:6px;padding:3px 7px;border-radius:20px;background:rgba(68,21,51,.85);color:var(--crema);font:400 8.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:.5s var(--ease) .35s}
+.regalo4__mono{position:absolute;left:50%;top:50%;z-index:4;width:40%;max-width:190px;padding:0;border:0;background:none;cursor:pointer;transform:translate(-50%,-56%);
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));animation:mono4 2.4s ease-in-out infinite;transition:opacity .5s,transform .6s var(--ease)}
+.regalo4__mono svg{display:block;width:100%;height:auto}
+@keyframes mono4{0%,100%{transform:translate(-50%,-56%) scale(1)}50%{transform:translate(-50%,-56%) scale(1.07) rotate(-3deg)}}
+.regalo4__off{position:absolute;z-index:5;top:-12px;right:-10px;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:var(--morado);color:var(--crema);
+  font:400 22px/1 var(--serif);transform:rotate(12deg);box-shadow:0 8px 16px -8px rgba(0,0,0,.6);outline:2px dashed rgba(248,241,231,.55);outline-offset:-6px}
+.regalo4.is-abierto{gap:22px;padding:4px}
+.regalo4.is-abierto .regalo4__mono{animation:none;opacity:0;transform:translate(-50%,-56%) scale(1.6) rotate(10deg);pointer-events:none}
+.regalo4.is-abierto .regalo4__q small{opacity:1;transform:none}
+.regalo4.is-abierto .regalo4__q--0{transform:translate(-4px,-4px) rotate(-1.5deg)}
+.regalo4.is-abierto .regalo4__q--1{transform:translate(4px,-4px) rotate(1.5deg)}
+.regalo4.is-abierto .regalo4__q--2{transform:translate(-4px,4px) rotate(1.5deg)}
+.regalo4.is-abierto .regalo4__q--3{transform:translate(4px,4px) rotate(-1.5deg)}
+.precios{list-style:none;margin:0 0 10px;padding:0;text-align:left;border-top:1px solid #EADFD3}
+.precios li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 2px;border-bottom:1px solid #EADFD3}
+.precios__n{font:400 15px/1.25 var(--serif);color:var(--morado)}
+.precios__n small{display:block;font:400 9.5px/1.4 var(--sans);letter-spacing:.14em;color:#8B6C76}
+.precios__v{text-align:right;font:400 12px/1.3 var(--sans)}
+.precios__v s{display:block;color:#8B6C76}
+.precios__v b{font:400 19px/1.1 var(--serif);color:var(--rojo)}
+.precios__v em{font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8B6C76;border:1px dashed #C9AE90;padding:3px 6px;border-radius:3px}
+.precios li a{grid-column:1/-1;font:400 10px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--rojo);text-decoration:none}
+.precios__tot{font:400 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--morado)}
+.precios__tot span:last-child{text-align:right}
+.precios__tot b{display:block;font:400 24px/1.1 var(--serif);letter-spacing:0;color:var(--rojo)}
+.precios__nota{margin:0 0 18px;padding:10px 14px;border-radius:6px;background:rgba(150,12,29,.06);font:italic 400 15px/1.4 var(--serif);color:var(--morado)}
+.tallas{display:flex;gap:10px;justify-content:center;margin:0 0 16px}
+.tallas label{display:flex;flex-direction:column;gap:4px;font:400 9.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--morado)}
+.tallas select{min-width:120px;padding:9px 10px;border:1px solid #C9AE90;border-radius:4px;background:#fff;font:400 14px var(--sans)}
+.tallas select.falta{border-color:var(--rojo);box-shadow:0 0 0 3px rgba(150,12,29,.15)}
+@media (prefers-reduced-motion:reduce){.regalo4__mono{animation:none}}
 /* Número y estado */
 .door__num{position:absolute;z-index:3;left:12px;top:12px;font:400 clamp(34px,9vw,54px)/1 var(--serif);color:var(--crema);text-shadow:0 2px 10px rgba(0,0,0,.4)}
 .door__estado{position:absolute;z-index:3;left:12px;bottom:10px;right:10px;display:flex;align-items:center;gap:6px;font:400 9px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--crema)}
@@ -665,10 +705,12 @@ const PRODUCTOS = {
     {nombre:'Faja Marilyn', foto:'../assets/productos/marilyn-negra.webp', sello:'<small>Paga</small>1ª', talle:'Primera faja', desc:'Pagas tu primera Marilyn.'},
     {nombre:'Faja Marilyn', foto:'../assets/productos/marilyn-color-piel.webp', sello:'<b>50%</b><small>OFF</small>', talle:'Segunda faja', desc:'Llévate la segunda con 50% OFF.'}
   ]},
-  20: {titulo:'Tu combo de cuidado integral', ver:'Ver combo', items:[
-    {nombre:'Faja posquirúrgica', foto:null, off:'−25%', talle:'Posquirúrgica', desc:'Uso posparto: por confirmar según la referencia.', pend:'Referencia y foto pendientes'},
-    {nombre:'Brasier posquirúrgico', foto:null, off:'−25%', talle:'Posquirúrgico', desc:'Uso posparto: por confirmar según la referencia.', pend:'Referencia y foto pendientes'}
-  ]},
+  20: {titulo:'Tu combo de cuidado integral', ver:'Ver', cuadrantes:true, off:.25, items:[
+    {nombre:'Faja Marilyn a la rodilla con broches', ref:'022841', precio:268900, corto:'Faja', url:'/products/faja-marilyn-a-la-rodilla-con-broches',
+     fotos:['../assets/productos/faja-022841-ambiente.webp','../assets/productos/faja-022841-frente.webp']},
+    {nombre:'Brasier de control tipo top', ref:'022140', precio:null, corto:'Brasier', url:'/products/brasier-de-control-con-broche-post-quirurgico',
+     fotos:['../assets/productos/brasier-022140-frente.webp','../assets/productos/brasier-022140-espalda.webp']}
+  ], nota:'Posquirúrgico y posparto: un combo perfecto también para las que van a ser mamás.'},
   21: {titulo:'Elige tu categoría', ver:'Ver categoría', items:[
     {nombre:'Fajas', foto:null, off:'−20%', talle:'Categoría', desc:'Todas las fajas Fajitex.', url:'/collections/ver-todas-las-fajas-fajitex', pend:'Foto oficial pendiente'},
     {nombre:'Cinturillas', foto:null, off:'−20%', talle:'Categoría', desc:'Todas las cinturillas Fajitex.', url:'/collections/ver-todas-las-cinturillas-fajitex', pend:'Foto oficial pendiente'},
@@ -690,8 +732,10 @@ const NIEVE = [
   'M0 0H200V11C192 15 186 11 177 13 168 15 163 19 155 17 148 15 147 11 140 12 134 13 135 24 129 24 123 24 125 14 116 13 104 12 99 18 88 16 79 14 74 10 64 12 56 14 57 21 51 21 45 21 47 13 38 12 26 11 20 17 11 15 6 14 3 11 0 11Z',
   'M0 0H200V10C195 14 190 11 182 13 176 15 176 23 170 23 164 23 166 14 156 13 144 12 140 17 129 16 119 15 114 10 103 12 93 14 90 19 80 17 71 15 69 11 62 12 56 13 57 25 51 25 45 25 47 15 38 14 28 13 23 18 14 16 7 14 4 10 0 10Z'];
 /* Destino de cada CTA (URL por confirmar con el equipo) + UTM */
-const CTA_URL = {"16": "/collections/ver-todas-las-shorts-fajitex", "17": "/collections/ver-todas-las-cinturillas-fajitex", "18": "/collections/body-s", "19": "/products/faja-marilyn-media-pierna", "20": "/collections/ver-todas-las-fajas-fajitex", "21": "/", "22": "/collections/ver-todas-las-shorts-fajitex", "23": "/collections/productos-luxury", "24": "/"};
-const urlUtm = (ruta, d) => `https://www.fajasfajitex.com${ruta}?utm_source=novena&utm_medium=landing&utm_campaign=novena_fajitex_2026&utm_content=dia_${String(d-15).padStart(2,'0')}`;
+const CTA_URL = {"16": "/collections/ver-todas-las-shorts-fajitex", "17": "/collections/ver-todas-las-cinturillas-fajitex", "18": "/collections/body-s", "19": "/products/faja-marilyn-media-pierna", "20": "/products/faja-marilyn-a-la-rodilla-con-broches", "21": "/", "22": "/collections/ver-todas-las-shorts-fajitex", "23": "/collections/productos-luxury", "24": "/"};
+const TIENDA = 'https://www.fajasfajitex.com';
+const UTM = d => `utm_source=novena&utm_medium=landing&utm_campaign=novena_fajitex_2026&utm_content=dia_${String(d-15).padStart(2,'0')}`;
+const urlUtm = (ruta, d) => `${TIENDA}${ruta}?${UTM(d)}`;
 const ctaUrl = d => urlUtm(CTA_URL[d], d);
 
 let fechaMuestra = '2026-12-18';
@@ -794,7 +838,7 @@ function revelar(d){
   const p = PUERTAS[d];
   const elem = d === 24 ? belenSVG(true) + `<p class="belen__cap" aria-live="polite">Toca cada figura del pesebre</p>` : `<span class="door__ph">${svgIcon(p.icon)}</span>`;
   const pr = PRODUCTOS[d];
-  const prods = !pr ? '' : pr.bodys ? bodysHTML(pr, d) : `${pr.duo ? DUO_T : `<p class="prods__t">${pr.titulo}</p>`}<div class="prods ${pr.combo ? 'prods--combo' : 'prods--3'}${pr.duo ? ' prods--duo' : ''}">${pr.items.map((r, i) => (pr.combo && i === 1 ? '<span class="combo__mas" aria-hidden="true">+</span>' : '') + (r.regalo ? tarjetaRegalo(r) : `
+  const prods = !pr ? '' : pr.bodys ? bodysHTML(pr, d) : pr.cuadrantes ? cuadrantesHTML(pr, d) : `${pr.duo ? DUO_T : `<p class="prods__t">${pr.titulo}</p>`}<div class="prods ${pr.combo ? 'prods--combo' : 'prods--3'}${pr.duo ? ' prods--duo' : ''}">${pr.items.map((r, i) => (pr.combo && i === 1 ? '<span class="combo__mas" aria-hidden="true">+</span>' : '') + (r.regalo ? tarjetaRegalo(r) : `
       <a class="prod prod--real" href="${r.url ? urlUtm(r.url, d) : ctaUrl(d)}" target="_blank" rel="noopener">
         <span class="prod__foto">${r.foto ? `<img src="${r.foto}" alt="${r.nombre}" loading="lazy">` : `<span class="prod__pend">${r.pend || 'Foto oficial pendiente'}</span>`}${r.off ? `<span class="prod__off">${r.off}</span>` : ''}${r.sello ? `<span class="sello">${r.sello}</span>` : ''}</span>
         <span class="prod__b"><span class="prod__talle">${r.talle}</span><span class="prod__n">${r.nombre}</span>
@@ -822,10 +866,50 @@ function revelar(d){
       <div class="m__sep">${d === 24 ? 'TU GRAN AGUINALDO' : 'TU AGUINALDO DE HOY'}</div>
       ${beneficio}
       <p class="m__cond">Válido solo el ${d} ${MES} de 2026 en fajasfajitex.com${d === 24 ? ' (redención: 1 ene – 31 dic 2027, por confirmar)' : ''}. Condiciones finales pendientes.</p>
-      <a class="btn btn--rojo" href="${ctaUrl(d)}" target="_blank" rel="noopener">${p.cta}</a>
+      <a class="btn btn--rojo" href="${ctaUrl(d)}" target="_blank" rel="noopener"${CARRITO[d] ? ` data-carrito="${d}"` : ''}>${p.cta}</a>
       <p class="m__manana"><small>${d === 24 ? 'GRACIAS' : 'MAÑANA'}</small>${d === 24 ? 'Gracias por vivir esta novena con nosotras.' : 'Una nueva sorpresa te espera mañana.'}</p>
     </div>`);
 }
+/* Día 20: regalo de cuatro cuadrantes (faja + brasier) con moño al centro, precios con el 25% y carrito directo */
+const COP = n => '$' + Math.round(n).toLocaleString('es-CO');
+/* Carrito directo de Shopify: /cart/<variante>:1,<variante>:1?discount=CODIGO deja el combo listo para pagar con el código aplicado.
+   Faltan los IDs de variante por talla (solo lectura del catálogo); mientras falten, el botón lleva a la ficha de la faja. */
+const CARRITO = {20: {items:[{corto:'Faja', tallas:null}, {corto:'Brasier', tallas:null}]}};
+const carritoListo = d => CARRITO[d] && CARRITO[d].items.every(i => i.tallas && Object.keys(i.tallas).length);
+function cuadrantesHTML(pr, d){
+  const [f, b] = pr.items, q = [[f.fotos[0], 'Faja'], [b.fotos[0], 'Brasier · frente'], [b.fotos[1], 'Brasier · espalda'], [f.fotos[1], 'Faja']];
+  const fila = r => `<li><span class="precios__n">${r.nombre}<small>Ref. ${r.ref}</small></span>
+      <span class="precios__v">${r.precio ? `<s>${COP(r.precio)}</s><b>${COP(r.precio * (1 - pr.off))}</b>` : '<em>Precio por confirmar</em>'}</span>
+      <a href="${urlUtm(r.url, d)}" target="_blank" rel="noopener">${pr.ver} ${r.corto.toLowerCase()} →</a></li>`;
+  const tot = pr.items.every(r => r.precio) ? pr.items.reduce((a, r) => a + r.precio, 0) : null;
+  const tallas = carritoListo(d) ? `<div class="tallas">${CARRITO[d].items.map((it, i) => `<label>${it.corto}<select data-i="${i}"><option value="">Talla</option>${Object.entries(it.tallas).map(([t, v]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`).join('')}</div>` : '';
+  return `<p class="prods__t">${pr.titulo}</p>
+    <div class="regalo4">
+      ${q.map(([src, et], i) => `<span class="regalo4__q regalo4__q--${i}"><img src="${src}" alt="${et}" loading="lazy"><small>${et}</small></span>`).join('')}
+      <button type="button" class="regalo4__mono" aria-label="Abrir tu combo">${MONO}</button>
+      <span class="regalo4__off">−25%</span>
+    </div>
+    <ul class="precios">${pr.items.map(fila).join('')}
+      ${tot ? `<li class="precios__tot"><span>Tu combo</span><span><s>${COP(tot)}</s><b>${COP(tot * (1 - pr.off))}</b></span></li>` : ''}</ul>
+    <p class="precios__nota">${pr.nota}</p>${tallas}`;
+}
+document.addEventListener('click', e => {
+  const m = e.target.closest('.regalo4__mono'); if (!m) return;
+  const box = m.parentNode; if (box.classList.contains('is-abierto')) return;
+  box.classList.add('is-abierto'); try { sonidoApertura(); } catch(_){}
+  const col = ['#960C1D','#441533','#F8F1E7','#D9B36C'];
+  for (let i = 0; i < 30; i++){ const c = document.createElement('i'); c.className = 'confeti';
+    c.style.cssText = `top:50%;--x:${(Math.random()*2-1)*160}px;--y:${-60-Math.random()*120}px;--r:${Math.random()*720-360}deg;background:${col[i%4]};animation-delay:${Math.random()*.15}s`;
+    box.appendChild(c); setTimeout(() => c.remove(), 1600); }
+});
+/* Con tallas elegidas, el botón principal arma el carrito con el código ya aplicado */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-carrito]'); if (!a) return;
+  const d = +a.dataset.carrito; if (!carritoListo(d)) return;
+  const sel = [...document.querySelectorAll('.tallas select')];
+  if (sel.some(s => !s.value)){ e.preventDefault(); sel.find(s => !s.value).focus(); sel.forEach(s => s.classList.toggle('falta', !s.value)); return; }
+  a.href = TIENDA + '/cart/' + sel.map(s => s.value + ':1').join(',') + '?discount=' + encodeURIComponent(PUERTAS[d].codigo) + '&' + UTM(d);
+});
 /* Día 19: titular grande 'Paga 1 · la 2ª al 50%' */
 const DUO_T = `<div class="duo__t" aria-label="Paga una Marilyn y llévate la segunda con 50% de descuento">
   <span class="duo__a"><small>Paga</small><b>1</b></span><span class="duo__mas" aria-hidden="true">+</span>

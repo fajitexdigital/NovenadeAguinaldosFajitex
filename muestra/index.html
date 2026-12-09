@@ -250,10 +250,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(min-width:620px){.duo__a b,.duo__b b{font-size:76px}}
 @media (prefers-reduced-motion:reduce){.duo__b,.prods--duo .sello{animation:none}}
 /* Día 20 · regalo en cuatro cuadrantes */
-.regalo4{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;aspect-ratio:1;margin:4px 0 18px;padding:8px;border-radius:10px;
-  background:linear-gradient(90deg,transparent calc(50% - 9px),#FFF9EF calc(50% - 9px),#E9D9C4 50%,#FFF9EF calc(50% + 9px),transparent calc(50% + 9px)),
-    linear-gradient(0deg,transparent calc(50% - 9px),#FFF9EF calc(50% - 9px),#E9D9C4 50%,#FFF9EF calc(50% + 9px),transparent calc(50% + 9px)),
-    radial-gradient(circle at 30% 30%,rgba(255,255,255,.2) 2px,transparent 3px) 0 0/16px 16px,linear-gradient(160deg,#B3132A,#6E0815);
+.regalo4{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;aspect-ratio:1;margin:4px 0 18px;padding:8px;border-radius:10px;
+  background:radial-gradient(circle at 30% 30%,rgba(248,241,231,.16) 1.5px,transparent 2.5px) 0 0/14px 14px,linear-gradient(160deg,#5A1D44,#441533 55%,#2A0C20);
   box-shadow:0 18px 34px -18px rgba(68,21,51,.75);transition:gap .7s var(--ease),padding .7s var(--ease)}
 .regalo4__q{position:relative;overflow:hidden;border-radius:4px;background:#F4F1EE;transition:transform .7s var(--ease)}
 .regalo4__q img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
@@ -288,6 +286,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tallas label{display:flex;flex-direction:column;gap:4px;font:400 9.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--morado)}
 .tallas select{min-width:120px;padding:9px 10px;border:1px solid #C9AE90;border-radius:4px;background:#fff;font:400 14px var(--sans)}
 .tallas select.falta{border-color:var(--rojo);box-shadow:0 0 0 3px rgba(150,12,29,.15)}
+
+.regalo4__cinta{position:absolute;z-index:3;pointer-events:none;transition:opacity .5s ease,transform .7s var(--ease);
+  box-shadow:0 0 0 1.5px rgba(248,241,231,.85),0 3px 8px rgba(42,12,32,.45)}
+.regalo4__cinta--v{top:0;bottom:0;left:50%;width:24px;margin-left:-12px;
+  background:linear-gradient(90deg,#6E0815,#960C1D 22%,#E0485C 48%,#B3132A 58%,#960C1D 78%,#6E0815)}
+.regalo4__cinta--h{left:0;right:0;top:50%;height:24px;margin-top:-12px;
+  background:linear-gradient(180deg,#6E0815,#960C1D 22%,#E0485C 48%,#B3132A 58%,#960C1D 78%,#6E0815)}
+.regalo4__cinta::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(255,255,255,.06) 6px 7px)}
+.regalo4.is-abierto .regalo4__cinta--v{opacity:0;transform:scaleY(.2)}
+.regalo4.is-abierto .regalo4__cinta--h{opacity:0;transform:scaleX(.2)}
+.regalo4__off{background:var(--rojo)!important}
 @media (prefers-reduced-motion:reduce){.regalo4__mono{animation:none}}
 /* Número y estado */
 .door__num{position:absolute;z-index:3;left:12px;top:12px;font:400 clamp(34px,9vw,54px)/1 var(--serif);color:var(--crema);text-shadow:0 2px 10px rgba(0,0,0,.4)}
@@ -708,7 +717,7 @@ const PRODUCTOS = {
   20: {titulo:'Tu combo de cuidado integral', ver:'Ver', cuadrantes:true, off:.25, items:[
     {nombre:'Faja Marilyn a la rodilla con broches', ref:'022841', precio:268900, corto:'Faja', url:'/products/faja-marilyn-a-la-rodilla-con-broches',
      fotos:['../assets/productos/faja-022841-ambiente.webp','../assets/productos/faja-022841-frente.webp']},
-    {nombre:'Brasier de control tipo top', ref:'022140', precio:null, corto:'Brasier', url:'/products/brasier-de-control-con-broche-post-quirurgico',
+    {nombre:'Brasier de control tipo top', ref:'022140', precio:100900, corto:'Brasier', url:'/products/brasier-de-control-con-broche-post-quirurgico',
      fotos:['../assets/productos/brasier-022140-frente.webp','../assets/productos/brasier-022140-espalda.webp']}
   ], nota:'Posquirúrgico y posparto: un combo perfecto también para las que van a ser mamás.'},
   21: {titulo:'Elige tu categoría', ver:'Ver categoría', items:[
@@ -886,7 +895,8 @@ function cuadrantesHTML(pr, d){
   return `<p class="prods__t">${pr.titulo}</p>
     <div class="regalo4">
       ${q.map(([src, et], i) => `<span class="regalo4__q regalo4__q--${i}"><img src="${src}" alt="${et}" loading="lazy"><small>${et}</small></span>`).join('')}
-      <button type="button" class="regalo4__mono" aria-label="Abrir tu combo">${MONO}</button>
+      <span class="regalo4__cinta regalo4__cinta--v" aria-hidden="true"></span><span class="regalo4__cinta regalo4__cinta--h" aria-hidden="true"></span>
+      <button type="button" class="regalo4__mono" aria-label="Abrir tu combo">${MONO_ROJO}</button>
       <span class="regalo4__off">−25%</span>
     </div>
     <ul class="precios">${pr.items.map(fila).join('')}
@@ -954,6 +964,9 @@ const MONO = '<svg viewBox="0 0 120 80" aria-hidden="true"><defs><linearGradient
   + '<path d="M56 44 40 76l10-4 6 8 8-34Z" fill="url(#satin)" stroke="#C9AE90" stroke-width="1"/><path d="M64 44l16 32-10-4-6 8-8-34Z" fill="url(#satin)" stroke="#C9AE90" stroke-width="1"/>'
   + '<path d="M24 22c8-6 22-2 30 12M96 22c-8-6-22-2-30 12" fill="none" stroke="#C9AE90" stroke-width=".8" opacity=".7"/>'
   + '<ellipse cx="60" cy="40" rx="9" ry="8" fill="url(#satin)" stroke="#C9AE90" stroke-width="1"/></svg>';
+/* Moño satinado en rojo Fajitex con luces crema y sombras moradas (día 20) */
+const MONO_ROJO = MONO.replace(/satin/g, 'satinR').replace('<stop offset="0" stop-color="#FFFDF8"/><stop offset=".45" stop-color="#F1E4D2"/><stop offset=".55" stop-color="#FFF9EF"/><stop offset="1" stop-color="#D9C3A9"/>',
+  '<stop offset="0" stop-color="#C21A33"/><stop offset=".42" stop-color="#960C1D"/><stop offset=".52" stop-color="#E0485C"/><stop offset=".62" stop-color="#960C1D"/><stop offset="1" stop-color="#441533"/>').replace(/#C9AE90/g, '#F8F1E7');
 function tarjetaRegalo(r){
   return `<div class="prod prod--real prod--regalo">
     <span class="prod__foto"><img src="${r.foto}" alt="" loading="lazy">${r.off ? `<span class="prod__off">${r.off}</span>` : ''}

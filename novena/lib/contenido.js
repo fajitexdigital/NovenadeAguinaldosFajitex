@@ -17,24 +17,26 @@ module.exports = {
         {
           "nombre": "Shorts levantacola descaderados",
           "foto": "/assets/productos/shorts-levantacola-descaderado.webp",
+          "off": "−25%",
           "talle": "Descaderado · Corto",
-          "desc": "Realzan los glúteos, moldean las caderas y controlan el abdomen bajo.",
-          "ideal": "Prendas de tiro bajo."
+          "desc": "Realzan glúteos y controlan el abdomen bajo.",
+          "ideal": "Tiro bajo."
         },
         {
           "nombre": "Shorts Push Up talle medio",
           "foto": "/assets/productos/shorts-push-up-talle-medio.webp",
           "off": "−25%",
           "talle": "Talle medio · Media pierna",
-          "desc": "Realzan los glúteos, moldean las caderas, controlan el abdomen y los flancos, y definen la cintura.",
-          "ideal": "Prendas de tiro medio y alto."
+          "desc": "Realzan glúteos y definen la cintura.",
+          "ideal": "Tiro medio y alto."
         },
         {
           "nombre": "Shorts levanta glúteos talle alto",
           "foto": "/assets/productos/shorts-levanta-gluteos-talle-alto.webp",
+          "off": "−25%",
           "talle": "Talle alto · Corto",
-          "desc": "Realzan los glúteos, moldean las caderas, definen la cintura y controlan el abdomen completo hasta debajo del busto.",
-          "ideal": "Vestidos, enterizos y prendas de tiro alto."
+          "desc": "Realzan glúteos y controlan el abdomen completo.",
+          "ideal": "Vestidos y tiro alto."
         }
       ]
     },
@@ -216,57 +218,57 @@ module.exports = {
     "reflexion": "El camino de María y José hacia Belén nos recuerda que detrás de las grandes alegrías también existen historias de esfuerzo, perseverancia y fortaleza.\n\nHoy queremos celebrar cada paso que has dado, cada reto que has superado y cada decisión que has tomado por ti.\n\nCada mujer tiene diferentes maneras de vestir, diferentes necesidades y una forma única de disfrutar sus curvas.\n\nPor eso creamos diferentes soluciones para acompañarte.",
     "deseo": "Que nunca te falten razones para celebrar a la mujer que eres.",
     "titular": "Celebra a la mujer en la que te has convertido.",
-    "beneficio": "Lleva dos prendas de la misma categoría y recibe 20% OFF en fajas, cinturillas, shorts o brasieres.",
+    "beneficio": "Lleva 2 prendas Fajitex y ahorra 20%.",
     "codigo": "FORTALEZA",
-    "cta": "Mis prendas favoritas con 20% OFF",
-    "ctaUrl": null,
+    "cta": "Quiero mis 2 prendas con 20% OFF",
+    "ctaUrl": "/collections/all",
     "productos": {
-      "titulo": "Mis prendas favoritas con 20% OFF",
+      "titulo": "Elige tus 2 favoritas",
       "ver": "Ver",
       "duo": true,
       "duoT": [
         "Lleva",
         "2",
-        "de la misma categoría",
+        "prendas y ahorra",
         "20",
         "OFF",
-        "Lleva dos prendas de la misma categoría y recibe 20% de descuento"
+        "Lleva 2 prendas Fajitex y ahorra 20%"
       ],
       "items": [
         {
           "nombre": "Fajas",
           "ver": "Ver fajas",
           "foto": "/assets/productos/faja-022841-ambiente.webp",
-          "off": "×2 · −20%",
-          "talle": "Categoría",
-          "desc": "Moldean y estilizan tu figura.",
+          "off": "2 × −20%",
+          "talle": "Moldea",
+          "desc": "Tu figura, estilizada.",
           "url": "/collections/ver-todas-las-fajas-fajitex"
         },
         {
           "nombre": "Cinturillas",
           "ver": "Ver cinturillas",
           "foto": "/assets/productos/cinturilla-negra.webp",
-          "off": "×2 · −20%",
-          "talle": "Categoría",
-          "desc": "Definen tu cintura.",
+          "off": "2 × −20%",
+          "talle": "Define",
+          "desc": "Tu cintura, marcada.",
           "url": "/collections/ver-todas-las-cinturillas-fajitex"
         },
         {
           "nombre": "Shorts",
           "ver": "Ver shorts",
           "foto": "/assets/productos/shorts-push-up-talle-medio.webp",
-          "off": "×2 · −20%",
-          "talle": "Categoría",
-          "desc": "Realzan y moldean.",
+          "off": "2 × −20%",
+          "talle": "Realza",
+          "desc": "Tus glúteos, levantados.",
           "url": "/collections/ver-todas-las-shorts-fajitex"
         },
         {
           "nombre": "Brasieres",
           "ver": "Ver brasieres",
           "foto": "/assets/productos/brasier-022140-frente.webp",
-          "off": "×2 · −20%",
-          "talle": "Categoría",
-          "desc": "Soporte y comodidad.",
+          "off": "2 × −20%",
+          "talle": "Sostiene",
+          "desc": "Tu busto, cómodo.",
           "url": "/collections/todos-los-brasiers"
         }
       ]

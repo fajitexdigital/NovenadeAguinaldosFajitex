@@ -224,7 +224,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes asoma{0%,70%,100%{transform:rotateY(0)}80%,90%{transform:rotateY(-24deg)}}
 .giro .prod__off{z-index:2}
 .giro__tip{position:absolute;right:8px;bottom:8px;z-index:2;padding:4px 9px;border-radius:var(--r-pill);background:rgba(68,21,51,.85);color:var(--crema);font:400 var(--fs-etiqueta)/1 var(--sans);letter-spacing:var(--tr-etiqueta);text-transform:uppercase}
-@media (prefers-reduced-motion:reduce){.giro__cara{transition:none}.giro:not(.is-tocado) .giro__cara--frente,.trio__slot--gratis{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.giro__cara{transition:none}.giro:not(.is-tocado) .giro__cara--frente,.trio__slot--gratis{animation:none}}
 /* Día 19 · Marilyn: dúo con titular grande y sellos */
 .duo__t{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 16px;color:var(--morado)}
 .duo__t small{display:block;font:400 var(--fs-etiqueta)/1.2 var(--sans);letter-spacing:var(--tr-etiqueta);text-transform:uppercase}
@@ -248,7 +248,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   outline:2px dashed rgba(248,241,231,.6);outline-offset:-6px;animation:sello 2.2s ease-in-out infinite}
 @keyframes sello{0%,100%{transform:rotate(12deg) scale(1)}50%{transform:rotate(6deg) scale(1.1)}}
 @media(min-width:620px){.duo__a b,.duo__b b{font-size:76px}}
-@media (prefers-reduced-motion:reduce){.duo__b,.prods--duo .sello{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.duo__b,.prods--duo .sello{animation:none}}
 /* Día 20 · regalo en cuatro cuadrantes */
 .regalo4{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;aspect-ratio:1;margin:4px 0 18px;padding:8px;border-radius:var(--r-card);
   background:radial-gradient(circle at 30% 30%,rgba(248,241,231,.16) 1.5px,transparent 2.5px) 0 0/14px 14px,linear-gradient(160deg,#5A1D44,#441533 55%,#2A0C20);
@@ -302,7 +302,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .regalo4.is-abierto .regalo4__cinta--v{opacity:0;transform:scaleY(.2)}
 .regalo4.is-abierto .regalo4__cinta--h{opacity:0;transform:scaleX(.2)}
 .regalo4__off{background:var(--rojo)!important}
-@media (prefers-reduced-motion:reduce){.regalo4__mono{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.regalo4__mono{animation:none}}
 /* Día 21 · cuatro categorías */
 .prods.prods--3:has(> :nth-child(4)){display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px;padding:0;overflow:visible}
 .prods--3:has(> :nth-child(4)) .prod{flex:none}
@@ -372,7 +372,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   cursor:pointer;opacity:0;transform:scale(.4);transition:.3s var(--ease);pointer-events:none}
 .colgado-wrap.is-sumado .colgado__menos{opacity:1;transform:none;pointer-events:auto}
 .colgado__nom{margin-top:16px;font:400 12.5px/1.2 var(--serif);color:var(--morado);text-align:center}
-@media (prefers-reduced-motion:reduce){.colgado,.colgados__luces ellipse,.arma.is-listo .colgado__pinza{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.colgado,.colgados__luces ellipse,.arma.is-listo .colgado__pinza{animation:none}}
 /* Día 23 · vitrina Luxury */
 .lux{position:relative;display:block;margin:0 0 18px;padding:22px 16px 20px;border-radius:var(--r-card);overflow:hidden;text-decoration:none;text-align:center;color:var(--crema);
   background:radial-gradient(90% 70% at 50% 0%,#5A1D44,#2A0C20 70%,#1A0613);box-shadow:inset 0 0 0 1px rgba(217,179,108,.55),inset 0 0 0 6px #2A0C20,inset 0 0 0 7px rgba(217,179,108,.35),0 18px 34px -18px rgba(42,12,32,.9)}
@@ -397,7 +397,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes selloLux{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(4deg) scale(1.06)}}
 .lux__txt{display:block;margin:16px 0 6px;font:italic 400 18px/1.3 var(--serif);color:var(--crema)}
 .lux__ver{display:block;font:400 var(--fs-etiqueta)/1.4 var(--sans);letter-spacing:var(--tr-etiqueta);text-transform:uppercase;color:#D9B36C}
-@media (prefers-reduced-motion:reduce){.lux__marca,.lux__sello,.lux__brillos i{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.lux__marca,.lux__sello,.lux__brillos i{animation:none}}
 /* Número y estado */
 .door__num{position:absolute;z-index:3;left:12px;top:12px;font:400 clamp(34px,9vw,54px)/1 var(--serif);color:var(--crema);text-shadow:0 2px 10px rgba(0,0,0,.4)}
 .door__estado{position:absolute;z-index:3;left:12px;bottom:10px;right:10px;display:flex;align-items:center;gap:6px;font:400 var(--fs-etiqueta)/1.2 var(--sans);letter-spacing:var(--tr-etiqueta);text-transform:uppercase;color:var(--crema)}
@@ -508,7 +508,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ---------- Modal ---------- */
 dialog{border:0;padding:0;background:transparent;color:inherit;max-width:100%;max-height:100%}
-dialog::backdrop{background:rgba(12,2,8,.78);backdrop-filter:blur(4px)}
+dialog::backdrop{background:rgba(12,2,8,.86)}
 .m{width:min(560px,100vw);max-height:100dvh;overflow-y:auto;background:var(--crema);color:#2A1220;position:relative;
   box-shadow:0 40px 80px -20px rgba(0,0,0,.8)}
 @media(min-width:620px){.m{max-height:92dvh;border-radius:var(--r-card);margin:4dvh auto}}
@@ -653,7 +653,7 @@ dialog[open] .m{animation:entra .5s var(--ease)}
 .nevada path{fill:#F8F1E7}
 .nevada path+path{fill:#EFE5D8}
 
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (max-width:0px){
   .door[data-estado="disponible"] .door__front{transform:rotateY(-16deg)}
   *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:150ms!important;transition-property:opacity!important;transition-delay:0s!important}
   .confeti{display:none}
@@ -980,11 +980,37 @@ dialog[open] ~ .wa{display:none}
 .anual__foto{margin:0 0 14px;border-radius:var(--r-card);overflow:hidden;aspect-ratio:3/2;background:#e9e4e6}
 .anual__foto img{display:block;width:100%;height:100%;object-fit:cover;animation:anualFoto 1.2s ease both}
 @keyframes anualFoto{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.anual__foto img{animation:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.anual__foto img{animation:none}}
+/* Con una ficha abierta, lo de atrás se queda quieto (ahorra batería y hace fluida la ficha) */
+html.con-ficha body > :not(dialog) *,html.con-ficha body > :not(dialog) *::before,html.con-ficha body > :not(dialog) *::after{animation-play-state:paused!important}
+/* Pesebre liviano: ventanas, chispas, halo y rayos quietos (cada animación redibuja todo el SVG) */
+.belen .ventana{animation:none;opacity:.85}.belen .a-chispa,.belen .a-rayos,.belen .a-halo{animation:none}
+/* Portada de entrada: el toque en «Entrar» enciende la música (los navegadores exigen un toque para sonar) */
+.entrada{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;text-align:center;color:var(--crema);
+  background:radial-gradient(120% 80% at 50% 20%,#7A1230 0%,#441533 55%,#24091B 100%);transition:opacity .6s ease,visibility .6s}
+.entrada.is-fuera{opacity:0;visibility:hidden}
+.entrada__c{display:grid;justify-items:center;gap:14px;max-width:360px;animation:entradaSube .9s ease both}
+.entrada__eti{margin:6px 0 0;font:400 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.entrada__t{margin:0;font:400 40px/1.05 var(--serif)}
+.entrada__btn{display:inline-flex;align-items:center;gap:10px;margin-top:10px;padding:16px 28px;border:0;border-radius:999px;cursor:pointer;
+  background:var(--crema);color:var(--morado);font:600 15px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:entradaLate 2.2s ease-in-out infinite}
+.entrada__btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.entrada__nota{margin:0;font:300 13px/1.4 var(--sans);opacity:.8}
+@keyframes entradaSube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes entradaLate{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 </style>
 </head>
 <!-- 🎨 APROBACIÓN DE ARTE: «color-por-estado» colorea las puertas por estado. Para volver al color por día, quita la clase. -->
 <body class="color-por-estado">
+<div class="entrada" id="entrada" role="dialog" aria-modal="true" aria-labelledby="entrada-t">
+  <div class="entrada__c">
+    <img src="../assets/marca/logo-fajitex-crema.webp" alt="Fajitex" width="140" height="51">
+    <p class="entrada__eti">9 días · 9 intenciones · 9 aguinaldos</p>
+    <h2 id="entrada-t" class="entrada__t">La Novena de Aguinaldos</h2>
+    <button type="button" class="entrada__btn" id="entrada-btn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a5 5 0 0 0-5 5v4.5L5 16h14l-2-3.5V8a5 5 0 0 0-5-5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg> Entrar a la novena</button>
+    <p class="entrada__nota">Con música y sonido navideño</p>
+  </div>
+</div>
 <canvas id="fuegos" aria-hidden="true"></canvas>
 <canvas id="nieve" aria-hidden="true"></canvas>
 
@@ -1274,8 +1300,8 @@ const modal = document.getElementById('modal'), mc = document.getElementById('mo
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Animaciones ON/OFF (WCAG 2.2.2): se guarda en el navegador */
 let sinMov = false;
-try { sinMov = localStorage.getItem('novena-animaciones') === 'off'; } catch(_){}
-const quieto = () => reduce || sinMov;
+/* Cada visita empieza con las animaciones encendidas (la clienta puede apagarlas con el botón) */
+const quieto = () => sinMov;
 function abrirModal(html, simple){
   mc.className = 'm' + (simple ? ' m--simple' : '');
   mc.innerHTML = '<button type="button" class="m__cerrar" aria-label="Cerrar">×</button>' + html;
@@ -1825,7 +1851,6 @@ let sonido = false, ac = null;
 /* Sonido activado por defecto. El navegador solo deja sonar después del primer toque en la página:
    ahí arranca la música y desde entonces suena cada puerta. Si la clienta lo apaga, se recuerda. */
 sonido = true;
-try { sonido = localStorage.getItem('novena-sonido') !== 'off'; } catch(e){}
 const bSon = document.getElementById('sonido');
 function pintaSon(){ bSon.textContent = 'Sonido: ' + (sonido ? 'ON' : 'OFF'); bSon.setAttribute('aria-pressed', sonido); }
 /* Desbloqueo de audio en celulares:
@@ -1858,8 +1883,12 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden){ ac.suspend && ac.suspend(); audioSilencio && audioSilencio.pause(); }
   else if (sonido){ ac.resume(); audioSilencio && audioSilencio.play().catch(() => {}); }
 });
-bSon.onclick = () => { sonido = !sonido; try{localStorage.setItem('novena-sonido', sonido?'on':'off')}catch(e){} pintaSon();
+bSon.onclick = () => { sonido = !sonido; pintaSon();
   if (sonido){ desbloquearAudio(); Musica.play(); } else { Musica.stop(); audioSilencio && audioSilencio.pause(); audioSilencio = null; } };
+/* Portada de entrada */
+(() => { const e = document.getElementById('entrada'), b = document.getElementById('entrada-btn');
+  b.addEventListener('click', () => { sonido = true; pintaSon(); desbloquearAudio(); if (!Musica.sonando) Musica.play();
+    e.classList.add('is-fuera'); setTimeout(() => e.remove(), 700); }); })();
 pintaSon();
 
 /* "Noche de luces": melodía navideña original con toques de música electrónica.
@@ -2025,46 +2054,52 @@ function sonidoApertura(){
    Caen en loop infinito, también con el modal abierto.
    Solo se detienen con «Animaciones: OFF» (o con «reducir movimiento» del sistema). */
 const Nieve = (function(){
-  if (reduce) return {pausar(){}, reanudar(){}};
+  /* Nieve liviana: copos pre-dibujados, sin save/restore por copo, resolución moderada,
+     30 cuadros por segundo y menos copos si el teléfono va lento. */
   const c = document.getElementById('nieve'), x = c.getContext('2d');
-  const dpr = Math.min(2, devicePixelRatio || 1);
-  // Copo de seis brazos pre-dibujado
-  const spr = document.createElement('canvas'), S = 64; spr.width = spr.height = S; const sx = spr.getContext('2d');
-  sx.translate(S/2, S/2); sx.strokeStyle = '#FFFFFF'; sx.lineCap = 'round'; sx.lineWidth = 3.2;
-  sx.shadowColor = 'rgba(255,255,255,.9)'; sx.shadowBlur = 6;
-  for (let i = 0; i < 6; i++){ sx.rotate(Math.PI/3); sx.beginPath();
-    sx.moveTo(0,0); sx.lineTo(0,-26);
-    sx.moveTo(0,-10); sx.lineTo(-7,-17); sx.moveTo(0,-10); sx.lineTo(7,-17);
-    sx.moveTo(0,-18); sx.lineTo(-5,-23); sx.moveTo(0,-18); sx.lineTo(5,-23); sx.stroke(); }
-  sx.beginPath(); sx.arc(0,0,3.5,0,7); sx.fillStyle = '#fff'; sx.fill();
-  let W, H, P = [], raf = 0;
+  const dpr = Math.min(1.5, devicePixelRatio || 1);
+  const sprite = (dibuja) => { const k = document.createElement('canvas'), S = 64; k.width = k.height = S; const g = k.getContext('2d'); g.translate(S/2, S/2); dibuja(g); return k; };
+  const copo = sprite(g => { g.strokeStyle = '#FFFFFF'; g.lineCap = 'round'; g.lineWidth = 3.2; g.shadowColor = 'rgba(255,255,255,.9)'; g.shadowBlur = 6;
+    for (let i = 0; i < 6; i++){ g.rotate(Math.PI/3); g.beginPath(); g.moveTo(0,0); g.lineTo(0,-26);
+      g.moveTo(0,-10); g.lineTo(-7,-17); g.moveTo(0,-10); g.lineTo(7,-17); g.moveTo(0,-18); g.lineTo(-5,-23); g.moveTo(0,-18); g.lineTo(5,-23); g.stroke(); }
+    g.beginPath(); g.arc(0,0,3.5,0,7); g.fillStyle = '#fff'; g.fill(); });
+  const punto = sprite(g => { const r = g.createRadialGradient(0,0,0,0,0,30); r.addColorStop(0,'#fff'); r.addColorStop(.55,'rgba(255,255,255,.9)'); r.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle = r; g.beginPath(); g.arc(0,0,30,0,7); g.fill(); });
+  let W, H, P = [], raf = 0, ult = 0, lentos = 0, max = 0;
   const nuevo = (arriba) => { const z = Math.random();
     return { x: Math.random()*W, y: arriba ? -30 : Math.random()*H, s: z < .55 ? 7+z*12 : 14+z*20,
-      v: .35 + z*1.1, a: Math.random()*6.28, va: (Math.random()-.5)*.02, f: Math.random()*6.28, amp: .4+z*1.2,
+      v: .7 + z*2.2, a: Math.random()*6.28, va: (Math.random()-.5)*.04, f: Math.random()*6.28, amp: .8+z*2.4,
       o: z < .55 ? .45 : .8, punto: z < .35 }; };
-  const size = () => { W = innerWidth; H = innerHeight; c.width = W*dpr; c.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0);
-    P = Array.from({length: Math.round(Math.min(110, W/9))}, () => nuevo(false)); };
+  const size = () => { W = innerWidth; H = innerHeight; c.width = Math.round(W*dpr); c.height = Math.round(H*dpr);
+    max = Math.round(Math.min(90, W/10)); P = Array.from({length: max}, () => nuevo(false)); };
   size(); addEventListener('resize', size);
   function loop(t){
-    x.clearRect(0,0,W,H);
+    raf = requestAnimationFrame(loop);
+    const dt = t - ult; if (dt < 30) return;          // ~30 cuadros por segundo
+    ult = t;
+    if (dt > 55 && ++lentos > 20 && P.length > 24){ P.length = Math.round(P.length * .75); lentos = 0; }   // teléfono lento: menos copos
+    x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,c.width,c.height);
     for (const p of P){
       p.y += p.v; p.x += Math.sin(t/1400 + p.f)*p.amp; p.a += p.va;
-      if (p.y > H+30){ Object.assign(p, nuevo(true)); }
+      if (p.y > H+30) Object.assign(p, nuevo(true));
       x.globalAlpha = p.o;
-      if (p.punto){ x.fillStyle = '#fff'; x.beginPath(); x.arc(p.x, p.y, p.s/6, 0, 7); x.fill(); }
-      else { x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.drawImage(spr, -p.s/2, -p.s/2, p.s, p.s); x.restore(); }
+      if (p.punto){ const r = p.s/3; x.setTransform(dpr,0,0,dpr,0,0); x.drawImage(punto, p.x - r/2, p.y - r/2, r, r); }
+      else { const co = Math.cos(p.a)*dpr, si = Math.sin(p.a)*dpr; x.setTransform(co, si, -si, co, p.x*dpr, p.y*dpr); x.drawImage(copo, -p.s/2, -p.s/2, p.s, p.s); }
     }
     x.globalAlpha = 1;
-    raf = requestAnimationFrame(loop);
   }
   return {
-    pausar(){ if (raf){ cancelAnimationFrame(raf); raf = 0; } },
+    pausar(){ if (raf){ cancelAnimationFrame(raf); raf = 0; } x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,c.width,c.height); },
     reanudar(){ if (!raf) raf = requestAnimationFrame(loop); }
   };
 })();
 /* La nieve solo se detiene con las animaciones apagadas */
 function ambiente(){ sinMov ? Nieve.pausar() : Nieve.reanudar(); }
 document.addEventListener('ambiente', ambiente);
+/* Ficha abierta: se pausa la nieve y las animaciones de atrás; al cerrar, vuelven */
+(() => { const fichas = [...document.querySelectorAll('dialog')];
+  const revisa = () => { const abierta = fichas.some(f => f.open); document.documentElement.classList.toggle('con-ficha', abierta);
+    abierta ? Nieve.pausar() : ambiente(); };
+  new MutationObserver(revisa).observe(document.body, {subtree: true, attributes: true, attributeFilter: ['open']}); })();
 
 /* ---------------- Fuegos artificiales (detrás del modal, sin parpadeo ni destello) ---------------- */
 let rafFuegos = 0;
@@ -2121,7 +2156,7 @@ function pintaAni(){
   document.querySelectorAll('video').forEach(v => sinMov ? v.pause() : v.play().catch(() => {}));
   ambiente();
 }
-bAni.onclick = () => { sinMov = !sinMov; try { localStorage.setItem('novena-animaciones', sinMov ? 'off' : 'on'); } catch(_){} pintaAni(); };
+bAni.onclick = () => { sinMov = !sinMov; pintaAni(); };
 pintaAni();
 const bLeer = document.querySelector('.head__toggle');
 bLeer.onclick = () => { const abierto = document.getElementById('head').classList.toggle('is-open');

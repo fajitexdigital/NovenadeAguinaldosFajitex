@@ -154,6 +154,11 @@ render();
   } catch(_){ fechaMuestra = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10); }
   actualizarEstados(false); pintaWa();
   desbloqueoDelDia();
+  /* Precarga en segundo plano el aguinaldo de hoy y sus fotos, para que la ficha abra al instante */
+  const hoyD = diaDeHoy();
+  if (hoyD) setTimeout(() => pedirAguinaldo(hoyD).then(c => {
+    (JSON.stringify(c).match(/\/assets\/[^"]+?\.webp/g) || []).forEach(u => { const i = new Image(); i.decoding = 'async'; i.src = u; });
+  }).catch(() => {}), 1200);
   setInterval(async () => { try { const j = await (await fetch(API, {cache: 'no-store'})).json();
     if (j.hoy !== fechaMuestra){ fechaMuestra = j.hoy; ponerIntenciones(j.intenciones); actualizarEstados(true); } } catch(_){} }, 5 * 60e3);
 })();
@@ -173,8 +178,23 @@ for c in ['Paga 2', 'paga 2', '50% OFF', '30% OFF', '25% OFF', '20% OFF', 'Cubre
     if c in s:
         raise SystemExit(f'Fuga en el HTML público: {c}')
 
+# Precarga de lo que se ve primero (fuentes y logo) para pintar antes
+pre = ''.join(f'<link rel="preload" href="{h}" as="{t}"{x}>' for h, t, x in [
+    ('/assets/marca/logo-fajitex-crema.webp', 'image', ' fetchpriority="high"')])
+s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + pre, 1) if '<meta charset="utf-8">' in s else s.replace('<head>', '<head>' + pre, 1)
+assert 'rel="preload"' in s
+s = s.replace('loading="lazy">', 'loading="lazy" decoding="async">')
+
 out = RAIZ / 'novena/public/index.html'
 out.write_text(s)
+import subprocess
+if (RAIZ / 'herramientas/node_modules/html-minifier-terser').exists():
+    subprocess.run(['node', str(RAIZ / 'herramientas/minificar.cjs')], check=True)
+    s = out.read_text()
+    for c in codigos:
+        if re.search(r'(?<![A-Za-z0-9+/])' + re.escape(c) + r'(?![A-Za-z0-9+/=])', s): raise SystemExit(f'Fuga tras minificar: {c}')
+else:
+    print('Aviso: sin minificar (ejecuta npm i en herramientas/)')
 dst = RAIZ / 'novena/public/assets'
 shutil.rmtree(dst, ignore_errors=True); shutil.copytree(RAIZ / 'assets', dst)
 print(f'{out.relative_to(RAIZ)}: {len(s.encode()) // 1024} KB, sin códigos ni promociones · contenido.js: {len(contenido)} días')

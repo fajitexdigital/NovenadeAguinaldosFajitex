@@ -93,7 +93,8 @@ module.exports = {
       "eti": "Nuevos Bodys Control",
       "lleva": "3",
       "paga": "2",
-      "trioTxt": "Elige 3 bodys y paga solo 2.",
+      "trioTxt": "Elige 3 bodys y paga solo los 2 de mayor valor: el de menor valor es gratis.",
+      "cond": "Aplica en todos los bodys de la colección, en cualquier talla y color. El descuento se activa en el checkout al tener 3 bodys en tu carrito.",
       "trioAria": "Lleva 3 bodys y paga 2",
       "items": [
         {
@@ -239,7 +240,6 @@ module.exports = {
           "nombre": "Fajas",
           "ver": "Ver fajas",
           "foto": "/assets/productos/faja-022841-ambiente.webp",
-          "off": "2 × −20%",
           "talle": "Moldea",
           "desc": "Tu figura, estilizada.",
           "url": "/collections/ver-todas-las-fajas-fajitex"
@@ -248,7 +248,6 @@ module.exports = {
           "nombre": "Cinturillas",
           "ver": "Ver cinturillas",
           "foto": "/assets/productos/cinturilla-negra.webp",
-          "off": "2 × −20%",
           "talle": "Define",
           "desc": "Tu cintura, marcada.",
           "url": "/collections/ver-todas-las-cinturillas-fajitex"
@@ -257,7 +256,6 @@ module.exports = {
           "nombre": "Shorts",
           "ver": "Ver shorts",
           "foto": "/assets/productos/shorts-push-up-talle-medio.webp",
-          "off": "2 × −20%",
           "talle": "Realza",
           "desc": "Tus glúteos, levantados.",
           "url": "/collections/ver-todas-las-shorts-fajitex"
@@ -266,12 +264,12 @@ module.exports = {
           "nombre": "Brasieres",
           "ver": "Ver brasieres",
           "foto": "/assets/productos/brasier-022140-frente.webp",
-          "off": "2 × −20%",
           "talle": "Sostiene",
           "desc": "Tu busto, cómodo.",
           "url": "/collections/todos-los-brasiers"
         }
-      ]
+      ],
+      "cond": "Combina 2 prendas principales: fajas, cinturillas, shorts o brasieres. El descuento se activa en el checkout al tener las 2 en tu carrito. No aplica para accesorios."
     },
     "carrito": null
   },
@@ -356,6 +354,8 @@ module.exports = {
     "ctaUrl": "/collections/all",
     "productos": {
       "anual": {
+        "foto": "/assets/campana/navidad-24-x.webp",
+        "fotoAlt": "Cuatro modelos con prendas Fajitex frente a la X de la marca",
         "pre": "GRAN AGUINALDO DE NAVIDAD",
         "pct": "30",
         "txt": "En todos los productos de la tienda: en fajasfajitex.com y en nuestras tiendas físicas.",

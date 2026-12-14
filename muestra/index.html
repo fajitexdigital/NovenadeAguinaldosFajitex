@@ -976,6 +976,11 @@ dialog[open] ~ .wa{display:none}
 .paso__x{display:block;font-size:15px;line-height:1.5;text-align:justify;text-align-last:center}
 .paso__x b{font-weight:600}
 @media(min-width:720px){.paso__t{font-size:19px}.paso__x{font-size:17px}.paso__img svg{max-height:220px}}
+.prods__cond{margin:-6px 0 18px;font:400 13px/1.5 var(--sans);color:var(--morado);opacity:.85;text-align:center}
+.anual__foto{margin:0 0 14px;border-radius:var(--r-card);overflow:hidden;aspect-ratio:3/2;background:#e9e4e6}
+.anual__foto img{display:block;width:100%;height:100%;object-fit:cover;animation:anualFoto 1.2s ease both}
+@keyframes anualFoto{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.anual__foto img{animation:none}}
 </style>
 </head>
 <!-- 🎨 APROBACIÓN DE ARTE: «color-por-estado» colorea las puertas por estado. Para volver al color por día, quita la clase. -->
@@ -990,7 +995,7 @@ dialog[open] ~ .wa{display:none}
   <div class="guirnalda" id="guirnalda" aria-hidden="true"></div>
   <header class="head" id="head">
     <div class="head__brand">
-      <img class="head__logo" src="../assets/marca/logo-fajitex-crema.png" alt="Fajitex" width="118" height="44">
+      <img class="head__logo" src="../assets/marca/logo-fajitex-crema.webp" alt="Fajitex" width="118" height="44">
     </div>
     <p class="head__pre">9 DÍAS, 9 INTENCIONES, 9 AGUINALDOS</p>
     <h1 class="head__title">LA NOVENA DE AGUINALDOS</h1>
@@ -1043,7 +1048,7 @@ dialog[open] ~ .wa{display:none}
   <footer class="foot">
     <p class="foot__a">Hecho con amor, para celebrar contigo.</p>
     <p class="foot__b">Navidad, qué bien te queda celebrar.</p>
-    <img src="../assets/marca/logo-fajitex-crema.png" alt="Fajitex" width="96" height="36">
+    <img src="../assets/marca/logo-fajitex-crema.webp" alt="Fajitex" width="96" height="36">
     <nav aria-label="Enlaces">
       <a href="https://www.fajasfajitex.com/">Ir a Fajitex</a><!-- TODO URL: Términos, Privacidad y Contacto son obligatorios antes de publicar -->
       <a href="https://www.fajasfajitex.com/policies/terms-of-service" target="_blank" rel="noopener">Términos y condiciones</a><a href="https://www.fajasfajitex.com/policies/privacy-policy" target="_blank" rel="noopener">Política de privacidad</a><a href="https://wa.me/573125612485?text=%C2%A1Hola%20Fajitex!%20Vengo%20de%20la%20Novena%20de%20Aguinaldos." target="_blank" rel="noopener">Contacto</a>
@@ -1140,7 +1145,7 @@ const PRODUCTOS = {
     {nombre:'Cubrepezones UVA', foto:'../assets/productos/cubrepezones.webp', regalo:true, off:'Regalo', talle:'Tu obsequio', desc:'Tuyos por la compra de tu cinturilla.'}
   ]},
   18: {titulo:'Elige tus 3 bodys', ver:'Ver bodys', bodys:true, eti:'Nuevos Bodys Control', lleva:'3', paga:'2',
-    trioTxt:'Elige 3 bodys y paga solo 2.', trioAria:'Lleva 3 bodys y paga 2', items:[
+    trioTxt:'Elige 3 bodys y paga solo los 2 de mayor valor: el de menor valor es gratis.', cond:'Aplica en todos los bodys de la colección, en cualquier talla y color. El descuento se activa en el checkout al tener 3 bodys en tu carrito.', trioAria:'Lleva 3 bodys y paga 2', items:[
     {nombre:'Body cuello alto', color:'Negro', foto:'../assets/productos/body-negro-cuello-alto.webp'},
     {nombre:'Body escote cuadrado', color:'Verde oliva', foto:'../assets/productos/body-verde-escote-cuadrado.webp'},
     {nombre:'Body cuello redondo', color:'Turquesa', foto:'../assets/productos/body-turquesa-cuello-redondo.webp'}],
@@ -1156,11 +1161,11 @@ const PRODUCTOS = {
      fotos:['../assets/productos/brasier-022140-frente.webp','../assets/productos/brasier-022140-espalda.webp']}
   ], nota:'Posquirúrgico y posparto: un combo perfecto también para las que van a ser mamás.', aplica:'Aplica para todas las tallas y colores.'},
   21: {titulo:'Elige tus 2 favoritas', ver:'Ver', duo:true, duoT:['Lleva', '2', 'prendas y ahorra', '20', 'OFF', 'Lleva 2 prendas Fajitex y ahorra 20%'], items:[
-    {nombre:'Fajas', ver:'Ver fajas', foto:'../assets/productos/faja-022841-ambiente.webp', off:'2 × −20%', talle:'Moldea', desc:'Tu figura, estilizada.', url:'/collections/ver-todas-las-fajas-fajitex'},
-    {nombre:'Cinturillas', ver:'Ver cinturillas', foto:'../assets/productos/cinturilla-negra.webp', off:'2 × −20%', talle:'Define', desc:'Tu cintura, marcada.', url:'/collections/ver-todas-las-cinturillas-fajitex'},
-    {nombre:'Shorts', ver:'Ver shorts', foto:'../assets/productos/shorts-push-up-talle-medio.webp', off:'2 × −20%', talle:'Realza', desc:'Tus glúteos, levantados.', url:'/collections/ver-todas-las-shorts-fajitex'},
-    {nombre:'Brasieres', ver:'Ver brasieres', foto:'../assets/productos/brasier-022140-frente.webp', off:'2 × −20%', talle:'Sostiene', desc:'Tu busto, cómodo.', url:'/collections/todos-los-brasiers'}
-  ]},
+    {nombre:'Fajas', ver:'Ver fajas', foto:'../assets/productos/faja-022841-ambiente.webp', talle:'Moldea', desc:'Tu figura, estilizada.', url:'/collections/ver-todas-las-fajas-fajitex'},
+    {nombre:'Cinturillas', ver:'Ver cinturillas', foto:'../assets/productos/cinturilla-negra.webp', talle:'Define', desc:'Tu cintura, marcada.', url:'/collections/ver-todas-las-cinturillas-fajitex'},
+    {nombre:'Shorts', ver:'Ver shorts', foto:'../assets/productos/shorts-push-up-talle-medio.webp', talle:'Realza', desc:'Tus glúteos, levantados.', url:'/collections/ver-todas-las-shorts-fajitex'},
+    {nombre:'Brasieres', ver:'Ver brasieres', foto:'../assets/productos/brasier-022140-frente.webp', talle:'Sostiene', desc:'Tu busto, cómodo.', url:'/collections/todos-los-brasiers'}
+  ], cond:'Combina 2 prendas principales: fajas, cinturillas, shorts o brasieres. El descuento se activa en el checkout al tener las 2 en tu carrito. No aplica para accesorios.'},
   22: {titulo:'Arma tu trío', ver:'Ver shorts', arma:3, duoT:['Lleva', '3', 'o más y recibe', '30', 'OFF', 'Lleva tres o más Shorts Push Up y recibe 30% de descuento'], items:[
     {nombre:'Descaderado · corto', foto:'../assets/productos/short-pushup-descaderado-corto.webp'},
     {nombre:'Talle medio · media pierna', foto:'../assets/productos/short-pushup-talle-medio-media-pierna.webp'},
@@ -1170,7 +1175,7 @@ const PRODUCTOS = {
     {src:'../assets/productos/luxury-frente.webp', alt:'Dos modelos con fajas de la colección Luxury, de frente', pos:'50% 88%'},
     {src:'../assets/productos/luxury-espalda.webp', alt:'Fajas de la colección Luxury, de espalda', pos:'50% 55%'}]}
 };
-PRODUCTOS[24] = {anual:{pre:'GRAN AGUINALDO DE NAVIDAD', pct:'30', txt:'En todos los productos de la tienda: en fajasfajitex.com y en nuestras tiendas físicas.',
+PRODUCTOS[24] = {anual:{foto:'../assets/campana/navidad-24-x.webp', fotoAlt:'Cuatro modelos con prendas Fajitex frente a la X de la marca', pre:'GRAN AGUINALDO DE NAVIDAD', pct:'30', txt:'En todos los productos de la tienda: en fajasfajitex.com y en nuestras tiendas físicas.',
   cond:'Válido solo el 24 de diciembre de 2026, en fajasfajitex.com y en las tiendas físicas Fajitex. Condiciones finales pendientes.',
   tarjeta:['En todos los productos, web y tiendas físicas', 'Válido solo el 24 de diciembre de 2026.']}};
 const NIEVE = [
@@ -1344,14 +1349,14 @@ function revelar(d){
         <span class="prod__foto">${r.foto ? `<img src="${r.foto}" alt="${r.nombre}" loading="lazy">` : `<span class="prod__pend">${r.pend || 'Foto oficial pendiente'}</span>`}${r.off ? `<span class="prod__off">${r.off}</span>` : ''}${r.sello ? `<span class="sello">${r.sello}</span>` : ''}</span>
         <span class="prod__b"><span class="prod__talle">${r.talle}</span><span class="prod__n">${r.nombre}</span>
         <span class="prod__d">${r.desc}</span>${r.ideal ? `<span class="prod__i"><b>Ideal para:</b> ${r.ideal}</span>` : ''}
-        <span class="prod__ver">${r.ver || pr.ver} ${IFN.flecha}</span></span></a>`)).join('')}</div>`;
+        <span class="prod__ver">${r.ver || pr.ver} ${IFN.flecha}</span></span></a>`)).join('')}</div>${pr.cond ? `<p class="prods__cond">${pr.cond}</p>` : ''}`;
   const nota = `<p class="codigo__nota"><b>Copia tu código:</b> lo escribes en el checkout, en la casilla «Código de descuento».</p>
     <div class="ayuda"><button type="button" class="ayuda__btn" onclick="abrirInstrucciones(${d})">${IFN.info} ¿Cómo uso mi código?</button>
-    <button type="button" class="ayuda__btn" onclick="abrirTallas()">${IFN.metro} ¿Cuál es mi talla?</button>
+    ${TALLA_DIA[d] ? `<button type="button" class="ayuda__btn" onclick="abrirTallas('${TALLA_DIA[d]}')">${IFN.metro} ¿Cuál es mi talla?</button>` : ''}
     <a class="ayuda__wa" href="${waUrl(d, true)}" target="_blank" rel="noopener" data-wa="${d}">${IFN.wa} Redimir por WhatsApp</a></div>`;
   const codigo = p.codigo ? `<div class="codigo"><span>${p.codigo}</span><button type="button" class="btn btn--sec" onclick="copiar(this,'${p.codigo}')">Copiar código</button></div>${nota}` : '';
   const beneficio = d === 24
-    ? `<div class="anual"><p class="anual__eti">${pr.anual.pre}</p>
+    ? `${pr.anual.foto ? `<figure class="anual__foto"><img src="${pr.anual.foto}" alt="${pr.anual.fotoAlt}" width="1000" height="667" decoding="async"></figure>` : ''}<div class="anual"><p class="anual__eti">${pr.anual.pre}</p>
         <p class="anual__big">${pr.anual.pct}<small>% OFF</small></p><p>${pr.anual.txt}</p>
         <div class="codigo codigo--crema"><span>${p.codigo}</span><button type="button" class="btn btn--sec" onclick="copiar(this,'${p.codigo}')">Copiar código</button></div>
         <button type="button" class="btn btn--sec btn--tarjeta" onclick="guardarTarjeta(this)">Guardar mi tarjeta</button></div>${nota}`
@@ -1362,7 +1367,7 @@ function revelar(d){
   const cta = CTA_URL[d] ? `<a class="btn btn--rojo" href="${ctaUrl(d)}" target="_blank" rel="noopener"${CARRITO[d] ? ` data-carrito="${d}"` : ''}>${p.cta}</a>` : '';
   abrirModal(`
     <div class="m__top">
-      <img class="logo" src="../assets/marca/logo-fajitex-crema.png" alt="Fajitex">
+      <img class="logo" src="../assets/marca/logo-fajitex-crema.webp" alt="Fajitex">
       <p class="m__dia">${p.ordinal} DÍA DE NUESTRA NOVENA</p>
     </div>
     <a class="m__atajo" href="#aguinaldo"><span>${d === 24 ? 'Tu gran aguinaldo' : 'Tu aguinaldo de hoy'}</span><b>${p.beneficio}</b><i>Ver ${IFN.abajo}</i></a>
@@ -1535,7 +1540,7 @@ function bodysHTML(pr, d){
       <a class="prod prod--real" href="${ctaUrl(d)}" target="_blank" rel="noopener">
         <span class="prod__foto"><img src="${r.foto}" alt="${r.nombre}, color ${r.color.toLowerCase()}" loading="lazy"></span>
         <span class="prod__b"><span class="prod__talle">${r.color}</span><span class="prod__n">${r.nombre}</span>
-        <span class="prod__d">${pr.desc}</span><span class="prod__ver">${pr.ver} ${IFN.flecha}</span></span></a>`).join('')}</div>
+        <span class="prod__d">${pr.desc}</span><span class="prod__ver">${pr.ver} ${IFN.flecha}</span></span></a>`).join('')}</div>${pr.cond ? `<p class="prods__cond">${pr.cond}</p>` : ''}
   </div>`;
 }
 document.addEventListener('click', e => {
@@ -1698,6 +1703,8 @@ function sugerirTalla(tipo, v){
   const i = g.filas.findIndex(f => brazo <= f[3]);
   return i < 0 ? 'Tu medida supera la tabla: escríbenos y te asesoramos.' : `Tu talla sugerida es <b>${g.filas[i][0]}</b>.`;
 }
+/* Cada categoría tiene su propia tabla. Días sin tabla propia todavía: 16 y 22 (shorts), 17 (cinturillas), 18 (bodys). */
+const TALLA_DIA = {19:'fajas', 20:'fajas', 21:'fajas', 23:'fajas', 24:'fajas'};
 function abrirTallas(tipo){
   tipo = GUIA[tipo] ? tipo : 'fajas';
   const g = GUIA[tipo], cel = (f) => tipo === 'fajas' ? [f[0], f[1], `${f[2]}–${f[3]}`, `${f[4]}–${f[5]}`] : [f[0], f[1], `${f[2]}–${f[3]}`];

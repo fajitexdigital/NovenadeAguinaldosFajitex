@@ -998,16 +998,45 @@ html.con-ficha body > :not(dialog) *,html.con-ficha body > :not(dialog) *::befor
 .entrada__nota{margin:0;font:300 13px/1.4 var(--sans);opacity:.8}
 @keyframes entradaSube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes entradaLate{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+/* Portada navideña */
+.entrada{overflow:hidden}
+.entrada__luces{position:absolute;top:0;left:0;right:0;margin:0;z-index:2}
+.ent-esfera{position:absolute;top:0;z-index:1;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:entEsfera 4.5s ease-in-out infinite}
+.ent-esfera i{display:block;width:1.5px;background:linear-gradient(#D9B46A,#B98A3A)}
+.ent-esfera svg{width:58px;height:70px;margin-top:-2px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.ent-esfera.e1{left:7%;animation-delay:-1s}.ent-esfera.e2{left:22%;animation-duration:5.2s}.ent-esfera.e2 svg{width:46px;height:56px}
+.ent-esfera.e3{right:24%;animation-delay:-2.2s}.ent-esfera.e3 svg{width:40px;height:48px}.ent-esfera.e4{right:7%;animation-delay:-.4s;animation-duration:5s}
+@keyframes entEsfera{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+.entrada__monte{position:absolute;left:0;right:0;bottom:0;width:100%;height:110px}
+.entrada__c{position:relative;z-index:3}
+.entrada__estrella{width:46px;height:46px;margin-bottom:-4px;filter:drop-shadow(0 0 12px rgba(243,217,160,.9));animation:entEstrella 2.6s ease-in-out infinite}
+@keyframes entEstrella{0%,100%{transform:scale(.9) rotate(0);opacity:.85}50%{transform:scale(1.08) rotate(12deg);opacity:1}}
+.entrada__acebo{width:110px;height:32px;margin-top:-4px}
+.entrada__campana{transform-origin:50% 10%;animation:entCampana 2.2s ease-in-out infinite}
+@keyframes entCampana{0%,60%,100%{transform:rotate(0)}68%{transform:rotate(16deg)}76%{transform:rotate(-14deg)}84%{transform:rotate(8deg)}92%{transform:rotate(-4deg)}}
+html.con-entrada #nieve{z-index:10000}
+.entrada__luces{background:none!important}
+@media(min-width:720px){.ent-esfera.e1{left:12%}.ent-esfera.e4{right:12%}.ent-esfera svg{width:84px;height:100px}.ent-esfera.e2 svg{width:66px;height:80px}.ent-esfera.e3 svg{width:58px;height:70px}
+  .entrada__c{max-width:640px;gap:18px}.entrada__c img{width:200px;height:auto}.entrada__eti{font-size:14px}.entrada__t{font-size:68px}
+  .entrada__estrella{width:64px;height:64px}.entrada__acebo{width:150px;height:44px}.entrada__btn{padding:22px 40px;font-size:18px}.entrada__nota{font-size:16px}.entrada__monte{height:170px}}
 </style>
 </head>
 <!-- 🎨 APROBACIÓN DE ARTE: «color-por-estado» colorea las puertas por estado. Para volver al color por día, quita la clase. -->
 <body class="color-por-estado">
+<script>document.documentElement.classList.add('con-entrada')</script>
 <div class="entrada" id="entrada" role="dialog" aria-modal="true" aria-labelledby="entrada-t">
+  <div class="guirnalda entrada__luces" id="entrada-luces" aria-hidden="true"></div>
+  <span class="ent-esfera e1" aria-hidden="true"><i style="height:70px"></i><svg viewBox="0 0 60 72"><rect x="23" y="2" width="14" height="10" rx="2" fill="#D9B46A"/><path d="M26 2a4 4 0 0 1 8 0" fill="none" stroke="#D9B46A" stroke-width="2"/><circle cx="30" cy="40" r="28" fill="url(#eg-e1)"/><path d="M4 36c8 6 44 6 52 0" fill="none" stroke="#F8F1E7" stroke-width="2.2" opacity=".75" stroke-dasharray="1 5" stroke-linecap="round"/><path d="M6 46c9 5 39 5 48 0" fill="none" stroke="#D9B46A" stroke-width="1.6" opacity=".8"/><ellipse cx="20" cy="28" rx="7" ry="4.5" fill="#fff" opacity=".45" transform="rotate(-30 20 28)"/><defs><radialGradient id="eg-e1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E0566A"/><stop offset="1" stop-color="#7A0B1C"/></radialGradient></defs></svg></span><span class="ent-esfera e2" aria-hidden="true"><i style="height:120px"></i><svg viewBox="0 0 60 72"><rect x="23" y="2" width="14" height="10" rx="2" fill="#D9B46A"/><path d="M26 2a4 4 0 0 1 8 0" fill="none" stroke="#D9B46A" stroke-width="2"/><circle cx="30" cy="40" r="28" fill="url(#eg-e2)"/><path d="M4 36c8 6 44 6 52 0" fill="none" stroke="#F8F1E7" stroke-width="2.2" opacity=".75" stroke-dasharray="1 5" stroke-linecap="round"/><path d="M6 46c9 5 39 5 48 0" fill="none" stroke="#D9B46A" stroke-width="1.6" opacity=".8"/><ellipse cx="20" cy="28" rx="7" ry="4.5" fill="#fff" opacity=".45" transform="rotate(-30 20 28)"/><defs><radialGradient id="eg-e2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#B76A9A"/><stop offset="1" stop-color="#3E1030"/></radialGradient></defs></svg></span><span class="ent-esfera e3" aria-hidden="true"><i style="height:40px"></i><svg viewBox="0 0 60 72"><rect x="23" y="2" width="14" height="10" rx="2" fill="#D9B46A"/><path d="M26 2a4 4 0 0 1 8 0" fill="none" stroke="#D9B46A" stroke-width="2"/><circle cx="30" cy="40" r="28" fill="url(#eg-e3)"/><path d="M4 36c8 6 44 6 52 0" fill="none" stroke="#F8F1E7" stroke-width="2.2" opacity=".75" stroke-dasharray="1 5" stroke-linecap="round"/><path d="M6 46c9 5 39 5 48 0" fill="none" stroke="#D9B46A" stroke-width="1.6" opacity=".8"/><ellipse cx="20" cy="28" rx="7" ry="4.5" fill="#fff" opacity=".45" transform="rotate(-30 20 28)"/><defs><radialGradient id="eg-e3" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFE3B0"/><stop offset="1" stop-color="#B98A3A"/></radialGradient></defs></svg></span><span class="ent-esfera e4" aria-hidden="true"><i style="height:95px"></i><svg viewBox="0 0 60 72"><rect x="23" y="2" width="14" height="10" rx="2" fill="#D9B46A"/><path d="M26 2a4 4 0 0 1 8 0" fill="none" stroke="#D9B46A" stroke-width="2"/><circle cx="30" cy="40" r="28" fill="url(#eg-e4)"/><path d="M4 36c8 6 44 6 52 0" fill="none" stroke="#F8F1E7" stroke-width="2.2" opacity=".75" stroke-dasharray="1 5" stroke-linecap="round"/><path d="M6 46c9 5 39 5 48 0" fill="none" stroke="#D9B46A" stroke-width="1.6" opacity=".8"/><ellipse cx="20" cy="28" rx="7" ry="4.5" fill="#fff" opacity=".45" transform="rotate(-30 20 28)"/><defs><radialGradient id="eg-e4" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#C2283C"/><stop offset="1" stop-color="#5A0716"/></radialGradient></defs></svg></span>
+  <svg class="entrada__monte" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52c40-14 80-16 120-6s70 14 110 2 90-22 170-6V90H0Z" fill="#F8F1E7" opacity=".14"/><path d="M0 66c50-12 100-10 150-2s100 10 150 0 70-12 100-8V90H0Z" fill="#FFFDF9"/>
+    <g fill="#2B5A3E"><path d="M40 66 52 36 64 66Z"/><path d="M44 52 52 28 60 52Z"/><path d="M332 64 346 28 360 64Z"/><path d="M337 48 346 20 355 48Z"/><path d="M362 66 371 44 380 66Z"/></g>
+    <g fill="#FFFDF9" opacity=".9"><path d="M46 52l6-6 6 6-6-2Z"/><path d="M339 48l7-8 7 8-7-2Z"/></g></svg>
   <div class="entrada__c">
+    <svg class="entrada__estrella" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c2 16 6 22 22 28-16 6-20 12-22 28-2-16-6-22-22-28 16-6 20-12 22-28Z" fill="#F3D9A0"/><circle cx="32" cy="32" r="4" fill="#fff"/></svg>
     <img src="../assets/marca/logo-fajitex-crema.webp" alt="Fajitex" width="140" height="51">
     <p class="entrada__eti">9 días · 9 intenciones · 9 aguinaldos</p>
     <h2 id="entrada-t" class="entrada__t">La Novena de Aguinaldos</h2>
-    <button type="button" class="entrada__btn" id="entrada-btn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a5 5 0 0 0-5 5v4.5L5 16h14l-2-3.5V8a5 5 0 0 0-5-5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg> Entrar a la novena</button>
+    <svg class="entrada__acebo" viewBox="0 0 120 34" aria-hidden="true"><path d="M60 17C48 4 30 6 22 14c8 0 14 4 16 10 6-6 14-8 22-7Z" fill="#2B5A3E"/><path d="M60 17c12-13 30-11 38-3-8 0-14 4-16 10-6-6-14-8-22-7Z" fill="#3D7552"/><circle cx="55" cy="20" r="5" fill="#C2283C"/><circle cx="64" cy="22" r="5" fill="#960C1D"/><circle cx="60" cy="13" r="5" fill="#E0566A"/><circle cx="58.5" cy="11.5" r="1.4" fill="#fff" opacity=".7"/></svg>
+    <button type="button" class="entrada__btn" id="entrada-btn"><svg class="entrada__campana" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a5 5 0 0 0-5 5v4.5L5 16h14l-2-3.5V8a5 5 0 0 0-5-5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg> Entrar a la novena</button>
     <p class="entrada__nota">Con música y sonido navideño</p>
   </div>
 </div>
@@ -1888,7 +1917,7 @@ bSon.onclick = () => { sonido = !sonido; pintaSon();
 /* Portada de entrada */
 (() => { const e = document.getElementById('entrada'), b = document.getElementById('entrada-btn');
   b.addEventListener('click', () => { sonido = true; pintaSon(); desbloquearAudio(); if (!Musica.sonando) Musica.play();
-    e.classList.add('is-fuera'); setTimeout(() => e.remove(), 700); }); })();
+    e.classList.add('is-fuera'); setTimeout(() => { e.remove(); document.documentElement.classList.remove('con-entrada'); }, 700); }); })();
 pintaSon();
 
 /* "Noche de luces": melodía navideña original con toques de música electrónica.
@@ -2038,8 +2067,10 @@ function sonidoApertura(){
 
 /* ---------------- Guirnalda de luces ---------------- */
 (function(){
-  const g = document.getElementById('guirnalda'), COL = ['#FFF4E0','#FF5A6E','#F8F1E7','#E7A6CF','#FFD7A8','#C2283C','#B76A9A'];
-  function dibuja(){
+  const COL = ['#FFF4E0','#FF5A6E','#F8F1E7','#E7A6CF','#FFD7A8','#C2283C','#B76A9A'];
+  const todas = [document.getElementById('guirnalda'), document.getElementById('entrada-luces')].filter(Boolean);
+  const dibujaTodas = () => todas.forEach(g => g.isConnected && dibuja(g));
+  function dibuja(g){
     const W = g.clientWidth, H = 58, tramo = Math.max(150, Math.min(240, W/4)), n = Math.ceil(W/tramo);
     let d = 'M0 6', focos = '';
     for (let i = 0; i < n; i++){ const x0 = i*tramo, x1 = x0+tramo; d += ` Q${x0+tramo/2} 50 ${x1} 6`;
@@ -2047,7 +2078,7 @@ function sonidoApertura(){
         focos += `<span class="foco" style="left:${x}px;top:${y+2}px;--c:${COL[(i*5+k)%COL.length]};--d:${((i*5+k)%7)*-.35}s"></span>`; } }
     g.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path class="cable" d="${d}"/></svg>` + focos;
   }
-  dibuja(); addEventListener('resize', dibuja);
+  dibujaTodas(); addEventListener('resize', dibujaTodas);
 })();
 
 /* ---------------- Copos de nieve ----------------

@@ -862,6 +862,23 @@ dialog[open] .m{animation-duration:var(--t-entrada)}
 @media(min-width:760px){.door__llama{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;animation-name:llamaTxt}}
 
 
+.bodys{text-align:center}
+.bodys__eti{margin:0 0 6px;font:400 var(--fs-etiqueta)/1.4 var(--sans);letter-spacing:var(--tr-etiqueta);text-transform:uppercase;color:var(--rojo)}
+.bodys__lp{margin:0 auto 22px}
+.bodys__lp .duo__mas{font-size:34px}
+.trio__slot{width:88px;height:112px}
+.trio__slot img{object-position:50% 22%}
+.prods--bodys .prod__foto img{object-position:50% 20%}
+.prods--bodys .prod__b{text-align:center;align-items:center}
+@media(min-width:620px){.prods--bodys{grid-template-columns:repeat(3,1fr)}.trio__slot{width:104px;height:132px}}
+
+@media(min-width:720px){.m{width:min(640px,100vw)}}
+
+.prods__t,.m__beneficio,.m__titular,.m__intencion,.m__consid,.trio__txt{text-align:center}
+.m__reflexion,.precios__nota,.instr p:not(.instr__eti),.paso__b{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.m__reflexion{max-width:40ch}
+
+
 .wa{position:fixed;z-index:30;right:max(14px, env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;
   min-height:52px;padding:0 18px 0 14px;border-radius:var(--r-pill);background:#1F8F4E;color:#fff;text-decoration:none;font:600 14px/1 var(--sans);letter-spacing:.02em;
   box-shadow:0 10px 24px -8px rgba(0,0,0,.55),0 0 0 2px rgba(248,241,231,.85)}
@@ -1370,24 +1387,25 @@ const duoT = ([a1, a2, b1, b2, b3, label]) => `<div class="duo__t" aria-label="$
 
 
 function bodysHTML(pr, d){
-  const b = pr.body, mini = `<img src="${b.frente}" alt="" loading="lazy">`;
+  const [b1, b2, b3] = pr.items, mini = r => `<img src="${r.foto}" alt="" loading="lazy">`;
   return `<div class="bodys">
-    <video class="bodys__banner" src="${pr.banner}" poster="${pr.poster}" autoplay muted loop playsinline aria-label="${pr.trio.banner}"></video>
-    <div class="trio" role="group" aria-label="${pr.trio.aria}">
-      <span class="trio__slot">${mini}<b>Pagas</b></span><span class="trio__op" aria-hidden="true">+</span>
-      <span class="trio__slot">${mini}<b>Pagas</b></span><span class="trio__op" aria-hidden="true">+</span>
-      <button type="button" class="trio__slot trio__slot--gratis" aria-label="Tu tercer body es gratis">${mini}<span class="trio__lazo" aria-hidden="true">${MONO}</span><b>¡Gratis!</b></button>
+    <p class="bodys__eti">${pr.eti}</p>
+    <div class="duo__t bodys__lp" aria-label="${pr.trioAria}">
+      <span class="duo__a"><small>Lleva</small><b>${pr.lleva}</b></span><span class="duo__mas" aria-hidden="true">·</span>
+      <span class="duo__b"><small>Paga</small><b>${pr.paga}</b><small>solo</small></span></div>
+    <div class="trio" role="group" aria-label="${pr.trioAria}">
+      <span class="trio__slot">${mini(b1)}<b>Pagas</b></span><span class="trio__op" aria-hidden="true">+</span>
+      <span class="trio__slot">${mini(b2)}<b>Pagas</b></span><span class="trio__op" aria-hidden="true">+</span>
+      <button type="button" class="trio__slot trio__slot--gratis" aria-label="Tu tercer body es gratis">${mini(b3)}<span class="trio__lazo" aria-hidden="true">${MONO}</span><b>¡Gratis!</b></button>
     </div>
-    <p class="trio__txt">${pr.trio.txt}</p>
-    <div class="prod prod--real prod--body">
-      <button type="button" class="giro" aria-label="Girar el body para ver la espalda">
-        <span class="giro__cara giro__cara--frente"><img src="${b.frente}" alt="${b.nombre}, vista de frente" loading="lazy"></span>
-        <span class="giro__cara giro__cara--espalda"><img src="${b.espalda}" alt="${b.nombre}, vista de espalda" loading="lazy"></span>
-        <span class="prod__off">Nuevo</span><span class="giro__tip">${IFN.girar} Gíralo</span>
-      </button>
-      <a class="prod__b" href="${ctaUrl(d)}" target="_blank" rel="noopener"><span class="prod__talle">${b.talle}</span><span class="prod__n">${b.nombre}</span>
-        <span class="prod__d">${b.desc}</span><span class="prod__i"><b>Ideal para:</b> ${b.ideal}</span><span class="prod__ver">${pr.ver} ${IFN.flecha}</span></a>
-    </div></div>`;
+    <p class="trio__txt">${pr.trioTxt}</p>
+    <p class="prods__t">${pr.titulo}</p>
+    <div class="prods prods--3 prods--bodys">${pr.items.map(r => `
+      <a class="prod prod--real" href="${ctaUrl(d)}" target="_blank" rel="noopener">
+        <span class="prod__foto"><img src="${r.foto}" alt="${r.nombre}, color ${r.color.toLowerCase()}" loading="lazy"></span>
+        <span class="prod__b"><span class="prod__talle">${r.color}</span><span class="prod__n">${r.nombre}</span>
+        <span class="prod__d">${pr.desc}</span><span class="prod__ver">${pr.ver} ${IFN.flecha}</span></span></a>`).join('')}</div>
+  </div>`;
 }
 document.addEventListener('click', e => {
   const g = e.target.closest('.giro');

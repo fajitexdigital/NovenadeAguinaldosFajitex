@@ -46,7 +46,6 @@ assert "const CARRITO = {20: {items:[{corto:'Faja', handle:'faja-marilyn-a-la-ro
 
 # Textos de promoción que en la muestra están escritos dentro de las funciones
 extra = {
-    '18': {'trio': {'aria': 'Paga 2 y lleva 3', 'txt': 'Elige 3 bodys y paga solo 2.', 'banner': 'Nuevos Bodys. Paga 2, lleva 3. Control y reducción de abdomen.'}},
     '19': {'duoT': ['Paga', '1', 'la segunda con', '50', 'OFF', 'Paga una Marilyn y llévate la segunda con 50% de descuento']},
     '20': {'sello': '−25%'},
     '22': {'msg': 'Combina 3 o más Shorts Push Up en tu carrito: talla, color, largo y tiro. El 30% se aplica con tu código.'},
@@ -106,9 +105,6 @@ cambia('<span class="lux__sello"><b>25%</b><small>OFF</small></span>', '<span cl
 cambia('En todas las prendas Luxury</span>', '${pr.txt}</span>')
 cambia('<small>Colección</small>Luxury', '<small>Colección</small>${pr.marca}')
 s = s.replace('luxuryHTML', 'vitrinaHTML').replace('pr.luxury ?', 'pr.vitrina ?')
-cambia('aria-label="Nuevos Bodys. Paga 2, lleva 3. Control y reducción de abdomen."', 'aria-label="${pr.trio.banner}"')
-cambia('aria-label="Paga 2 y lleva 3"', 'aria-label="${pr.trio.aria}"')
-cambia('<p class="trio__txt">Elige 3 bodys y paga solo 2.</p>', '<p class="trio__txt">${pr.trio.txt}</p>')
 s = s.replace('<b>${p.intencion}</b>', "<b>${p.intencion || ''}</b>")
 
 # revelar(d): primero pide el contenido del día al servidor

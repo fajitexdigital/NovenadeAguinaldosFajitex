@@ -866,6 +866,23 @@ dialog[open] .m{animation-duration:var(--t-entrada)}
 .door[data-estado="disponible"]:not(.is-desbloqueando) .door__estado{visibility:hidden}
 @media(min-width:760px){.door__llama{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;animation-name:llamaTxt}}
 
+/* Día 18 v2: sin banner, «Lleva 3 · paga 2» al centro y tres bodys */
+.bodys{text-align:center}
+.bodys__eti{margin:0 0 6px;font:400 var(--fs-etiqueta)/1.4 var(--sans);letter-spacing:var(--tr-etiqueta);text-transform:uppercase;color:var(--rojo)}
+.bodys__lp{margin:0 auto 22px}
+.bodys__lp .duo__mas{font-size:34px}
+.trio__slot{width:88px;height:112px}
+.trio__slot img{object-position:50% 22%}
+.prods--bodys .prod__foto img{object-position:50% 20%}
+.prods--bodys .prod__b{text-align:center;align-items:center}
+@media(min-width:620px){.prods--bodys{grid-template-columns:repeat(3,1fr)}.trio__slot{width:104px;height:132px}}
+/* Escritorio: ficha ~2 cm más ancha para que respire */
+@media(min-width:720px){.m{width:min(640px,100vw)}}
+/* Títulos centrados y textos largos justificados */
+.prods__t,.m__beneficio,.m__titular,.m__intencion,.m__consid,.trio__txt{text-align:center}
+.m__reflexion,.precios__nota,.instr p:not(.instr__eti),.paso__b{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.m__reflexion{max-width:40ch}
+
 /* =====================================================================
    WhatsApp de redención e instrucciones del código
    ===================================================================== */
@@ -1008,7 +1025,7 @@ const PUERTAS = {
       intencion:'Bienestar', consid:'Natilla y buñuelos.',
       reflexion:'Los buñuelos recién hechos, la natilla, los villancicos y esas conversaciones que se alargan después de la novena.\n\nDiciembre nos recuerda que el bienestar también está en disfrutar las pequeñas cosas.\n\nComo estrenar una prenda que moldea tus curvas, te hace sentir cómoda y te permite crear diferentes formas de vestir.',
       deseo:'Que sentirte bien sea una costumbre de todos los días.',
-      titular:'Sentirte bien te queda muy bien.', beneficio:'Acceso anticipado a los nuevos Bodys Control. Paga 2 y lleva 3.', codigo:'BIENESTAR', cta:'Mis tres nuevos bodys'},
+      titular:'Sentirte bien te queda muy bien.', beneficio:'Acceso anticipado a los nuevos Bodys Control: lleva 3 y paga 2.', codigo:'BIENESTAR', cta:'Mis tres nuevos bodys'},
   19:{color:'morado', img:'../assets/puertas/19-velitas.webp', elemento:'Velitas encendidas', icon:'velitas', etiqueta:false, ordinal:'CUARTO',
       intencion:'Fe', consid:'Velitas encendidas.',
       reflexion:'Cada luz que encendemos en Navidad representa una ilusión, un deseo y algo en lo que seguimos creyendo. Que nunca se apague la confianza en todo lo que puedes llegar a ser.',
@@ -1070,10 +1087,12 @@ const PRODUCTOS = {
     {nombre:'Cinturilla Fajitex', foto:'../assets/productos/cinturilla-negra.webp', talle:'Tu compra', desc:'Define tu cintura y estiliza tu figura.', url:'/collections/ver-todas-las-cinturillas-fajitex'},
     {nombre:'Cubrepezones UVA', foto:'../assets/productos/cubrepezones.webp', regalo:true, off:'Regalo', talle:'Tu obsequio', desc:'Tuyos por la compra de tu cinturilla.'}
   ]},
-  18: {titulo:'Paga 2 y lleva 3', ver:'Ver bodys', bodys:true,
-    banner:'../assets/productos/banner-bodys.mp4', poster:'../assets/productos/banner-bodys-poster.webp',
-    body:{nombre:'Body Control', frente:'../assets/productos/body-control-frente.webp', espalda:'../assets/productos/body-control-espalda.webp',
-      talle:'Nuevo · Acceso anticipado', desc:'Control y reducción de abdomen. Manga corta y escote cuadrado.', ideal:'Jeans, faldas y pantalones de tiro alto.'}},
+  18: {titulo:'Elige tus 3 bodys', ver:'Ver bodys', bodys:true, eti:'Nuevos Bodys Control', lleva:'3', paga:'2',
+    trioTxt:'Elige 3 bodys y paga solo 2.', trioAria:'Lleva 3 bodys y paga 2', items:[
+    {nombre:'Body cuello alto', color:'Negro', foto:'../assets/productos/body-negro-cuello-alto.webp'},
+    {nombre:'Body escote cuadrado', color:'Verde oliva', foto:'../assets/productos/body-verde-escote-cuadrado.webp'},
+    {nombre:'Body cuello redondo', color:'Turquesa', foto:'../assets/productos/body-turquesa-cuello-redondo.webp'}],
+    desc:'Control y reducción de abdomen.'},
   19: {titulo:'Tus dos Marilyn', ver:'Ver Marilyn', combo:true, duo:true, items:[
     {nombre:'Faja Marilyn', foto:'../assets/productos/marilyn-negra.webp', sello:'<small>Paga</small>1ª', talle:'Primera faja', desc:'Pagas tu primera Marilyn.'},
     {nombre:'Faja Marilyn', foto:'../assets/productos/marilyn-color-piel.webp', sello:'<b>50%</b><small>OFF</small>', talle:'Segunda faja', desc:'Llévate la segunda con 50% OFF.'}
@@ -1445,24 +1464,25 @@ const duoT = ([a1, a2, b1, b2, b3, label]) => `<div class="duo__t" aria-label="$
 const DUO_T = duoT(['Paga', '1', 'la segunda con', '50', 'OFF', 'Paga una Marilyn y llévate la segunda con 50% de descuento']);
 /* Día 18: banner de los nuevos Bodys + 'paga 2, lleva 3' + body que gira (frente/espalda) */
 function bodysHTML(pr, d){
-  const b = pr.body, mini = `<img src="${b.frente}" alt="" loading="lazy">`;
+  const [b1, b2, b3] = pr.items, mini = r => `<img src="${r.foto}" alt="" loading="lazy">`;
   return `<div class="bodys">
-    <video class="bodys__banner" src="${pr.banner}" poster="${pr.poster}" autoplay muted loop playsinline aria-label="Nuevos Bodys. Paga 2, lleva 3. Control y reducción de abdomen."></video>
-    <div class="trio" role="group" aria-label="Paga 2 y lleva 3">
-      <span class="trio__slot">${mini}<b>Pagas</b></span><span class="trio__op" aria-hidden="true">+</span>
-      <span class="trio__slot">${mini}<b>Pagas</b></span><span class="trio__op" aria-hidden="true">+</span>
-      <button type="button" class="trio__slot trio__slot--gratis" aria-label="Tu tercer body es gratis">${mini}<span class="trio__lazo" aria-hidden="true">${MONO}</span><b>¡Gratis!</b></button>
+    <p class="bodys__eti">${pr.eti}</p>
+    <div class="duo__t bodys__lp" aria-label="${pr.trioAria}">
+      <span class="duo__a"><small>Lleva</small><b>${pr.lleva}</b></span><span class="duo__mas" aria-hidden="true">·</span>
+      <span class="duo__b"><small>Paga</small><b>${pr.paga}</b><small>solo</small></span></div>
+    <div class="trio" role="group" aria-label="${pr.trioAria}">
+      <span class="trio__slot">${mini(b1)}<b>Pagas</b></span><span class="trio__op" aria-hidden="true">+</span>
+      <span class="trio__slot">${mini(b2)}<b>Pagas</b></span><span class="trio__op" aria-hidden="true">+</span>
+      <button type="button" class="trio__slot trio__slot--gratis" aria-label="Tu tercer body es gratis">${mini(b3)}<span class="trio__lazo" aria-hidden="true">${MONO}</span><b>¡Gratis!</b></button>
     </div>
-    <p class="trio__txt">Elige 3 bodys y paga solo 2.</p>
-    <div class="prod prod--real prod--body">
-      <button type="button" class="giro" aria-label="Girar el body para ver la espalda">
-        <span class="giro__cara giro__cara--frente"><img src="${b.frente}" alt="${b.nombre}, vista de frente" loading="lazy"></span>
-        <span class="giro__cara giro__cara--espalda"><img src="${b.espalda}" alt="${b.nombre}, vista de espalda" loading="lazy"></span>
-        <span class="prod__off">Nuevo</span><span class="giro__tip">${IFN.girar} Gíralo</span>
-      </button>
-      <a class="prod__b" href="${ctaUrl(d)}" target="_blank" rel="noopener"><span class="prod__talle">${b.talle}</span><span class="prod__n">${b.nombre}</span>
-        <span class="prod__d">${b.desc}</span><span class="prod__i"><b>Ideal para:</b> ${b.ideal}</span><span class="prod__ver">${pr.ver} ${IFN.flecha}</span></a>
-    </div></div>`;
+    <p class="trio__txt">${pr.trioTxt}</p>
+    <p class="prods__t">${pr.titulo}</p>
+    <div class="prods prods--3 prods--bodys">${pr.items.map(r => `
+      <a class="prod prod--real" href="${ctaUrl(d)}" target="_blank" rel="noopener">
+        <span class="prod__foto"><img src="${r.foto}" alt="${r.nombre}, color ${r.color.toLowerCase()}" loading="lazy"></span>
+        <span class="prod__b"><span class="prod__talle">${r.color}</span><span class="prod__n">${r.nombre}</span>
+        <span class="prod__d">${pr.desc}</span><span class="prod__ver">${pr.ver} ${IFN.flecha}</span></span></a>`).join('')}</div>
+  </div>`;
 }
 document.addEventListener('click', e => {
   const g = e.target.closest('.giro');

@@ -80,29 +80,37 @@ module.exports = {
     "reflexion": "Los buñuelos recién hechos, la natilla, los villancicos y esas conversaciones que se alargan después de la novena.\n\nDiciembre nos recuerda que el bienestar también está en disfrutar las pequeñas cosas.\n\nComo estrenar una prenda que moldea tus curvas, te hace sentir cómoda y te permite crear diferentes formas de vestir.",
     "deseo": "Que sentirte bien sea una costumbre de todos los días.",
     "titular": "Sentirte bien te queda muy bien.",
-    "beneficio": "Acceso anticipado a los nuevos Bodys Control. Paga 2 y lleva 3.",
+    "beneficio": "Acceso anticipado a los nuevos Bodys Control: lleva 3 y paga 2.",
     "codigo": "BIENESTAR",
     "cta": "Mis tres nuevos bodys",
     "ctaUrl": "/collections/body-s",
     "productos": {
-      "titulo": "Paga 2 y lleva 3",
+      "titulo": "Elige tus 3 bodys",
       "ver": "Ver bodys",
       "bodys": true,
-      "banner": "/assets/productos/banner-bodys.mp4",
-      "poster": "/assets/productos/banner-bodys-poster.webp",
-      "body": {
-        "nombre": "Body Control",
-        "frente": "/assets/productos/body-control-frente.webp",
-        "espalda": "/assets/productos/body-control-espalda.webp",
-        "talle": "Nuevo · Acceso anticipado",
-        "desc": "Control y reducción de abdomen. Manga corta y escote cuadrado.",
-        "ideal": "Jeans, faldas y pantalones de tiro alto."
-      },
-      "trio": {
-        "aria": "Paga 2 y lleva 3",
-        "txt": "Elige 3 bodys y paga solo 2.",
-        "banner": "Nuevos Bodys. Paga 2, lleva 3. Control y reducción de abdomen."
-      }
+      "eti": "Nuevos Bodys Control",
+      "lleva": "3",
+      "paga": "2",
+      "trioTxt": "Elige 3 bodys y paga solo 2.",
+      "trioAria": "Lleva 3 bodys y paga 2",
+      "items": [
+        {
+          "nombre": "Body cuello alto",
+          "color": "Negro",
+          "foto": "/assets/productos/body-negro-cuello-alto.webp"
+        },
+        {
+          "nombre": "Body escote cuadrado",
+          "color": "Verde oliva",
+          "foto": "/assets/productos/body-verde-escote-cuadrado.webp"
+        },
+        {
+          "nombre": "Body cuello redondo",
+          "color": "Turquesa",
+          "foto": "/assets/productos/body-turquesa-cuello-redondo.webp"
+        }
+      ],
+      "desc": "Control y reducción de abdomen."
     },
     "carrito": null
   },

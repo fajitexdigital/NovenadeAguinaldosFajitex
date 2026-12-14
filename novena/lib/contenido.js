@@ -1,17 +1,15 @@
-/* Contenido de cada aguinaldo. SOLO servidor: nunca se copia al navegador antes de su fecha.
-   Códigos, beneficios, productos y destinos de cada día de la novena (16–24 dic 2026). */
+/* GENERADO por herramientas/produccion.py desde muestra/index.html. No editar a mano.
+   Contenido de cada aguinaldo. SOLO servidor: el navegador lo recibe el día que corresponde. */
 module.exports = {
   "16": {
     "intencion": "Amor",
     "consid": "Pesebre y comienzo de la novena.",
     "reflexion": "Hoy comienza nuestra novena. Volvemos a reunirnos alrededor del pesebre y recordamos que la Navidad empieza con el amor. Entre tantos detalles para los demás, recuerda que tú también mereces uno.",
-    "deseo": "",
     "titular": "Que el amor también empiece por ti.",
     "beneficio": "25% OFF en Shorts Push Up.",
     "codigo": "AGUINALDO25",
     "cta": "Mis shorts con 25% OFF",
     "ctaUrl": "/collections/ver-todas-las-shorts-fajitex",
-    "cond": "",
     "productos": {
       "titulo": "Elige tu short ideal",
       "ver": "Ver shorts",
@@ -52,7 +50,6 @@ module.exports = {
     "codigo": "CONFIANZA",
     "cta": "Mi cinturilla y mi regalo",
     "ctaUrl": "/collections/ver-todas-las-cinturillas-fajitex",
-    "cond": "",
     "productos": {
       "titulo": "Tu cinturilla y tu regalo",
       "ver": "Ver cinturillas",
@@ -87,7 +84,6 @@ module.exports = {
     "codigo": "BIENESTAR",
     "cta": "Mis tres nuevos bodys",
     "ctaUrl": "/collections/body-s",
-    "cond": "",
     "productos": {
       "titulo": "Paga 2 y lleva 3",
       "ver": "Ver bodys",
@@ -114,13 +110,11 @@ module.exports = {
     "intencion": "Fe",
     "consid": "Velitas encendidas.",
     "reflexion": "Cada luz que encendemos en Navidad representa una ilusión, un deseo y algo en lo que seguimos creyendo. Que nunca se apague la confianza en todo lo que puedes llegar a ser.",
-    "deseo": "",
     "titular": "Nunca dejes de creer en ti.",
     "beneficio": "Compra una faja Marilyn y recibe 50% OFF en la segunda.",
     "codigo": "FE",
     "cta": "Mis dos Marilyn",
     "ctaUrl": "/products/faja-marilyn-media-pierna",
-    "cond": "",
     "productos": {
       "titulo": "Tus dos Marilyn",
       "ver": "Ver Marilyn",
@@ -157,13 +151,11 @@ module.exports = {
     "intencion": "Cuidado",
     "consid": "Carta de deseos y la dulce espera.",
     "reflexion": "Cada noche de novena nos acerca a aquello que esperamos con tanta ilusión. Que el nuevo año traiga sueños cumplidos, nuevos comienzos y muchas razones para celebrar.",
-    "deseo": "",
     "titular": "Lo más bonito todavía está por venir.",
     "beneficio": "25% OFF en el combo de faja y brasier posquirúrgico.",
     "codigo": "CUIDADO",
     "cta": "Mi combo de cuidado integral",
     "ctaUrl": "/products/faja-marilyn-a-la-rodilla-con-broches",
-    "cond": "",
     "productos": {
       "titulo": "Tu combo de cuidado integral",
       "ver": "Ver",
@@ -219,10 +211,9 @@ module.exports = {
     "beneficio": "Lleva dos prendas de la misma categoría y recibe 20% OFF en fajas, cinturillas, shorts o brasieres.",
     "codigo": "FORTALEZA",
     "cta": "Mis prendas favoritas con 20% OFF",
-    "ctaUrl": "/",
-    "cond": "",
+    "ctaUrl": null,
     "productos": {
-      "titulo": "Elige tu categoría",
+      "titulo": "Mis prendas favoritas con 20% OFF",
       "ver": "Ver",
       "duo": true,
       "duoT": [
@@ -278,13 +269,11 @@ module.exports = {
     "intencion": "Libertad",
     "consid": "Libro de la Novena de Aguinaldos.",
     "reflexion": "Los gozos que repetimos cada noche nos recuerdan lo bonito de estar juntos. Por las risas, los abrazos, las personas que nos acompañan y todos esos momentos que hacen especial la Navidad. Gracias por permitirnos ser parte de tus días.",
-    "deseo": "",
     "titular": "Qué bonito tener tanto por agradecer.",
     "beneficio": "Lleva 3 o más Shorts Push Up y recibe 30% OFF. Combínalos como quieras: talla, color, largo y tiro.",
     "codigo": "LIBERTAD",
     "cta": "Mis tres shorts Push Up",
     "ctaUrl": "/collections/ver-todas-las-shorts-fajitex",
-    "cond": "",
     "productos": {
       "titulo": "Arma tu trío",
       "ver": "Ver shorts",
@@ -311,7 +300,7 @@ module.exports = {
           "foto": "/assets/productos/short-pushup-talle-alto-corto.webp"
         }
       ],
-      "premio": "30% OFF"
+      "msg": "Combina 3 o más Shorts Push Up en tu carrito: talla, color, largo y tiro. El 30% se aplica con tu código."
     },
     "carrito": null
   },
@@ -319,18 +308,14 @@ module.exports = {
     "intencion": "Elegancia",
     "consid": "Regalos y juegos de aguinaldos.",
     "reflexion": "Ya casi llega la Navidad. Entre los últimos regalos y los juegos de aguinaldos, recordamos que compartir es una de las maneras más bonitas de demostrar cariño. Qué fortuna tener a quién regalarle.",
-    "deseo": "",
     "titular": "La felicidad también se regala.",
     "beneficio": "25% OFF en todas las prendas Luxury.",
     "codigo": "ELEGANCIA",
     "cta": "Mi aguinaldo Luxury",
     "ctaUrl": "/collections/productos-luxury",
-    "cond": "",
     "productos": {
       "titulo": "Colección Luxury",
       "ver": "Ver colección Luxury",
-      "marca": "Luxury",
-      "vitrina": true,
       "fotos": [
         {
           "src": "/assets/productos/luxury-frente.webp",
@@ -344,26 +329,31 @@ module.exports = {
         }
       ],
       "pct": "25",
-      "txt": "En todas las prendas Luxury"
+      "txt": "En todas las prendas Luxury",
+      "marca": "Luxury",
+      "vitrina": true
     },
     "carrito": null
   },
   "24": {
     "intencion": "Alegría",
     "consid": "Nacimiento del Niño Jesús y Nochebuena.",
-    "reflexion": "Después de nueve días de gozos, villancicos y encuentros, llegó el momento que tanto esperábamos. Hoy celebramos la alegría de estar juntos y agradecemos por todo lo vivido. Nuestra novena termina, pero queremos seguir celebrando contigo durante todo el próximo año.",
-    "deseo": "",
-    "titular": "La Navidad termina. Nuestro regalo no.",
-    "beneficio": "20% OFF en todas las compras realizadas en el ecommerce durante 2027.",
+    "reflexion": "Después de nueve días de gozos, villancicos y encuentros, llegó el momento que tanto esperábamos. Hoy celebramos la alegría de estar juntos y agradecemos por todo lo vivido. Nuestra novena termina, y la queremos cerrar celebrando contigo en grande.",
+    "titular": "Hoy celebramos en grande.",
+    "beneficio": "30% OFF en todos los productos de la tienda, en fajasfajitex.com y en nuestras tiendas físicas.",
     "codigo": "AmoFajitex20",
-    "cta": "Un año entero para celebrar",
-    "ctaUrl": "/",
-    "cond": " (redención: 1 ene – 31 dic 2027, por confirmar)",
+    "cta": "Mi gran aguinaldo de Navidad",
+    "ctaUrl": "/collections/all",
     "productos": {
       "anual": {
-        "pre": "GRAN AGUINALDO · 2027",
-        "pct": "20",
-        "txt": "En todas tus compras en fajasfajitex.com durante 2027."
+        "pre": "GRAN AGUINALDO DE NAVIDAD",
+        "pct": "30",
+        "txt": "En todos los productos de la tienda: en fajasfajitex.com y en nuestras tiendas físicas.",
+        "cond": "Válido solo el 24 de diciembre de 2026, en fajasfajitex.com y en las tiendas físicas Fajitex. Condiciones finales pendientes.",
+        "tarjeta": [
+          "En todos los productos, web y tiendas físicas",
+          "Válido solo el 24 de diciembre de 2026."
+        ]
       }
     },
     "carrito": null

@@ -10,6 +10,7 @@ Uso: python3 herramientas/produccion.py
 """
 import re, pathlib, subprocess, json, shutil
 
+DOMINIO = __import__('os').environ.get('NOVENA_DOMINIO', '').rstrip('/')  # p. ej. https://novena.fajasfajitex.com (para la imagen al compartir)
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 s = (RAIZ / 'muestra/index.html').read_text()
 
@@ -78,6 +79,10 @@ cambia('<title>Muestra visual · La Novena de Aguinaldos Fajitex</title>',
        '<meta property="og:title" content="La Novena de Aguinaldos Fajitex">\n'
        '<meta property="og:description" content="9 días, 9 intenciones, 9 aguinaldos. Abre tu aguinaldo de hoy.">\n'
        '<meta property="og:type" content="website">\n'
+       f'<meta property="og:image" content="{DOMINIO}/assets/marca/compartir-novena.jpg">\n'
+       '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
+       '<meta name="twitter:card" content="summary_large_image">\n'
+       '<link rel="icon" href="/assets/marca/icono-180.png"><link rel="apple-touch-icon" href="/assets/marca/icono-180.png">\n'
        '<meta name="theme-color" content="#441533">')
 
 # Aviso y barras de simulación: solo en la vista previa del equipo
@@ -164,6 +169,7 @@ render();
 })();
 </script>''')
 
+s = s.replace('Foto oficial pendiente', '')
 # Sin comentarios en el código público (describen las promociones)
 s = re.sub(r'/\*[^*]*\*+(?:[^/*][^*]*\*+)*/', '', s)
 s = re.sub(r'<!--.*?-->', '', s, flags=re.S)

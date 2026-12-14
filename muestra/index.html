@@ -1115,7 +1115,7 @@ html.con-entrada #nieve{z-index:10000}
       <a href="https://www.fajasfajitex.com/">Ir a Fajitex</a><!-- TODO URL: Términos, Privacidad y Contacto son obligatorios antes de publicar -->
       <a href="https://www.fajasfajitex.com/policies/terms-of-service" target="_blank" rel="noopener">Términos y condiciones</a><a href="https://www.fajasfajitex.com/policies/privacy-policy" target="_blank" rel="noopener">Política de privacidad</a><a href="https://wa.me/573125612485?text=%C2%A1Hola%20Fajitex!%20Vengo%20de%20la%20Novena%20de%20Aguinaldos." target="_blank" rel="noopener">Contacto</a>
     </nav>
-    <p>Activación vigente del 16 al 24 de diciembre de 2026, hora Colombia. Cada aguinaldo es válido solo en su fecha. El gran aguinaldo del 24 aplica en fajasfajitex.com y en las tiendas físicas Fajitex. Condiciones finales pendientes.</p>
+    <p>Activación vigente del 16 al 24 de diciembre de 2026, hora Colombia. Cada aguinaldo es válido solo en su fecha. El gran aguinaldo del 24 aplica en fajasfajitex.com y en las tiendas físicas Fajitex. Aplican términos y condiciones.</p>
   </footer>
 </div>
 
@@ -1238,7 +1238,7 @@ const PRODUCTOS = {
     {src:'../assets/productos/luxury-espalda.webp', alt:'Fajas de la colección Luxury, de espalda', pos:'50% 55%'}]}
 };
 PRODUCTOS[24] = {anual:{foto:'../assets/campana/navidad-24-x.webp', fotoAlt:'Cuatro modelos con prendas Fajitex frente a la X de la marca', pre:'GRAN AGUINALDO DE NAVIDAD', pct:'30', txt:'En todos los productos de la tienda: en fajasfajitex.com y en nuestras tiendas físicas.',
-  cond:'Válido solo el 24 de diciembre de 2026, en fajasfajitex.com y en las tiendas físicas Fajitex. Condiciones finales pendientes.',
+  cond:'Válido solo el 24 de diciembre de 2026, en fajasfajitex.com y en las tiendas físicas Fajitex. Aplican términos y condiciones.',
   tarjeta:['En todos los productos, web y tiendas físicas', 'Válido solo el 24 de diciembre de 2026.']}};
 const NIEVE = [
   'M0 0H200V9C194 13 189 10 183 12 178 14 177 22 172 22 167 22 168 13 160 13 150 13 146 18 136 16 127 14 122 10 112 12 104 14 103 26 97 26 91 26 93 15 84 14 72 13 66 19 55 17 46 15 41 10 31 12 24 14 24 20 19 20 14 20 15 12 8 12 4 12 2 13 0 12Z',
@@ -1425,7 +1425,7 @@ function revelar(d){
     : `<p class="m__beneficio">${p.beneficio}</p>${prods}${codigo}`;
   const cond = d === 24
     ? `<p class="m__cond">${pr.anual.cond}</p>`
-    : `<p class="m__cond">Válido solo el ${d} ${MES} de 2026 en fajasfajitex.com. Condiciones finales pendientes.</p>`;
+    : `<p class="m__cond">Válido solo el ${d} ${MES} de 2026 en fajasfajitex.com. Aplican términos y condiciones.</p>`;
   const cta = CTA_URL[d] ? `<a class="btn btn--rojo" href="${ctaUrl(d)}" target="_blank" rel="noopener"${CARRITO[d] ? ` data-carrito="${d}"` : ''}>${p.cta}</a>` : '';
   abrirModal(`
     <div class="m__top">
@@ -1817,7 +1817,7 @@ async function guardarTarjeta(b){
     x.setLineDash([14, 10]); x.lineWidth = 3; x.strokeStyle = '#F8F1E7'; x.strokeRect(W / 2 - 300, 975, 600, 120); x.setLineDash([]);
     x.font = '400 56px Montserrat, Arial, sans-serif'; if ('letterSpacing' in x) x.letterSpacing = '6px'; x.fillText(PUERTAS[24].codigo, W / 2, 1055); if ('letterSpacing' in x) x.letterSpacing = '0px';
     x.font = '300 30px Montserrat, Arial, sans-serif'; x.fillText(an.tarjeta[1], W / 2, 1170);
-    x.fillText('Condiciones finales pendientes.', W / 2, 1215);
+    x.fillText('Aplican términos y condiciones.', W / 2, 1215);
     const blob = await new Promise(r => c.toBlob(r, 'image/png')); if (!blob) throw 0;
     /* Publicada en claude.ai: la descarga pasa por la capacidad «downloads» (la clienta confirma) */
     if (window.claude && claude.use){

@@ -20,3 +20,9 @@ El script falla si algún código o promoción queda en el HTML público.
 ## Vercel
 - Directorio raíz del proyecto: `novena`. Sin comando de build; salida: `public`.
 - Variable de entorno `NOVENA_CLAVE_VISTA` (tipo *sensitive*): clave de la vista previa del equipo.
+
+## Imagen al compartir por WhatsApp
+
+Las redes necesitan la dirección completa de la imagen. Cuando tengas el dominio final, genera de nuevo con:
+
+    NOVENA_DOMINIO=https://tu-dominio python3 herramientas/produccion.py

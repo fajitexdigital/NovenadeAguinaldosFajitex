@@ -359,7 +359,7 @@ module.exports = {
         "pre": "GRAN AGUINALDO DE NAVIDAD",
         "pct": "30",
         "txt": "En todos los productos de la tienda: en fajasfajitex.com y en nuestras tiendas físicas.",
-        "cond": "Válido solo el 24 de diciembre de 2026, en fajasfajitex.com y en las tiendas físicas Fajitex. Condiciones finales pendientes.",
+        "cond": "Válido solo el 24 de diciembre de 2026, en fajasfajitex.com y en las tiendas físicas Fajitex. Aplican términos y condiciones.",
         "tarjeta": [
           "En todos los productos, web y tiendas físicas",
           "Válido solo el 24 de diciembre de 2026."

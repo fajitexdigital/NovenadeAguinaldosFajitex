@@ -989,6 +989,8 @@ html.con-ficha body > :not(dialog) *,html.con-ficha body > :not(dialog) *::befor
 .entrada{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;text-align:center;color:var(--crema);
   background:radial-gradient(120% 80% at 50% 20%,#7A1230 0%,#441533 55%,#24091B 100%);transition:opacity .6s ease,visibility .6s}
 .entrada.is-fuera{opacity:0;visibility:hidden}
+.entrada{display:none}html.con-entrada .entrada{display:grid}
+.sin-js{margin:0;padding:14px 18px;background:#F8F1E7;color:#441533;font:400 15px/1.5 sans-serif;text-align:center}
 .entrada__c{display:grid;justify-items:center;gap:14px;max-width:360px;animation:entradaSube .9s ease both}
 .entrada__eti{margin:6px 0 0;font:400 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
 .entrada__t{margin:0;font:400 40px/1.05 var(--serif)}
@@ -1023,7 +1025,12 @@ html.con-entrada #nieve{z-index:10000}
 </head>
 <!-- 🎨 APROBACIÓN DE ARTE: «color-por-estado» colorea las puertas por estado. Para volver al color por día, quita la clase. -->
 <body class="color-por-estado">
-<script>document.documentElement.classList.add('con-entrada')</script>
+<script>document.documentElement.classList.add('con-entrada');
+  /* Si algo falla, la portada nunca deja atrapada a la clienta */
+  window.cerrarEntrada = function(){ var e = document.getElementById('entrada'); if (!e) return; e.classList.add('is-fuera');
+    setTimeout(function(){ if (e.parentNode) e.parentNode.removeChild(e); document.documentElement.classList.remove('con-entrada'); }, 700); };
+  window.addEventListener('error', function(){ window.cerrarEntrada(); });</script>
+<noscript><p class="sin-js">Para vivir la novena con sus puertas, música y animaciones, ábrela en Chrome o Safari.</p></noscript>
 <div class="entrada" id="entrada" role="dialog" aria-modal="true" aria-labelledby="entrada-t">
   <div class="guirnalda entrada__luces" id="entrada-luces" aria-hidden="true"></div>
   <span class="ent-esfera e1" aria-hidden="true"><i style="height:70px"></i><svg viewBox="0 0 60 72"><rect x="23" y="2" width="14" height="10" rx="2" fill="#D9B46A"/><path d="M26 2a4 4 0 0 1 8 0" fill="none" stroke="#D9B46A" stroke-width="2"/><circle cx="30" cy="40" r="28" fill="url(#eg-e1)"/><path d="M4 36c8 6 44 6 52 0" fill="none" stroke="#F8F1E7" stroke-width="2.2" opacity=".75" stroke-dasharray="1 5" stroke-linecap="round"/><path d="M6 46c9 5 39 5 48 0" fill="none" stroke="#D9B46A" stroke-width="1.6" opacity=".8"/><ellipse cx="20" cy="28" rx="7" ry="4.5" fill="#fff" opacity=".45" transform="rotate(-30 20 28)"/><defs><radialGradient id="eg-e1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E0566A"/><stop offset="1" stop-color="#7A0B1C"/></radialGradient></defs></svg></span><span class="ent-esfera e2" aria-hidden="true"><i style="height:120px"></i><svg viewBox="0 0 60 72"><rect x="23" y="2" width="14" height="10" rx="2" fill="#D9B46A"/><path d="M26 2a4 4 0 0 1 8 0" fill="none" stroke="#D9B46A" stroke-width="2"/><circle cx="30" cy="40" r="28" fill="url(#eg-e2)"/><path d="M4 36c8 6 44 6 52 0" fill="none" stroke="#F8F1E7" stroke-width="2.2" opacity=".75" stroke-dasharray="1 5" stroke-linecap="round"/><path d="M6 46c9 5 39 5 48 0" fill="none" stroke="#D9B46A" stroke-width="1.6" opacity=".8"/><ellipse cx="20" cy="28" rx="7" ry="4.5" fill="#fff" opacity=".45" transform="rotate(-30 20 28)"/><defs><radialGradient id="eg-e2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#B76A9A"/><stop offset="1" stop-color="#3E1030"/></radialGradient></defs></svg></span><span class="ent-esfera e3" aria-hidden="true"><i style="height:40px"></i><svg viewBox="0 0 60 72"><rect x="23" y="2" width="14" height="10" rx="2" fill="#D9B46A"/><path d="M26 2a4 4 0 0 1 8 0" fill="none" stroke="#D9B46A" stroke-width="2"/><circle cx="30" cy="40" r="28" fill="url(#eg-e3)"/><path d="M4 36c8 6 44 6 52 0" fill="none" stroke="#F8F1E7" stroke-width="2.2" opacity=".75" stroke-dasharray="1 5" stroke-linecap="round"/><path d="M6 46c9 5 39 5 48 0" fill="none" stroke="#D9B46A" stroke-width="1.6" opacity=".8"/><ellipse cx="20" cy="28" rx="7" ry="4.5" fill="#fff" opacity=".45" transform="rotate(-30 20 28)"/><defs><radialGradient id="eg-e3" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFE3B0"/><stop offset="1" stop-color="#B98A3A"/></radialGradient></defs></svg></span><span class="ent-esfera e4" aria-hidden="true"><i style="height:95px"></i><svg viewBox="0 0 60 72"><rect x="23" y="2" width="14" height="10" rx="2" fill="#D9B46A"/><path d="M26 2a4 4 0 0 1 8 0" fill="none" stroke="#D9B46A" stroke-width="2"/><circle cx="30" cy="40" r="28" fill="url(#eg-e4)"/><path d="M4 36c8 6 44 6 52 0" fill="none" stroke="#F8F1E7" stroke-width="2.2" opacity=".75" stroke-dasharray="1 5" stroke-linecap="round"/><path d="M6 46c9 5 39 5 48 0" fill="none" stroke="#D9B46A" stroke-width="1.6" opacity=".8"/><ellipse cx="20" cy="28" rx="7" ry="4.5" fill="#fff" opacity=".45" transform="rotate(-30 20 28)"/><defs><radialGradient id="eg-e4" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#C2283C"/><stop offset="1" stop-color="#5A0716"/></radialGradient></defs></svg></span>
@@ -1036,7 +1043,7 @@ html.con-entrada #nieve{z-index:10000}
     <p class="entrada__eti">9 días · 9 intenciones · 9 aguinaldos</p>
     <h2 id="entrada-t" class="entrada__t">La Novena de Aguinaldos</h2>
     <svg class="entrada__acebo" viewBox="0 0 120 34" aria-hidden="true"><path d="M60 17C48 4 30 6 22 14c8 0 14 4 16 10 6-6 14-8 22-7Z" fill="#2B5A3E"/><path d="M60 17c12-13 30-11 38-3-8 0-14 4-16 10-6-6-14-8-22-7Z" fill="#3D7552"/><circle cx="55" cy="20" r="5" fill="#C2283C"/><circle cx="64" cy="22" r="5" fill="#960C1D"/><circle cx="60" cy="13" r="5" fill="#E0566A"/><circle cx="58.5" cy="11.5" r="1.4" fill="#fff" opacity=".7"/></svg>
-    <button type="button" class="entrada__btn" id="entrada-btn"><svg class="entrada__campana" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a5 5 0 0 0-5 5v4.5L5 16h14l-2-3.5V8a5 5 0 0 0-5-5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg> Entrar a la novena</button>
+    <button type="button" class="entrada__btn" id="entrada-btn" onclick="cerrarEntrada()"><svg class="entrada__campana" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a5 5 0 0 0-5 5v4.5L5 16h14l-2-3.5V8a5 5 0 0 0-5-5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg> Entrar a la novena</button>
     <p class="entrada__nota">Con música y sonido navideño</p>
   </div>
 </div>
@@ -1853,7 +1860,8 @@ function desbloquear(btn){
 function desbloqueoDelDia(){
   const hoy = document.querySelector('.door[data-estado="disponible"]'); if (!hoy) return;
   const k = 'novena-desbloqueo-' + fechaMuestra;
-  if (MODO_DEMO || !localStorage.getItem(k)){ setTimeout(() => desbloquear(hoy), 500); try{ localStorage.setItem(k, '1'); }catch(e){} }
+  let visto = false; try { visto = !!localStorage.getItem(k); } catch(_){}
+  if (MODO_DEMO || !visto){ setTimeout(() => desbloquear(hoy), 500); try{ localStorage.setItem(k, '1'); }catch(e){} }
 }
 const MODO_DEMO = true;
 
@@ -1916,8 +1924,8 @@ bSon.onclick = () => { sonido = !sonido; pintaSon();
   if (sonido){ desbloquearAudio(); Musica.play(); } else { Musica.stop(); audioSilencio && audioSilencio.pause(); audioSilencio = null; } };
 /* Portada de entrada */
 (() => { const e = document.getElementById('entrada'), b = document.getElementById('entrada-btn');
-  b.addEventListener('click', () => { sonido = true; pintaSon(); desbloquearAudio(); if (!Musica.sonando) Musica.play();
-    e.classList.add('is-fuera'); setTimeout(() => { e.remove(); document.documentElement.classList.remove('con-entrada'); }, 700); }); })();
+  b.addEventListener('click', () => { try { sonido = true; pintaSon(); desbloquearAudio(); if (!Musica.sonando) Musica.play(); } catch(_){}
+  }); })();
 pintaSon();
 
 /* "Noche de luces": melodía navideña original con toques de música electrónica.

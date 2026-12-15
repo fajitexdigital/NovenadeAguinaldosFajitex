@@ -16,6 +16,18 @@ GitHub guarda el proyecto y su historial. Desde ahí se generan estos archivos c
 
 ---
 
+## Lista de lanzamiento, en orden (todo antes del 16 de diciembre, 12:00 a. m.)
+
+| # | Qué | Quién | Detalle |
+|---|---|---|---|
+| 1 | Poner el repositorio de GitHub en **privado** | Equipo | GitHub → Settings → General → Danger Zone → Change visibility → Private. Hoy cualquiera puede ver los códigos ahí. |
+| 2 | Crear los **9 descuentos** en Shopify | Equipo | Según `parametrizacion-descuentos-shopify.md`: nombre exacto, fechas y condiciones. El del 24 también para tiendas físicas. |
+| 3 | Reconectar Vercel en Claude con la cuenta de **fajitexdigital** | Equipo | Claude → Configuración → Conectores → Vercel → Desconectar; cerrar sesión en vercel.com; entrar con la cuenta de fajitexdigital; volver a Conectar y marcar el equipo fajitexdigital. |
+| 4 | Crear el **tablero en Vercel** (paso 0) | Claude, una vez reconectado | La conexión de la base Upstash la aprueba el equipo en Vercel. Claude pone la dirección de Vercel en la plantilla y reenvía el paquete. |
+| 5 | **Zona horaria**, **archivos**, **plantillas** y **páginas** en Shopify (pasos 1 a 4) | Equipo | Con el paquete final que reenvía Claude. |
+| 6 | **Revisar los 9 días** en la vista previa (paso 5) | Equipo | Solo funciona hasta el 15 de diciembre. |
+| 7 | Revisar en el celular y **programar los envíos** con los enlaces por canal (paso 6) | Equipo | Un enlace distinto por canal. |
+
 ## Cómo se abre cada día (calendario)
 
 - Antes del 16 de diciembre: todas las puertas cerradas.
@@ -50,7 +62,7 @@ GitHub guarda el proyecto y su historial. Desde ahí se generan estos archivos c
 
 ## 3. Crear las dos plantillas
 
-Recomendado: hazlo primero en una **copia del tema** (Tienda online → Temas → … → Duplicar) para probar. Agregar estas plantillas no cambia ninguna otra página de la tienda.
+Las plantillas van en el **tema publicado** (el que ven las clientas). Agregarlas no cambia ninguna otra página de la tienda. Si primero las prueban en una copia del tema, **después hay que repetir este paso en el tema publicado**: las páginas solo usan las plantillas del tema activo.
 
 1. **Tienda online → Temas → … → Editar código.**
 2. **Templates → Añadir una nueva plantilla:** tipo **page**, formato **liquid**, nombre **novena**. Borra lo que trae, pega todo `templates/page.novena.liquid` y **Guardar**.

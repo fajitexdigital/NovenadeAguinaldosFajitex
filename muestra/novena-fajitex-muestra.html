@@ -1315,6 +1315,10 @@ function estadoDe(dia){
 }
 const CANDADO = '<svg viewBox="0 0 32 44"><path class="arco" d="M9 20v-7a7 7 0 0 1 14 0v7"/><rect class="cuerpo" x="4" y="20" width="24" height="20" rx="3"/><path d="M16 28v5"/><circle cx="16" cy="27" r="1.6"/></svg>';
 const TXT = {bloqueada:'Muy pronto', disponible:'Tu aguinaldo de hoy', abierta:'Aguinaldo descubierto', finalizada:'Finalizado'};
+/* ¿El día d es mañana según la fecha oficial? */
+function esManana(d){ if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaMuestra)) return false;
+  const t = new Date(fechaMuestra + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + 1); return t.toISOString().slice(0, 10) === `2026-12-${d}`; }
+const txtEstado = (st, d) => st === 'bloqueada' && esManana(d) ? 'Disponible mañana' : TXT[st];
 
 function render(){
   document.getElementById('bento').innerHTML = Object.keys(PUERTAS).map(d => {
@@ -1335,7 +1339,7 @@ function render(){
         <span class="door__num">${d}</span>
         ${d==='24' ? '<span class="door__titulo"><small>Nochebuena</small>El gran aguinaldo<br>de Navidad</span>' : ''}
         <span class="door__candado" aria-hidden="true">${CANDADO}</span>
-        <span class="door__estado">${TXT[st]}</span>
+        <span class="door__estado">${txtEstado(st, d)}</span>
       </span>
       <span class="door__llama" aria-hidden="true">Toca para entrar</span>
     </button>`;
@@ -1385,8 +1389,8 @@ function clic(btn){
   if (st === 'bloqueada'){
     btn.classList.remove('is-temblor'); void btn.offsetWidth; btn.classList.add('is-temblor');
     abrirModal(`<div class="m__body"><h2>¡Todavía no es el momento!</h2>
-      <p>Este aguinaldo estará disponible el <b>${d} ${MES}</b>.</p>
-      <p>Las mejores sorpresas también se hacen esperar. Vuelve aquí el ${d} ${MES}: tenemos algo especial preparado para ti.</p>
+      <p>${esManana(d) ? `Este aguinaldo estará disponible <b>a partir de mañana, ${d} ${MES}</b>, desde las 12:00 a.&nbsp;m. (hora Colombia).` : `Este aguinaldo estará disponible <b>a partir del ${d} ${MES}</b>.`}</p>
+      <p>Las mejores sorpresas también se hacen esperar. ${esManana(d) ? 'Vuelve mañana' : `Vuelve aquí el ${d} ${MES}`}: tenemos algo especial preparado para ti.</p>
       <button type="button" class="btn btn--morado" onclick="modal.close()">Volver a mi novena</button></div>`, true);
     return;
   }
@@ -1857,10 +1861,11 @@ document.querySelectorAll('[data-modo]').forEach(b => b.onclick = () => {
 function actualizarEstados(animar){
   document.querySelectorAll('.door').forEach(btn => {
     const d = +btn.dataset.dia, st = estadoDe(d), antes = btn.dataset.estado;
-    if (st === antes) return;
+    const et = btn.querySelector('.door__estado'), txt = txtEstado(st, d);
+    if (st === antes){ if (et.innerHTML !== txt) et.innerHTML = txt; return; }
     btn.classList.remove('is-desbloqueando','is-abriendo');
     btn.dataset.estado = st;
-    btn.querySelector('.door__estado').innerHTML = TXT[st];
+    btn.querySelector('.door__estado').innerHTML = txtEstado(st, +btn.dataset.dia);
     btn.setAttribute('aria-label', `${d} de diciembre, ${st === 'disponible' ? 'tu aguinaldo de hoy, toca para entrar' : st}`);
     if (st === 'disponible' && animar) desbloquear(btn);
   });

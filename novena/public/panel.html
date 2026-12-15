@@ -261,7 +261,7 @@ $('b-csv').onclick = () => {
 };
 // Enlaces por canal
 const MEDIO = {whatsapp:'mensaje', correo:'email', sms:'sms', calendario:'calendario', instagram:'social', facebook:'social', tiktok:'social', tienda:'banner', pauta:'cpc'};
-function enlace(){ const c = $('en-canal').value; $('en-url').value = `${window.NOVENA_PAGINA || 'https://www.fajasfajitex.com/pages/novena'}?utm_source=${c}&utm_medium=${MEDIO[c] || 'otro'}&utm_campaign=novena_fajitex_2026`; }
+function enlace(){ const c = $('en-canal').value; $('en-url').value = `${window.NOVENA_PAGINA || 'https://www.fajasfajitex.com/pages/aguinaldos-navideno-2026'}?utm_source=${c}&utm_medium=${MEDIO[c] || 'otro'}&utm_campaign=novena_fajitex_2026`; }
 $('en-canal').onchange = enlace; enlace();
 $('en-copiar').onclick = async () => { try { await navigator.clipboard.writeText($('en-url').value); } catch(_){ $('en-url').select(); document.execCommand('copy'); } $('en-copiar').textContent = '¡Copiado!'; setTimeout(() => $('en-copiar').textContent = 'Copiar enlace', 1500); };
 

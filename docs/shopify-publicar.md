@@ -2,7 +2,7 @@
 
 La novena y sus códigos quedan dentro de la tienda. Vercel se usa **solo para el tablero de métricas**: si Vercel fallara, la novena sigue funcionando igual (solo se dejarían de contar los clics).
 
-- **La novena:** `https://www.fajasfajitex.com/pages/novena`
+- **La novena:** `https://www.fajasfajitex.com/pages/aguinaldos-navideno-2026`
 - **La vista previa del equipo (solo hasta el 15 de diciembre):** `https://www.fajasfajitex.com/pages/novena-vista-TU_CLAVE`
 
 Son dos plantillas:
@@ -96,13 +96,13 @@ Usa un enlace distinto en cada envío. Así Shopify y Google Analytics saben de 
 
 | Canal | Enlace |
 |---|---|
-| WhatsApp | `https://www.fajasfajitex.com/pages/novena?utm_source=whatsapp&utm_medium=mensaje&utm_campaign=novena_fajitex_2026` |
-| Correo | `https://www.fajasfajitex.com/pages/novena?utm_source=correo&utm_medium=email&utm_campaign=novena_fajitex_2026` |
-| SMS | `https://www.fajasfajitex.com/pages/novena?utm_source=sms&utm_medium=sms&utm_campaign=novena_fajitex_2026` |
-| Calendario | `https://www.fajasfajitex.com/pages/novena?utm_source=calendario&utm_medium=invitacion&utm_campaign=novena_fajitex_2026` |
-| Instagram | `https://www.fajasfajitex.com/pages/novena?utm_source=instagram&utm_medium=social&utm_campaign=novena_fajitex_2026` |
-| Facebook | `https://www.fajasfajitex.com/pages/novena?utm_source=facebook&utm_medium=social&utm_campaign=novena_fajitex_2026` |
-| TikTok | `https://www.fajasfajitex.com/pages/novena?utm_source=tiktok&utm_medium=social&utm_campaign=novena_fajitex_2026` |
+| WhatsApp | `https://www.fajasfajitex.com/pages/aguinaldos-navideno-2026?utm_source=whatsapp&utm_medium=mensaje&utm_campaign=novena_fajitex_2026` |
+| Correo | `https://www.fajasfajitex.com/pages/aguinaldos-navideno-2026?utm_source=correo&utm_medium=email&utm_campaign=novena_fajitex_2026` |
+| SMS | `https://www.fajasfajitex.com/pages/aguinaldos-navideno-2026?utm_source=sms&utm_medium=sms&utm_campaign=novena_fajitex_2026` |
+| Calendario | `https://www.fajasfajitex.com/pages/aguinaldos-navideno-2026?utm_source=calendario&utm_medium=invitacion&utm_campaign=novena_fajitex_2026` |
+| Instagram | `https://www.fajasfajitex.com/pages/aguinaldos-navideno-2026?utm_source=instagram&utm_medium=social&utm_campaign=novena_fajitex_2026` |
+| Facebook | `https://www.fajasfajitex.com/pages/aguinaldos-navideno-2026?utm_source=facebook&utm_medium=social&utm_campaign=novena_fajitex_2026` |
+| TikTok | `https://www.fajasfajitex.com/pages/aguinaldos-navideno-2026?utm_source=tiktok&utm_medium=social&utm_campaign=novena_fajitex_2026` |
 
 ## Métricas: dónde ver cada cosa
 

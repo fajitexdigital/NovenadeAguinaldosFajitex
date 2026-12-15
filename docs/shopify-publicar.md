@@ -1,6 +1,6 @@
-# Publicar la Novena en Shopify (sin Vercel)
+# Publicar la Novena en Shopify (+ tablero de métricas en Vercel)
 
-Todo queda dentro de la tienda, sin servidores externos:
+La novena y sus códigos quedan dentro de la tienda. Vercel se usa **solo para el tablero de métricas**: si Vercel fallara, la novena sigue funcionando igual (solo se dejarían de contar los clics).
 
 - **La novena:** `https://www.fajasfajitex.com/pages/novena`
 - **La vista previa del equipo (solo hasta el 15 de diciembre):** `https://www.fajasfajitex.com/pages/novena-vista-TU_CLAVE`
@@ -24,6 +24,18 @@ GitHub guarda el proyecto y su historial. Desde ahí se generan estos archivos c
 - La fecha la decide Shopify, no el teléfono de la clienta: cambiar la fecha del celular no abre días futuros.
 - La vista previa del equipo deja revisar los 9 días **solo hasta el 15 de diciembre**. Desde el 16 se apaga sola: nadie, ni con la clave, puede ver días futuros.
 
+## 0. Vercel: el tablero de métricas (una sola vez)
+
+1. En vercel.com/fajitexdigital: **Add New → Project** → importa `fajitexdigital/novenadeaguinaldosfajitex`, rama `claude/gracious-turing-eb7vxm`.
+   - **Root Directory:** `novena`
+   - **Framework Preset:** Other
+   - **Build Command:** vacío (Override, sin texto)
+   - **Output Directory:** `public`
+2. **Settings → Environment Variables:** `NOVENA_CLAVE_PANEL` = la clave para entrar al tablero (tipo Sensitive).
+3. **Storage → Create Database → Upstash for Redis** → conéctala al proyecto (crea sola sus variables).
+4. **Redeploy.** Copia la dirección, por ejemplo `https://novenadeaguinaldosfajitex.vercel.app`.
+   - El tablero queda en `…vercel.app/panel` (pide la clave). La dirección principal redirige a la novena en la tienda.
+
 ## 1. Revisar la zona horaria de la tienda
 
 **Configuración → General → Zona horaria:** debe ser **(GMT-05:00) Bogotá**. Shopify usa esa hora para decidir qué día abrir.
@@ -42,6 +54,7 @@ Recomendado: hazlo primero en una **copia del tema** (Tienda online → Temas �
 
 1. **Tienda online → Temas → … → Editar código.**
 2. **Templates → Añadir una nueva plantilla:** tipo **page**, formato **liquid**, nombre **novena**. Borra lo que trae, pega todo `templates/page.novena.liquid` y **Guardar**.
+   - En la línea `novena_metricas`, cambia `https://CAMBIAR-POR-TU-PROYECTO.vercel.app` por la dirección de Vercel del paso 0 (sin `/` al final). Mientras diga CAMBIAR, la novena funciona pero no envía clics al tablero.
    - Opcional: si usan Google Analytics 4, escribe su ID en la línea `ga4_id` (por ejemplo `G-ABC123XYZ`).
 3. Otra plantilla: tipo **page**, formato **liquid**, nombre **novena-datos**. Pega todo `templates/page.novena-datos.liquid`.
    - En la línea `clave_vista`, cambia `CAMBIAR-CLAVE` por una clave del equipo: mínimo 8 caracteres, solo letras minúsculas, números y guiones. Ejemplo: `equipo-fajitex-2026`.
@@ -85,7 +98,8 @@ Usa un enlace distinto en cada envío. Así Shopify y Google Analytics saben de 
 |---|---|
 | Visitas a la novena y canal de llegada | Shopify → Análisis → Informes → Sesiones por página de destino / por UTM |
 | Compras reales con cada código | Shopify → Análisis → Informes → Ventas por código de descuento |
-| Aperturas por día, códigos copiados, clics a la tienda y a WhatsApp, instrucciones, tallas | Google Analytics 4 (si escribieron `ga4_id`) → Informes → Eventos |
+| Aperturas por día, códigos copiados, clics a la tienda y a WhatsApp, canales, personas únicas, intención de redimir | **Tablero** (`…vercel.app/panel`), al minuto |
+| Lo mismo, en Google (opcional) | Google Analytics 4 (si escribieron `ga4_id`) → Informes → Eventos |
 
 **Eventos que envía la novena a GA4:** `novena_visita`, `novena_entrar`, `novena_abrir`, `novena_copiar`, `novena_tienda`, `novena_whatsapp`, `novena_instrucciones`, `novena_tallas`, `novena_tarjeta`, `novena_bloqueada`, `novena_finalizada`, `novena_sonido_off`, `novena_animaciones_off`. Cada uno lleva `dia`, `canal` y `dispositivo`.
 

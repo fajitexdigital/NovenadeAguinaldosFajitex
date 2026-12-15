@@ -1,1 +1,4 @@
 *.tmp.js
+public/index.html
+lib/contenido.js
+servidor-local.js

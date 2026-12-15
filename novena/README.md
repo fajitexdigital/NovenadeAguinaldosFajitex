@@ -1,4 +1,4 @@
-> **Nota:** la novena se publica solo en Shopify (ver `docs/shopify-publicar.md`). El servidor de Vercel de esta carpeta ya no se usa; se conserva como referencia y para pruebas locales.
+> **Nota:** la novena se publica en Shopify (ver `docs/shopify-publicar.md`). Este proyecto de Vercel sirve solo el tablero de métricas (`/panel`, `/api/evento`, `/api/metricas`); la dirección principal redirige a la novena en la tienda.
 
 # La Novena de Aguinaldos Fajitex · versión definitiva (Vercel)
 

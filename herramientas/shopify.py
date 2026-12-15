@@ -54,8 +54,9 @@ i = html.index('</head>')
 cabeza, cuerpo = html[:i], html[i:]
 a, b = cabeza.split(og)
 pagina = ('{%- comment -%}\n  La Novena de Aguinaldos Fajitex. Generado por herramientas/shopify.py: no se edita a mano,\n'
-          '  salvo ga4_id (opcional: el ID de medición de Google Analytics 4, G-XXXXXXX).\n{%- endcomment -%}\n'
+          '  salvo novena_metricas (la dirección del tablero en Vercel) y ga4_id (opcional, Google Analytics 4).\n{%- endcomment -%}\n'
           '{%- layout none -%}\n'
+          "{%- assign novena_metricas = 'https://CAMBIAR-POR-TU-PROYECTO.vercel.app' -%}\n"
           "{%- assign ga4_id = '' -%}\n"
           + crudo(a) + 'content="{{ shop.url }}' + ARCH + 'novena-compartir-novena.jpg"' + crudo(b)
           + "{%- if page.handle contains 'novena-vista' -%}<meta name=\"robots\" content=\"noindex,nofollow\">{%- endif -%}\n"
@@ -63,7 +64,7 @@ pagina = ('{%- comment -%}\n  La Novena de Aguinaldos Fajitex. Generado por herr
           + "{%- if ga4_id != '' -%}<script async src=\"https://www.googletagmanager.com/gtag/js?id={{ ga4_id }}\"></script>"
             "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());"
             "gtag('config',{{ ga4_id | json }},{send_page_view:false});</script>{%- endif -%}\n"
-          + "<script>window.NOVENA_ARCHIVOS = '" + ARCH + "';</script>"
+          + "<script>window.NOVENA_ARCHIVOS = '" + ARCH + "';{%- unless novena_metricas contains 'CAMBIAR' -%}window.NOVENA_METRICAS = {{ novena_metricas | json }};{%- endunless -%}</script>"
           + crudo(cuerpo) + '\n')
 (SAL / 'templates/page.novena.liquid').write_text(pagina)
 

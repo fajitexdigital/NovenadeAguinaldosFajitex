@@ -1898,8 +1898,9 @@ const Medir = (() => {
       ['t.co','x'],['twitter','x'],['google','google'],['bing','buscador'],['mail','correo'],['outlook','correo'],['fajasfajitex','tienda'],['youtube','youtube']];
     const hit = M.find(([k]) => r.includes(k)); return hit ? hit[1] : 'otro';
   }
-  let canal = 'directo';
+  let canal = 'directo', vid = '';
   try { canal = sessionStorage.getItem('novena-canal') || canalDeLlegada(); sessionStorage.setItem('novena-canal', canal); } catch(_){ canal = canalDeLlegada(); }
+  try { vid = localStorage.getItem('novena-vid'); if (!vid){ vid = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()) + Date.now()).replace(/[^a-z0-9]/gi, '').toLowerCase().slice(0, 24); localStorage.setItem('novena-vid', vid); } } catch(_){}
   const disp = matchMedia('(pointer:coarse)').matches ? 'movil' : 'escritorio';
   function enviar(e, d){
     if (!MEDIR) return;
@@ -1907,6 +1908,12 @@ const Medir = (() => {
     const p = {dia: d ? +d : 0, canal, dispositivo: disp};
     try { if (window.gtag) gtag('event', 'novena_' + e, p); } catch(_){}
     try { const a = window.Shopify && Shopify.analytics; if (a && a.publish) a.publish('novena_' + e, p); } catch(_){}
+    /* Tablero propio (Vercel): solo si la plantilla tiene la dirección en novena_metricas */
+    if (!window.NOVENA_METRICAS) return;
+    const cuerpo = JSON.stringify({e, d: d ? +d : 0, c: canal, m: disp, v: vid || undefined});
+    const url = window.NOVENA_METRICAS.replace(/\/+$/, '') + '/api/evento';
+    try { if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([cuerpo], {type: 'text/plain'}))) return; } catch(_){}
+    fetch(url, {method: 'POST', body: cuerpo, keepalive: true, mode: 'no-cors'}).catch(() => {});
   }
   let diaFicha = 0, diaInstr = 0;
   document.addEventListener('click', ev => {

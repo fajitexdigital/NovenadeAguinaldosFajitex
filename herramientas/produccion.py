@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Genera la versión de producción (Vercel) a partir de muestra/index.html, que es la única fuente.
+"""Genera la versión de producción (para Shopify, con herramientas/shopify.py) a partir de muestra/index.html, que es la única fuente.
 
 Salidas:
   novena/public/index.html  → la página. NO contiene códigos, beneficios, productos, destinos ni textos de los días.
-  novena/lib/contenido.js   → el contenido de cada día. Solo lo lee el servidor (/api/aguinaldo), que lo entrega en su fecha.
+  novena/lib/contenido.js   → el contenido de cada día. Pasa a la plantilla page.novena-datos de Shopify, que lo entrega en su fecha.
   novena/public/assets/     → copia de assets/.
 
 Uso: python3 herramientas/produccion.py
@@ -114,19 +114,28 @@ s = s.replace('<b>${p.intencion}</b>', "<b>${p.intencion || ''}</b>")
 
 # revelar(d): primero pide el contenido del día al servidor
 cambia('function revelar(d){\n  const p = PUERTAS[d];', 'function pintarAguinaldo(d){\n  const p = PUERTAS[d];')
-cambia("/* Día 20: regalo de cuatro cuadrantes", r'''/* NOVENA_BASE: dirección del servidor (vacía si la página vive en Vercel; la de Vercel si vive en Shopify).
-   NOVENA_ARCHIVOS: si existe, las imágenes se leen de Archivos de Shopify en vez de /assets. */
-const API = (window.NOVENA_BASE || '') + '/api/aguinaldo';
+cambia("/* Día 20: regalo de cuatro cuadrantes", r"""/* El contenido de cada día lo entrega Shopify (plantilla page.novena-datos, ?view=novena-datos)
+   solo en su fecha, hora Colombia. NOVENA_ARCHIVOS: las imágenes se leen de Archivos de Shopify. */
 const RUTA = t => window.NOVENA_ARCHIVOS ? t.replace(/\/assets\/(?:[a-z]+\/)*([\w.-]+)/g, window.NOVENA_ARCHIVOS + 'novena-$1') : t;
-const VISTA = new URLSearchParams(location.search).get('vista');
-const qsVista = f => VISTA ? `&vista=${encodeURIComponent(VISTA)}&fecha=${f}` : '';
+const fechaLocal = () => new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
+const contenidos = {};
+async function pedirDatos(extra){
+  const u = location.pathname + '?view=novena-datos&t=' + Math.floor(Date.now() / 300e3) + (extra || '');
+  const r = await fetch(u, {cache: 'no-store', credentials: 'same-origin'});
+  if (!r.ok) throw r.status;
+  const j = JSON.parse(RUTA(await r.text()));
+  for (const d in j.dias || {}) if (/^\d+$/.test(d)) contenidos[d] = j.dias[d];
+  ponerIntenciones(j.intenciones);
+  return j;
+}
+function aplicar(d, c){ Object.assign(PUERTAS[d], c); PRODUCTOS[d] = c.productos; CTA_URL[d] = c.ctaUrl; if (c.carrito) CARRITO[d] = c.carrito; pintaWa(); return c; }
 const pedidos = {};
 function pedirAguinaldo(d){
-  if (!pedidos[d]) pedidos[d] = fetch(`${API}?dia=${d}${qsVista(fechaMuestra === 'todas' ? `2026-12-${d}` : fechaMuestra)}`)
-    .then(r => r.ok ? r.text().then(t => JSON.parse(RUTA(t))) : Promise.reject(r.status))
-    .then(j => { const c = j.contenido;
-      Object.assign(PUERTAS[d], c); PRODUCTOS[d] = c.productos; CTA_URL[d] = c.ctaUrl; if (c.carrito) CARRITO[d] = c.carrito; pintaWa(); return c; })
-    .catch(e => { delete pedidos[d]; throw e; });
+  if (contenidos[d]) return Promise.resolve(aplicar(d, contenidos[d]));
+  if (!pedidos[d]) pedidos[d] = pedirDatos('&d=' + d).then(j => {
+      if (contenidos[d]) return aplicar(d, contenidos[d]);
+      const f = `2026-12-${d}`; throw (f > j.hoy ? 403 : f < j.hoy ? 410 : 0);
+    }).finally(() => { delete pedidos[d]; });
   return pedidos[d];
 }
 async function revelar(d){
@@ -139,7 +148,7 @@ async function revelar(d){
   }
   pintarAguinaldo(d);
 }
-/* Día 20: regalo de cuatro cuadrantes''')
+/* Día 20: regalo de cuatro cuadrantes""")
 cambia("  btn.classList.add('is-abriendo');\n", "  btn.classList.add('is-abriendo');\n  pedirAguinaldo(d).catch(() => {});\n")
 # Instrucciones y tarjeta del 24: si el contenido aún no llegó, lo piden
 cambia("function abrirInstrucciones(d){\n  d = d || diaDeHoy();",
@@ -149,27 +158,32 @@ cambia("function abrirInstrucciones(d){\n  d = d || diaDeHoy();",
 cambia("let fechaMuestra = '2026-12-18';", "let fechaMuestra = '2026-12-01';")
 cambia('const MODO_DEMO = true;', 'const MODO_DEMO = false;')
 cambia('const MEDIR = false;', 'const MEDIR = true;')
-cambia('  fechaMuestra = f;\n', '''  fechaMuestra = f; for (const k in pedidos) delete pedidos[k];
-  if (VISTA) fetch(`${API}?vista=${encodeURIComponent(VISTA)}&fecha=${f === 'todas' ? '2026-12-24' : f}`).then(r => r.json()).then(j => ponerIntenciones(j.intenciones)).catch(() => {});
-''')
-cambia('render();\npintaWa();\ndesbloqueoDelDia();\n</script>', r'''function ponerIntenciones(o){ for (const d in o || {}){ PUERTAS[d].intencion = o[d];
+
+cambia('render();\npintaWa();\ndesbloqueoDelDia();\n</script>', r'''function ponerIntenciones(o){ for (const d in o || {}){ if (!PUERTAS[d]) continue; PUERTAS[d].intencion = o[d];
   const b = document.querySelector(`.door[data-dia="${d}"] .door__in-vivido b`); if (b) b.textContent = o[d]; } pintaWa(); }
 render();
 (async function iniciar(){
+  let j = null;
   try {
-    const j = await (await fetch(API + (VISTA ? `?vista=${encodeURIComponent(VISTA)}` : ''), {cache: 'no-store'})).json();
-    if (j.vista){ document.querySelectorAll('.aviso,.sim').forEach(x => x.hidden = false); irAFecha(j.hoy); ponerIntenciones(j.intenciones); return; }
-    fechaMuestra = j.hoy; ponerIntenciones(j.intenciones);
-  } catch(_){ fechaMuestra = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10); }
+    j = await pedirDatos();
+    /* Justo después de medianoche Shopify puede tener guardada la copia de ayer: se pide una nueva */
+    if (!j.vista && j.hoy < fechaLocal() && fechaLocal() <= '2026-12-25') j = await pedirDatos('&r=' + Math.random().toString(36).slice(2, 8));
+  } catch(_){}
+  if (j && j.vista){
+    document.querySelectorAll('.aviso,.sim').forEach(x => x.hidden = false);
+    const f = new URLSearchParams(location.search).get('fecha');
+    irAFecha(/^\d{4}-\d{2}-\d{2}$/.test(f || '') ? f : j.hoy); return;
+  }
+  fechaMuestra = j ? j.hoy : fechaLocal();
   actualizarEstados(false); pintaWa();
   desbloqueoDelDia();
-  /* Precarga en segundo plano el aguinaldo de hoy y sus fotos, para que la ficha abra al instante */
+  /* Precarga en segundo plano las fotos del aguinaldo de hoy, para que la ficha abra al instante */
   const hoyD = diaDeHoy();
   if (hoyD) setTimeout(() => pedirAguinaldo(hoyD).then(c => {
-    (JSON.stringify(c).match(/\/assets\/[^"]+?\.webp/g) || []).forEach(u => { const i = new Image(); i.decoding = 'async'; i.src = u; });
+    (JSON.stringify(c).match(/\/(?:cdn\/shop\/files|assets)\/[^"]+?\.webp/g) || []).forEach(u => { const i = new Image(); i.decoding = 'async'; i.src = u; });
   }).catch(() => {}), 1200);
-  setInterval(async () => { try { const j = await (await fetch(API, {cache: 'no-store'})).json();
-    if (j.hoy !== fechaMuestra){ fechaMuestra = j.hoy; ponerIntenciones(j.intenciones); actualizarEstados(true); } } catch(_){} }, 5 * 60e3);
+  setInterval(async () => { try { const k = await pedirDatos();
+    if (k.hoy !== fechaMuestra){ fechaMuestra = k.hoy; actualizarEstados(true); } } catch(_){} }, 5 * 60e3);
 })();
 </script>''')
 

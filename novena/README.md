@@ -1,3 +1,5 @@
+> **Nota:** la novena se publica solo en Shopify (ver `docs/shopify-publicar.md`). El servidor de Vercel de esta carpeta ya no se usa; se conserva como referencia y para pruebas locales.
+
 # La Novena de Aguinaldos Fajitex · versión definitiva (Vercel)
 
 - `public/`: la página (HTML + imágenes). **No contiene códigos ni promociones.**

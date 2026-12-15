@@ -3,7 +3,7 @@
 Todo queda dentro de la tienda, sin servidores externos:
 
 - **La novena:** `https://www.fajasfajitex.com/pages/novena`
-- **La vista previa del equipo:** `https://www.fajasfajitex.com/pages/novena-vista-TU_CLAVE` (todos los días, con barra de fechas)
+- **La vista previa del equipo (solo hasta el 15 de diciembre):** `https://www.fajasfajitex.com/pages/novena-vista-TU_CLAVE`
 
 Son dos plantillas:
 
@@ -15,6 +15,14 @@ Son dos plantillas:
 GitHub guarda el proyecto y su historial. Desde ahí se generan estos archivos con `python3 herramientas/produccion.py && python3 herramientas/shopify.py`.
 
 ---
+
+## Cómo se abre cada día (calendario)
+
+- Antes del 16 de diciembre: todas las puertas cerradas.
+- Del 16 al 24, a las 12:00 a. m. de Colombia, se abre **solo** la puerta de ese día, con su código y su WhatsApp. Las puertas de días pasados quedan como «Finalizada» y las de días futuros como «Muy pronto».
+- Desde el 25: todas finalizadas; ningún código disponible.
+- La fecha la decide Shopify, no el teléfono de la clienta: cambiar la fecha del celular no abre días futuros.
+- La vista previa del equipo deja revisar los 9 días **solo hasta el 15 de diciembre**. Desde el 16 se apaga sola: nadie, ni con la clave, puede ver días futuros.
 
 ## 1. Revisar la zona horaria de la tienda
 
@@ -53,7 +61,7 @@ Recomendado: hazlo primero en una **copia del tema** (Tienda online → Temas �
 
 ## 5. Probar antes de enviar
 
-- **Vista previa:** abre `/pages/novena-vista-TU_CLAVE`. Aparece la barra de fechas y puedes abrir cualquier día. Para ir directo a un día: `?fecha=2026-12-20`.
+- **Vista previa (hasta el 15 de diciembre):** abre `/pages/novena-vista-TU_CLAVE`. Aparece la barra de fechas y puedes revisar los 9 días. Para ir directo a un día: `?fecha=2026-12-20`. Desde el 16 esa página se ve igual que la pública.
 - **Página pública:** abre `/pages/novena`. Antes del 16 todas las puertas están cerradas.
 - **En el celular:** abre la novena, toca "Entrar a la novena" y, desde el 16, abre el aguinaldo del día.
 
@@ -93,5 +101,5 @@ Si la tienda pide consentimiento de cookies, GA4 cargado así no lo consulta. En
 
 - **Las puertas dicen "Todavía no es el momento" el día correcto:** revisa la zona horaria del paso 1. Justo después de medianoche, el cambio puede tardar hasta 5 minutos.
 - **No se ven las imágenes:** revisa que los archivos se subieron con su nombre exacto (paso 2).
-- **La vista previa no muestra la barra de fechas:** el identificador de la página debe ser exactamente `novena-vista-` + la clave escrita en `page.novena-datos.liquid`, y la clave debe tener al menos 8 caracteres.
+- **La vista previa no muestra la barra de fechas:** desde el 16 de diciembre es normal (se apaga sola). Antes de esa fecha, el identificador de la página debe ser exactamente `novena-vista-` + la clave escrita en `page.novena-datos.liquid`, y la clave debe tener al menos 8 caracteres.
 - **Nada abre:** la plantilla de datos debe llamarse exactamente `novena-datos` (archivo `page.novena-datos.liquid`).

@@ -1022,6 +1022,23 @@ html.con-entrada #nieve{z-index:10000}
   .entrada__c{max-width:640px;gap:18px}.entrada__c img{width:200px;height:auto}.entrada__eti{font-size:14px}.entrada__t{font-size:68px}
   .entrada__estrella{width:64px;height:64px}.entrada__acebo{width:150px;height:44px}.entrada__btn{padding:22px 40px;font-size:18px}.entrada__nota{font-size:16px}.entrada__monte{height:170px}}
 </style>
+<style>
+/* Alineación final (todas las fichas y ventanas): imágenes y títulos centrados; textos justificados con la última línea centrada */
+.m__cerrar{margin-left:-52px}
+.m__top img.logo{display:block;margin-left:auto;margin-right:auto}
+dialog p,dialog li,dialog h1,dialog h2,dialog h3,dialog h4,.precios__n,.precios__v,.precios__tot span:last-child{text-align:center;text-align-last:center}
+.m__reflexion,.m__consid,.codigo__nota,.prods__cond,.precios__aplica,.tallas__nota,.tallas__msg,
+.instr p:not(.instr__eti),.paso__b,.paso__x,.anual__cond,.foot p:last-child,.intro p,.leyenda{text-align:justify;text-align-last:center;hyphens:auto;-webkit-hyphens:auto}
+.precios,.tallas{text-align:center}
+.precios li{grid-template-columns:1fr;justify-items:center}
+dialog img,dialog video,dialog figure{margin-left:auto;margin-right:auto}
+.btn{line-height:1.4;text-wrap:balance;padding-block:10px}
+.m__atajo{grid-template-columns:1fr;justify-items:center;text-align:center;gap:4px;padding:12px 18px}
+.m__atajo i{grid-column:1;grid-row:auto}
+.m__body .m__deseo{margin-top:26px!important}
+dialog h1,dialog h2,dialog h3,.m__titular,.m__beneficio,.prods__t,.anual__txt{text-wrap:balance}
+.paso,.paso *,.instr__nota:last-of-type,.foot__a,.foot__b,.m__beneficio,.anual__txt,.trio__txt,.arma__msg,.precios__nota,.prod__d,.prod__i,.prod__r,.m__cond{text-align:center;text-align-last:center;hyphens:manual;-webkit-hyphens:manual}
+</style>
 </head>
 <!-- 🎨 APROBACIÓN DE ARTE: «color-por-estado» colorea las puertas por estado. Para volver al color por día, quita la clase. -->
 <body class="color-por-estado">
@@ -1419,7 +1436,7 @@ function revelar(d){
   const codigo = p.codigo ? `<div class="codigo"><span>${p.codigo}</span><button type="button" class="btn btn--sec" onclick="copiar(this,'${p.codigo}')">Copiar código</button></div>${nota}` : '';
   const beneficio = d === 24
     ? `${pr.anual.foto ? `<figure class="anual__foto"><img src="${pr.anual.foto}" alt="${pr.anual.fotoAlt}" width="1000" height="667" decoding="async"></figure>` : ''}<div class="anual"><p class="anual__eti">${pr.anual.pre}</p>
-        <p class="anual__big">${pr.anual.pct}<small>% OFF</small></p><p>${pr.anual.txt}</p>
+        <p class="anual__big">${pr.anual.pct}<small>% OFF</small></p><p class="anual__txt">${pr.anual.txt}</p>
         <div class="codigo codigo--crema"><span>${p.codigo}</span><button type="button" class="btn btn--sec" onclick="copiar(this,'${p.codigo}')">Copiar código</button></div>
         <button type="button" class="btn btn--sec btn--tarjeta" onclick="guardarTarjeta(this)">Guardar mi tarjeta</button></div>${nota}`
     : `<p class="m__beneficio">${p.beneficio}</p>${prods}${codigo}`;
@@ -1881,16 +1898,15 @@ const Medir = (() => {
       ['t.co','x'],['twitter','x'],['google','google'],['bing','buscador'],['mail','correo'],['outlook','correo'],['fajasfajitex','tienda'],['youtube','youtube']];
     const hit = M.find(([k]) => r.includes(k)); return hit ? hit[1] : 'otro';
   }
-  let canal = 'directo', vid = '';
+  let canal = 'directo';
   try { canal = sessionStorage.getItem('novena-canal') || canalDeLlegada(); sessionStorage.setItem('novena-canal', canal); } catch(_){ canal = canalDeLlegada(); }
-  try { vid = localStorage.getItem('novena-vid'); if (!vid){ vid = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()) + Date.now()).replace(/[^a-z0-9]/gi, '').toLowerCase().slice(0, 24); localStorage.setItem('novena-vid', vid); } } catch(_){}
   const disp = matchMedia('(pointer:coarse)').matches ? 'movil' : 'escritorio';
   function enviar(e, d){
     if (!MEDIR) return;
-    const cuerpo = JSON.stringify({e, d: d ? +d : 0, c: canal, m: disp, v: vid || undefined});
-    const url = (window.NOVENA_BASE || '') + '/api/evento';
-    try { if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([cuerpo], {type: 'text/plain'}))) return; } catch(_){}
-    fetch(url, {method: 'POST', body: cuerpo, keepalive: true, mode: 'no-cors'}).catch(() => {});
+    /* Google Analytics 4 (si la plantilla tiene ga4_id) y eventos de clientes de Shopify */
+    const p = {dia: d ? +d : 0, canal, dispositivo: disp};
+    try { if (window.gtag) gtag('event', 'novena_' + e, p); } catch(_){}
+    try { const a = window.Shopify && Shopify.analytics; if (a && a.publish) a.publish('novena_' + e, p); } catch(_){}
   }
   let diaFicha = 0, diaInstr = 0;
   document.addEventListener('click', ev => {

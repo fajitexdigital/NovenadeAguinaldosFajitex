@@ -72,6 +72,7 @@ def jn(o): return json.dumps(o, ensure_ascii=False, separators=(',', ':'))
 fecha_n = lambda d: f'{ANIO}{MES:02d}{int(d):02d}'
 datos = ['{%- comment -%}\n  Contenido de cada aguinaldo de la Novena. Generado por herramientas/shopify.py: no se edita a mano,\n'
          '  salvo clave_vista. Shopify entrega cada día solo en su fecha (zona horaria de la tienda: Bogotá).\n'
+         '  La vista previa del equipo funciona solo hasta el 15 de diciembre; desde el 16 nadie puede ver días futuros.\n'
          '  Vista previa del equipo: crea una página con el identificador novena-vista-<clave_vista> y la plantilla novena.\n'
          '{%- endcomment -%}',
          '{%- layout none -%}',
@@ -80,7 +81,7 @@ datos = ['{%- comment -%}\n  Contenido de cada aguinaldo de la Novena. Generado 
          "{%- assign hoy = 'now' | date: '%Y-%m-%d' -%}",
          "{%- assign hoy_n = 'now' | date: '%Y%m%d' | plus: 0 -%}",
          '{%- assign vista = false -%}',
-         "{%- if clave_vista != 'CAMBIAR-CLAVE' and clave_vista.size >= 8 and page.handle == pagina_vista -%}{%- assign vista = true -%}{%- endif -%}",
+         "{%- if hoy_n < 20261216 and clave_vista != 'CAMBIAR-CLAVE' and clave_vista.size >= 8 and page.handle == pagina_vista -%}{%- assign vista = true -%}{%- endif -%}",
          '{"hoy":{{ hoy | json }},"vista":{{ vista }},"intenciones":{"_":0']
 for d in dias:
     datos.append(f'{{%- if vista or hoy_n >= {fecha_n(d)} -%}},{crudo(jn(d) + ":" + jn(contenido[d]["intencion"]))}{{%- endif -%}}')

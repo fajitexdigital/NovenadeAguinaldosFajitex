@@ -183,7 +183,7 @@ render();
     (JSON.stringify(c).match(/\/(?:cdn\/shop\/files|assets)\/[^"]+?\.webp/g) || []).forEach(u => { const i = new Image(); i.decoding = 'async'; i.src = u; });
   }).catch(() => {}), 1200);
   setInterval(async () => { try { const k = await pedirDatos();
-    if (k.hoy !== fechaMuestra){ fechaMuestra = k.hoy; actualizarEstados(true); } } catch(_){} }, 5 * 60e3);
+    if (k.hoy !== fechaMuestra){ fechaMuestra = k.hoy; actualizarEstados(true); pintaWa(); } } catch(_){} }, 5 * 60e3);
 })();
 </script>''')
 

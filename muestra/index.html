@@ -1888,8 +1888,9 @@ const Medir = (() => {
   function enviar(e, d){
     if (!MEDIR) return;
     const cuerpo = JSON.stringify({e, d: d ? +d : 0, c: canal, m: disp, v: vid || undefined});
-    try { if (navigator.sendBeacon && navigator.sendBeacon('/api/evento', new Blob([cuerpo], {type: 'text/plain'}))) return; } catch(_){}
-    fetch('/api/evento', {method: 'POST', body: cuerpo, keepalive: true}).catch(() => {});
+    const url = (window.NOVENA_BASE || '') + '/api/evento';
+    try { if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([cuerpo], {type: 'text/plain'}))) return; } catch(_){}
+    fetch(url, {method: 'POST', body: cuerpo, keepalive: true, mode: 'no-cors'}).catch(() => {});
   }
   let diaFicha = 0, diaInstr = 0;
   document.addEventListener('click', ev => {

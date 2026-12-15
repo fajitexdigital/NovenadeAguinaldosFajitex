@@ -175,7 +175,7 @@ let datos = null, clave = '';
 try { clave = sessionStorage.getItem('panel-clave') || ''; } catch(_){}
 
 async function cargar(){
-  const r = await fetch('/api/metricas', {headers: {'x-clave': clave}, cache: 'no-store'});
+  const r = await fetch((window.NOVENA_BASE || '') + '/api/metricas', {headers: {'x-clave': clave}, cache: 'no-store'});
   if (r.status === 401){ try { sessionStorage.removeItem('panel-clave'); } catch(_){} $('login').classList.remove('oculto'); $('panel').classList.add('oculto'); $('err').textContent = clave ? 'Clave incorrecta.' : ''; return; }
   if (!r.ok) throw new Error('No se pudieron leer las métricas (' + r.status + ').');
   datos = await r.json();
@@ -261,7 +261,7 @@ $('b-csv').onclick = () => {
 };
 // Enlaces por canal
 const MEDIO = {whatsapp:'mensaje', correo:'email', sms:'sms', calendario:'calendario', instagram:'social', facebook:'social', tiktok:'social', tienda:'banner', pauta:'cpc'};
-function enlace(){ const c = $('en-canal').value; $('en-url').value = `${location.origin}/?utm_source=${c}&utm_medium=${MEDIO[c] || 'otro'}&utm_campaign=novena_fajitex_2026`; }
+function enlace(){ const c = $('en-canal').value; $('en-url').value = `${window.NOVENA_PAGINA || location.origin + '/'}?utm_source=${c}&utm_medium=${MEDIO[c] || 'otro'}&utm_campaign=novena_fajitex_2026`; }
 $('en-canal').onchange = enlace; enlace();
 $('en-copiar').onclick = async () => { try { await navigator.clipboard.writeText($('en-url').value); } catch(_){ $('en-url').select(); document.execCommand('copy'); } $('en-copiar').textContent = '¡Copiado!'; setTimeout(() => $('en-copiar').textContent = 'Copiar enlace', 1500); };
 

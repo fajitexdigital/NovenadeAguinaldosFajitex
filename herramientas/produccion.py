@@ -114,13 +114,16 @@ s = s.replace('<b>${p.intencion}</b>', "<b>${p.intencion || ''}</b>")
 
 # revelar(d): primero pide el contenido del día al servidor
 cambia('function revelar(d){\n  const p = PUERTAS[d];', 'function pintarAguinaldo(d){\n  const p = PUERTAS[d];')
-cambia("/* Día 20: regalo de cuatro cuadrantes", r'''const API = '/api/aguinaldo';
+cambia("/* Día 20: regalo de cuatro cuadrantes", r'''/* NOVENA_BASE: dirección del servidor (vacía si la página vive en Vercel; la de Vercel si vive en Shopify).
+   NOVENA_ARCHIVOS: si existe, las imágenes se leen de Archivos de Shopify en vez de /assets. */
+const API = (window.NOVENA_BASE || '') + '/api/aguinaldo';
+const RUTA = t => window.NOVENA_ARCHIVOS ? t.replace(/\/assets\/(?:[a-z]+\/)*([\w.-]+)/g, window.NOVENA_ARCHIVOS + 'novena-$1') : t;
 const VISTA = new URLSearchParams(location.search).get('vista');
 const qsVista = f => VISTA ? `&vista=${encodeURIComponent(VISTA)}&fecha=${f}` : '';
 const pedidos = {};
 function pedirAguinaldo(d){
   if (!pedidos[d]) pedidos[d] = fetch(`${API}?dia=${d}${qsVista(fechaMuestra === 'todas' ? `2026-12-${d}` : fechaMuestra)}`)
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(r => r.ok ? r.text().then(t => JSON.parse(RUTA(t))) : Promise.reject(r.status))
     .then(j => { const c = j.contenido;
       Object.assign(PUERTAS[d], c); PRODUCTOS[d] = c.productos; CTA_URL[d] = c.ctaUrl; if (c.carrito) CARRITO[d] = c.carrito; pintaWa(); return c; })
     .catch(e => { delete pedidos[d]; throw e; });

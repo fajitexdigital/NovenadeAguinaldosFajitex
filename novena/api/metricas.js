@@ -3,7 +3,9 @@
 const A = require('../lib/almacen.js');
 const { H, PRIMERO, ULTIMO, claveIgual, fechaBogota } = require('../lib/metricas-comun.js');
 
+const cors = require('../lib/cors.js');
 module.exports = async (req, res) => {
+  if (cors(req, res, 'GET, OPTIONS')) return;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'private, no-store');
   res.setHeader('X-Robots-Tag', 'noindex');

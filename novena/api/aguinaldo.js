@@ -22,7 +22,9 @@ function claveValida(dada){
   return crypto.timingSafeEqual(Buffer.from(dada), Buffer.from(real));
 }
 
+const cors = require('../lib/cors.js');
 module.exports = (req, res) => {
+  if (cors(req, res, 'GET, OPTIONS', true)) return;
   const q = req.query || {};
   const vista = claveValida(q.vista);
   let hoy = fechaBogota();

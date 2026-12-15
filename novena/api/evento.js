@@ -11,7 +11,9 @@ function leerCuerpo(req){
   return new Promise(ok => { let b = ''; req.on('data', x => { b += x; if (b.length > 2000) req.destroy(); }); req.on('end', () => ok(b)); req.on('error', () => ok('')); });
 }
 
+const cors = require('../lib/cors.js');
 module.exports = async (req, res) => {
+  if (cors(req, res, 'POST, OPTIONS', true)) return;
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex');
   if (req.method !== 'POST'){ res.statusCode = 405; return res.end(); }

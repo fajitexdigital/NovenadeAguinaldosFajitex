@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel · Novena de Aguinaldos Fajitex</title>
+<link rel="icon" href="/assets/marca/icono-180.png">
+<style>
+@font-face{font-family:"DM Serif Display";font-weight:400;font-display:swap;src:url(/assets/fuentes/dm-serif-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:300;font-display:swap;src:url(/assets/fuentes/montserrat-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:400;font-display:swap;src:url(/assets/fuentes/montserrat-latin-400-normal.woff2) format("woff2")}
+.viz-root{color-scheme:light;
+  --fondo:#F4EDE3;--surface-1:#FFFFFF;--borde:#E6DCCF;--text-primary:#2A0C20;--text-secondary:#6B5A63;
+  --series-1:#441533;--acento:#960C1D;--grid:#EEE6DC;--pista:#F1EAE1;--sans:"Montserrat",system-ui,sans-serif;--serif:"DM Serif Display",Georgia,serif}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;
+  --fondo:#170A12;--surface-1:#221019;--borde:#3A2230;--text-primary:#F8F1E7;--text-secondary:#C2AFB8;
+  --series-1:#E7A6CF;--acento:#FF8A9A;--grid:#33202B;--pista:#2E1825}}
+*{box-sizing:border-box}
+body{margin:0}
+.viz-root{min-height:100vh;background:var(--fondo);color:var(--text-primary);font:400 15px/1.5 var(--sans)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:18px clamp(16px,4vw,40px);background:#441533;color:#F8F1E7}
+header img{height:34px;width:auto}
+header h1{margin:0;font:400 24px/1.1 var(--serif);flex:1 1 220px}
+header small{display:block;font:300 12px/1.4 var(--sans);opacity:.8;letter-spacing:.04em}
+.btn{appearance:none;border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:9px 16px;font:400 13px/1 var(--sans);cursor:pointer}
+.btn--lleno{background:#F8F1E7;color:#441533;border-color:#F8F1E7}
+.btn:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:22px clamp(16px,4vw,40px) 60px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-bottom:20px}
+.filtros label{display:grid;gap:4px;font:400 12px/1.2 var(--sans);color:var(--text-secondary);letter-spacing:.04em;text-transform:uppercase}
+select,input{font:400 14px/1.2 var(--sans);color:var(--text-primary);background:var(--surface-1);border:1px solid var(--borde);border-radius:10px;padding:9px 12px;min-width:150px}
+.nota-filtro{font-size:12px;color:var(--text-secondary);margin:0 0 0 auto;max-width:360px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.tile{background:var(--surface-1);border:1px solid var(--borde);border-radius:14px;padding:14px 16px}
+.tile b{display:block;font:400 34px/1.05 var(--serif);font-variant-numeric:tabular-nums}
+.tile span{display:block;font:400 12.5px/1.35 var(--sans);color:var(--text-secondary);margin-top:4px}
+.tile--acento{background:#441533;border-color:#441533;color:#F8F1E7}.tile--acento span{color:#E9D9E2}
+.grid2{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:900px){.grid2{grid-template-columns:1.2fr 1fr}}
+.card{background:var(--surface-1);border:1px solid var(--borde);border-radius:16px;padding:18px;margin-bottom:16px;min-width:0}
+.card h2{margin:0 0 2px;font:400 21px/1.2 var(--serif)}
+.card p.sub{margin:0 0 14px;font-size:13px;color:var(--text-secondary)}
+/* Columnas por fecha (una serie) */
+.cols{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;align-items:end;height:200px;padding-top:8px;border-bottom:1px solid var(--grid)}
+.col{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:default}
+.col i{display:block;width:min(34px,70%);background:var(--series-1);border-radius:4px 4px 0 0}
+.col:hover i,.col:focus-visible i{filter:brightness(1.25)}
+.col:focus-visible{outline:none}
+.cols-x{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:6px;font-size:11.5px;color:var(--text-secondary);text-align:center}
+.cols-x .hoy{color:var(--text-primary);font-weight:400;text-decoration:underline}
+.max{position:absolute;right:0;top:0;font-size:11px;color:var(--text-secondary)}
+/* Barras horizontales (una serie) */
+.barras{display:grid;gap:9px}
+.barra{display:grid;grid-template-columns:110px 1fr 54px;gap:10px;align-items:center;font-size:13px}
+.barra__n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:capitalize}
+.barra__p{height:14px;background:var(--pista);border-radius:4px;overflow:hidden}
+.barra__p i{display:block;height:100%;background:var(--series-1);border-radius:0 4px 4px 0}
+.barra__v{text-align:right;font-variant-numeric:tabular-nums}
+/* Tablas */
+.tabla-c{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+th{font:400 11.5px/1.3 var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--text-secondary)}
+th:first-child,td:first-child{text-align:left}
+td.dia b{font:400 16px/1 var(--serif);margin-right:6px}
+td.dia span{color:var(--text-secondary);font-size:12.5px}
+td .mini{display:inline-block;vertical-align:middle;width:70px;height:8px;margin-left:8px;background:var(--pista);border-radius:4px;overflow:hidden}
+td .mini i{display:block;height:100%;background:var(--series-1);border-radius:0 4px 4px 0}
+tr.es-hoy td{background:color-mix(in srgb,var(--series-1) 7%,transparent)}
+.vacio{padding:28px;text-align:center;color:var(--text-secondary)}
+.otras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.otras div{border:1px solid var(--borde);border-radius:12px;padding:10px 12px}
+.otras b{display:block;font:400 24px/1.1 var(--serif)}.otras span{font-size:12px;color:var(--text-secondary)}
+.enlaces{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.enlace-out{display:flex;gap:8px;margin-top:12px}
+.enlace-out input{flex:1;min-width:0;font-size:13px}
+.aviso{border-left:4px solid var(--acento);background:var(--surface-1);border-radius:0 12px 12px 0;padding:12px 16px;font-size:13.5px;margin-bottom:16px}
+.tip{position:fixed;z-index:10;pointer-events:none;background:#2A0C20;color:#F8F1E7;font:400 12.5px/1.45 var(--sans);padding:8px 10px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}
+.login{max-width:380px;margin:12vh auto;padding:28px;background:var(--surface-1);border:1px solid var(--borde);border-radius:18px;text-align:center}
+.login h2{font:400 26px/1.2 var(--serif);margin:0 0 8px}
+.login form{display:grid;gap:12px;margin-top:16px}
+.login .btn{border-color:#441533;background:#441533;color:#F8F1E7;padding:12px}
+.err{color:var(--acento);font-size:13px;min-height:1.2em;margin:0}
+.oculto{display:none!important}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header>
+  <img src="/assets/marca/logo-fajitex-crema.webp" alt="Fajitex" width="94" height="34">
+  <h1>Panel de la Novena <small id="actualizado">Métricas de la campaña · 16 al 24 de diciembre</small></h1>
+  <button class="btn oculto" id="b-csv" type="button">Descargar CSV</button>
+  <button class="btn btn--lleno oculto" id="b-act" type="button">Actualizar</button>
+</header>
+
+<section class="login" id="login">
+  <h2>Panel de métricas</h2>
+  <p class="sub" style="margin:0;color:var(--text-secondary);font-size:14px">Solo para el equipo Fajitex. Escribe la clave del panel.</p>
+  <form id="f-login">
+    <input type="password" id="clave" autocomplete="current-password" placeholder="Clave del panel" aria-label="Clave del panel" required>
+    <button class="btn" type="submit">Entrar</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+</section>
+
+<main id="panel" class="oculto">
+  <div class="aviso oculto" id="sin-base"><b>La medición todavía no tiene dónde guardar los datos.</b> En Vercel: Storage → Create Database → Upstash for Redis → conéctala a este proyecto y vuelve a publicar. Desde ese momento se empiezan a contar las visitas.</div>
+
+  <div class="filtros" role="group" aria-label="Filtros">
+    <label>Fecha<select id="fl-fecha"></select></label>
+    <label>Canal<select id="fl-canal"></select></label>
+    <label>Dispositivo<select id="fl-disp"><option value="">Todos</option><option value="movil">Celular</option><option value="escritorio">Computador</option></select></label>
+    <p class="nota-filtro">Los filtros cambian los conteos de clics y visitas. Las personas únicas se cuentan para toda la campaña.</p>
+  </div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="card">
+    <h2>Embudo por día de la novena</h2>
+    <p class="sub">Cuántas personas abrieron cada aguinaldo y cuántas mostraron intención de redimirlo (copiaron el código, fueron a la tienda con el descuento, escribieron por WhatsApp o guardaron la tarjeta).</p>
+    <div class="tabla-c"><table id="t-dias"></table></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Visitas por fecha</h2>
+      <p class="sub">Veces que se cargó la novena cada día (hora de Colombia).</p>
+      <div id="g-fechas"></div>
+    </div>
+    <div class="card">
+      <h2>Canales de llegada</h2>
+      <p class="sub">De dónde llegó la gente: el canal del enlace (utm_source) o la página anterior.</p>
+      <div id="g-canales"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Conversión por canal</h2>
+    <p class="sub">Qué canal trae personas que sí quieren redimir.</p>
+    <div class="tabla-c"><table id="t-canales"></table></div>
+  </div>
+
+  <div class="card">
+    <h2>Otras interacciones</h2>
+    <p class="sub">Uso de las ayudas y de los controles de la página.</p>
+    <div class="otras" id="otras"></div>
+  </div>
+
+  <div class="card">
+    <h2>Enlaces por canal</h2>
+    <p class="sub">Usa un enlace distinto en cada canal para saber de dónde llega la gente. Cópialo y pégalo en el correo, el SMS, WhatsApp o la publicación.</p>
+    <div class="enlaces">
+      <label class="filtros" style="margin:0"><span style="display:grid;gap:4px;font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.04em">Canal
+        <select id="en-canal"><option value="whatsapp">WhatsApp</option><option value="correo">Correo</option><option value="sms">SMS</option><option value="calendario">Invitación de calendario</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="tiktok">TikTok</option><option value="tienda">Banner en la tienda</option><option value="pauta">Pauta pagada</option></select></span></label>
+    </div>
+    <div class="enlace-out"><input id="en-url" readonly aria-label="Enlace para el canal"><button class="btn" type="button" id="en-copiar" style="border-color:var(--series-1);color:var(--series-1)">Copiar enlace</button></div>
+  </div>
+
+  <div class="aviso"><b>Redenciones reales:</b> este panel mide la intención. Las compras que usaron cada código se ven en Shopify → Análisis → Informes → «Ventas por código de descuento», y las visitas a la tienda desde la novena en el informe de sesiones por UTM (utm_campaign = novena_fajitex_2026).</div>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+</div>
+
+<script>
+const INTENCION = ['copiar', 'tienda', 'whatsapp', 'tarjeta'];
+const DIAS = {16:'Amor',17:'Confianza',18:'Bienestar',19:'Fe',20:'Cuidado',21:'Fortaleza',22:'Libertad',23:'Elegancia',24:'Alegría'};
+const NOMBRE_CANAL = {directo:'Directo / app', whatsapp:'WhatsApp', instagram:'Instagram', facebook:'Facebook', tiktok:'TikTok', correo:'Correo', sms:'SMS', calendario:'Calendario', google:'Google', tienda:'Tienda Fajitex', pauta:'Pauta', x:'X', otro:'Otro'};
+const $ = id => document.getElementById(id);
+const fmt = n => (n || 0).toLocaleString('es-CO');
+const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 + '%' : '—';
+const nc = c => NOMBRE_CANAL[c] || c;
+let datos = null, clave = '';
+try { clave = sessionStorage.getItem('panel-clave') || ''; } catch(_){}
+
+async function cargar(){
+  const r = await fetch('/api/metricas', {headers: {'x-clave': clave}, cache: 'no-store'});
+  if (r.status === 401){ try { sessionStorage.removeItem('panel-clave'); } catch(_){} $('login').classList.remove('oculto'); $('panel').classList.add('oculto'); $('err').textContent = clave ? 'Clave incorrecta.' : ''; return; }
+  if (!r.ok) throw new Error('No se pudieron leer las métricas (' + r.status + ').');
+  datos = await r.json();
+  $('login').classList.add('oculto'); $('panel').classList.remove('oculto'); $('b-act').classList.remove('oculto'); $('b-csv').classList.remove('oculto');
+  $('sin-base').classList.toggle('oculto', datos.configurado !== false);
+  datos.filas = datos.filas || [];
+  opciones(); pintar();
+  $('actualizado').textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-CO', {hour: '2-digit', minute: '2-digit'}) + ' · se actualiza solo cada minuto';
+}
+function opciones(){
+  const fechas = [...new Set(datos.filas.map(f => f[0]))].sort(), canales = [...new Set(datos.filas.map(f => f[3]))].sort();
+  const rellena = (sel, vals, txt) => { const v = sel.value; sel.innerHTML = '<option value="">Todos</option>' + vals.map(x => `<option value="${x}">${txt(x)}</option>`).join(''); if (vals.includes(v)) sel.value = v; };
+  rellena($('fl-fecha'), fechas, f => +f.slice(8) + ' dic'); rellena($('fl-canal'), canales, nc);
+  $('fl-fecha').options[0].textContent = 'Todas';
+}
+function filtradas(sin){
+  const f = $('fl-fecha').value, c = $('fl-canal').value, m = $('fl-disp').value;
+  return datos.filas.filter(r => (sin === 'fecha' || !f || r[0] === f) && (sin === 'canal' || !c || r[3] === c) && (!m || r[4] === m));
+}
+const suma = (filas, pred) => filas.reduce((a, r) => a + (pred(r) ? r[5] : 0), 0);
+
+function pintar(){
+  const F = filtradas(), ev = e => suma(F, r => r[1] === e);
+  const visitas = ev('visita'), abrir = ev('abrir'), intenc = suma(F, r => INTENCION.includes(r[1]));
+  const movil = suma(F, r => r[1] === 'visita' && r[4] === 'movil');
+  const tiles = [
+    [fmt(datos.personas), 'Personas únicas en la campaña', true],
+    [fmt(visitas), 'Visitas a la novena'],
+    [fmt(abrir), 'Aguinaldos abiertos'],
+    [fmt(ev('copiar')), 'Códigos copiados'],
+    [fmt(ev('tienda')), 'Clics a la tienda con descuento'],
+    [fmt(ev('whatsapp')), 'Clics para redimir por WhatsApp'],
+    [fmt(datos.personasIntencion), 'Personas con intención de redimir', true],
+    [pct(datos.personasIntencion, datos.personas), 'De las personas, quieren redimir'],
+    [pct(movil, visitas), 'Visitas desde celular'],
+  ];
+  $('tiles').innerHTML = tiles.map(([b, s, a]) => `<div class="tile${a ? ' tile--acento' : ''}"><b>${b}</b><span>${s}</span></div>`).join('');
+
+  // Embudo por día
+  const hoy = +String(datos.hoy || '').slice(8);
+  const maxI = Math.max(1, ...Object.values(datos.intencionPorDia || {}));
+  const filasD = Object.keys(DIAS).map(d => { d = +d; const de = e => suma(F, r => r[2] === d && r[1] === e);
+    const ab = (datos.abrieronPorDia || {})[d] || 0, it = (datos.intencionPorDia || {})[d] || 0;
+    return `<tr${d === hoy && datos.hoy.startsWith('2026-12') ? ' class="es-hoy"' : ''}><td class="dia"><b>${d}</b><span>${DIAS[d]}</span></td>
+      <td>${fmt(ab)}</td><td>${fmt(de('copiar'))}</td><td>${fmt(de('tienda'))}</td><td>${fmt(de('whatsapp'))}</td><td>${fmt(de('instrucciones'))}</td>
+      <td>${fmt(it)}<span class="mini" aria-hidden="true"><i style="width:${it / maxI * 100}%"></i></span></td><td>${pct(it, ab)}</td></tr>`; }).join('');
+  $('t-dias').innerHTML = `<thead><tr><th scope="col">Día</th><th scope="col">Abrieron (personas)</th><th scope="col">Copiaron</th><th scope="col">Tienda</th><th scope="col">WhatsApp</th><th scope="col">Instrucciones</th><th scope="col">Intención (personas)</th><th scope="col">Conversión</th></tr></thead><tbody>${filasD}</tbody>`;
+
+  // Visitas por fecha (una serie, columnas)
+  const FF = filtradas('fecha'), fechas = []; for (let d = 15; d <= 25; d++) fechas.push('2026-12-' + d);
+  const vf = fechas.map(f => suma(FF, r => r[0] === f && r[1] === 'visita')), maxF = Math.max(1, ...vf);
+  $('g-fechas').innerHTML = vf.some(Boolean) ? `<div class="cols" role="img" aria-label="Visitas por fecha">${vf.map((v, i) => `<div class="col" tabindex="0" data-tip="${+fechas[i].slice(8)} de diciembre: ${fmt(v)} visitas${(datos.personasPorFecha || {})[fechas[i]] ? ' · ' + fmt(datos.personasPorFecha[fechas[i]]) + ' personas' : ''}"><i style="height:${v / maxF * 100}%"></i></div>`).join('')}<span class="max">máx. ${fmt(maxF)}</span></div>
+    <div class="cols-x">${fechas.map(f => `<span${f === datos.hoy ? ' class="hoy"' : ''}>${+f.slice(8)}</span>`).join('')}</div>` : '<p class="vacio">Todavía no hay visitas registradas.</p>';
+
+  // Canales (una serie, barras)
+  const FC = filtradas('canal'), canales = [...new Set(FC.map(r => r[3]))];
+  const vc = canales.map(c => [c, suma(FC, r => r[3] === c && r[1] === 'visita')]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  const tot = vc.reduce((a, x) => a + x[1], 0), maxC = Math.max(1, ...vc.map(x => x[1]));
+  $('g-canales').innerHTML = vc.length ? `<div class="barras">${vc.map(([c, v]) => `<div class="barra" tabindex="0" data-tip="${nc(c)}: ${fmt(v)} visitas (${pct(v, tot)})"><span class="barra__n">${nc(c)}</span><span class="barra__p"><i style="width:${v / maxC * 100}%"></i></span><span class="barra__v">${pct(v, tot)}</span></div>`).join('')}</div>` : '<p class="vacio">Sin datos de canales todavía.</p>';
+
+  // Conversión por canal (tabla)
+  const todos = [...new Set(datos.filas.map(r => r[3]))];
+  const filasC = todos.map(c => { const Fc = F.filter(r => r[3] === c); const p = (datos.personasPorCanal || {})[c] || 0, pi = (datos.intencionPorCanal || {})[c] || 0;
+    return [c, suma(Fc, r => r[1] === 'visita'), p, suma(Fc, r => r[1] === 'abrir'), suma(Fc, r => INTENCION.includes(r[1])), pi]; }).sort((a, b) => b[2] - a[2]);
+  $('t-canales').innerHTML = filasC.length ? `<thead><tr><th scope="col">Canal</th><th scope="col">Visitas</th><th scope="col">Personas</th><th scope="col">Aguinaldos abiertos</th><th scope="col">Acciones de redención</th><th scope="col">Personas con intención</th><th scope="col">Conversión</th></tr></thead><tbody>${filasC.map(([c, v, p, a, i, pi]) => `<tr><td>${nc(c)}</td><td>${fmt(v)}</td><td>${fmt(p)}</td><td>${fmt(a)}</td><td>${fmt(i)}</td><td>${fmt(pi)}</td><td>${pct(pi, p)}</td></tr>`).join('')}</tbody>` : '<tbody><tr><td class="vacio">Sin datos todavía.</td></tr></tbody>';
+
+  // Otras
+  const otras = [['entrar', 'Entraron desde la portada'], ['bloqueada', 'Tocaron un día que aún no abre'], ['finalizada', 'Tocaron un día ya terminado'], ['instrucciones', 'Abrieron «¿Cómo uso mi código?»'], ['tallas', 'Abrieron la guía de tallas'], ['tarjeta', 'Guardaron la tarjeta del 24'], ['sonido_off', 'Apagaron el sonido'], ['animaciones_off', 'Apagaron las animaciones']];
+  $('otras').innerHTML = otras.map(([e, t]) => `<div><b>${fmt(ev(e))}</b><span>${t}</span></div>`).join('');
+}
+
+// Tooltip para columnas y barras (ratón y teclado)
+const tip = $('tip');
+function muestra(el, x, y){ tip.textContent = el.dataset.tip; tip.classList.add('on'); const w = tip.offsetWidth; tip.style.left = Math.min(innerWidth - w - 8, Math.max(8, x - w / 2)) + 'px'; tip.style.top = (y - tip.offsetHeight - 12) + 'px'; }
+document.addEventListener('pointermove', e => { const el = e.target.closest('[data-tip]'); el ? muestra(el, e.clientX, e.clientY) : tip.classList.remove('on'); });
+document.addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); if (el){ const r = el.getBoundingClientRect(); muestra(el, r.left + r.width / 2, r.top); } });
+document.addEventListener('focusout', () => tip.classList.remove('on'));
+
+// CSV
+$('b-csv').onclick = () => {
+  const csv = 'fecha,evento,dia,canal,dispositivo,conteo\n' + datos.filas.map(r => r.join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], {type: 'text/csv'})); a.download = 'novena-fajitex-metricas-' + datos.hoy + '.csv'; a.click();
+};
+// Enlaces por canal
+const MEDIO = {whatsapp:'mensaje', correo:'email', sms:'sms', calendario:'calendario', instagram:'social', facebook:'social', tiktok:'social', tienda:'banner', pauta:'cpc'};
+function enlace(){ const c = $('en-canal').value; $('en-url').value = `${location.origin}/?utm_source=${c}&utm_medium=${MEDIO[c] || 'otro'}&utm_campaign=novena_fajitex_2026`; }
+$('en-canal').onchange = enlace; enlace();
+$('en-copiar').onclick = async () => { try { await navigator.clipboard.writeText($('en-url').value); } catch(_){ $('en-url').select(); document.execCommand('copy'); } $('en-copiar').textContent = '¡Copiado!'; setTimeout(() => $('en-copiar').textContent = 'Copiar enlace', 1500); };
+
+['fl-fecha', 'fl-canal', 'fl-disp'].forEach(id => $(id).onchange = pintar);
+$('b-act').onclick = () => cargar().catch(e => alert(e.message));
+$('f-login').onsubmit = e => { e.preventDefault(); clave = $('clave').value; try { sessionStorage.setItem('panel-clave', clave); } catch(_){} cargar().catch(e => $('err').textContent = e.message); };
+if (clave) cargar().catch(e => $('err').textContent = e.message);
+setInterval(() => { if (datos && !document.hidden) cargar().catch(() => {}); }, 60e3);
+</script>
+</body>
+</html>

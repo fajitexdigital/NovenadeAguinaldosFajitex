@@ -145,6 +145,7 @@ cambia("function abrirInstrucciones(d){\n  d = d || diaDeHoy();",
 # Fecha oficial: la del servidor (no la del teléfono). Vista previa con clave: barra de simulación
 cambia("let fechaMuestra = '2026-12-18';", "let fechaMuestra = '2026-12-01';")
 cambia('const MODO_DEMO = true;', 'const MODO_DEMO = false;')
+cambia('const MEDIR = false;', 'const MEDIR = true;')
 cambia('  fechaMuestra = f;\n', '''  fechaMuestra = f; for (const k in pedidos) delete pedidos[k];
   if (VISTA) fetch(`${API}?vista=${encodeURIComponent(VISTA)}&fecha=${f === 'todas' ? '2026-12-24' : f}`).then(r => r.json()).then(j => ponerIntenciones(j.intenciones)).catch(() => {});
 ''')

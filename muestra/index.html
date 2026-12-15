@@ -1865,6 +1865,55 @@ function desbloqueoDelDia(){
 }
 const MODO_DEMO = true;
 
+/* ---------------- Medición (solo en la versión publicada) ----------------
+   Cuenta clics y visitas por día, canal de llegada y tipo de dispositivo. No guarda datos personales:
+   solo un id aleatorio del navegador para contar personas únicas. En la muestra no envía nada. */
+const MEDIR = false;
+const Medir = (() => {
+  const qs = new URLSearchParams(location.search);
+  const limpio = x => (x || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
+  function canalDeLlegada(){
+    const utm = limpio(qs.get('utm_source') || qs.get('canal'));
+    if (utm) return utm;
+    let r = ''; try { r = new URL(document.referrer).hostname; } catch(_){}
+    if (!r || r === location.hostname) return 'directo';
+    const M = [['instagram','instagram'],['facebook','facebook'],['fb.','facebook'],['tiktok','tiktok'],['whatsapp','whatsapp'],['wa.me','whatsapp'],
+      ['t.co','x'],['twitter','x'],['google','google'],['bing','buscador'],['mail','correo'],['outlook','correo'],['fajasfajitex','tienda'],['youtube','youtube']];
+    const hit = M.find(([k]) => r.includes(k)); return hit ? hit[1] : 'otro';
+  }
+  let canal = 'directo', vid = '';
+  try { canal = sessionStorage.getItem('novena-canal') || canalDeLlegada(); sessionStorage.setItem('novena-canal', canal); } catch(_){ canal = canalDeLlegada(); }
+  try { vid = localStorage.getItem('novena-vid'); if (!vid){ vid = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()) + Date.now()).replace(/[^a-z0-9]/gi, '').toLowerCase().slice(0, 24); localStorage.setItem('novena-vid', vid); } } catch(_){}
+  const disp = matchMedia('(pointer:coarse)').matches ? 'movil' : 'escritorio';
+  function enviar(e, d){
+    if (!MEDIR) return;
+    const cuerpo = JSON.stringify({e, d: d ? +d : 0, c: canal, m: disp, v: vid || undefined});
+    try { if (navigator.sendBeacon && navigator.sendBeacon('/api/evento', new Blob([cuerpo], {type: 'text/plain'}))) return; } catch(_){}
+    fetch('/api/evento', {method: 'POST', body: cuerpo, keepalive: true}).catch(() => {});
+  }
+  let diaFicha = 0, diaInstr = 0;
+  document.addEventListener('click', ev => {
+    const t = ev.target.closest('a,button'); if (!t) return;
+    const door = t.closest('.door');
+    if (door){ const d = +door.dataset.dia; const est = door.dataset.estado;
+      if (est === 'disponible'){ diaFicha = d; enviar('abrir', d); } else if (est === 'bloqueada') enviar('bloqueada', d); else enviar('finalizada', d); return; }
+    const oc = t.getAttribute('onclick') || '', h = t.getAttribute('href') || '';
+    const enFicha = t.closest('#modal') ? diaFicha : 0;
+    if (t.id === 'entrada-btn') return enviar('entrar');
+    /* Se escucha antes de que el botón cambie: si ahora está encendido, lo están apagando */
+    if (t.id === 'sonido'){ if (sonido) enviar('sonido_off'); return; }
+    if (t.id === 'animaciones'){ if (!sinMov) enviar('animaciones_off'); return; }
+    if (oc.startsWith('copiar')) return enviar('copiar', (t.closest('#instr') ? diaInstr : enFicha) || diaDeHoy());
+    if (oc.startsWith('abrirInstrucciones')){ diaInstr = +(oc.match(/\d+/) || [0])[0] || enFicha || diaDeHoy() || 0; return enviar('instrucciones', diaInstr); }
+    if (oc.startsWith('abrirTallas')) return enviar('tallas', enFicha || diaDeHoy());
+    if (oc.startsWith('guardarTarjeta')) return enviar('tarjeta', 24);
+    if (/wa\.me/.test(h)) return enviar('whatsapp', +(t.dataset.wa || 0) || enFicha || diaDeHoy());
+    if (/fajasfajitex\.com/.test(h)) return enviar('tienda', enFicha || diaDeHoy());
+  }, true);
+  return { enviar, canal: () => canal };
+})();
+Medir.enviar('visita');
+
 /* Selector de fecha de muestra */
 let recorrido = null;
 function irAFecha(f){
